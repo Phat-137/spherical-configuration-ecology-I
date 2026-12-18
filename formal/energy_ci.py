@@ -65,6 +65,45 @@ lemma inner_le_packingMaxInner""".encode()),
   unfold packingMaxInner
   exact member_le_max packingIndexPairs packingIndexPairs_nonempty
     (fun ij => inner ℝ (Y ij.1) (Y ij.2)) (i, j) hm""".encode()),
+        ("""  let f : SphereTuple → ℝ := fun Z => packingMaxInner (fromSphereTuple Z)
+  have hcont : Continuous f := packingMaxInner_continuous.comp (by unfold fromSphereTuple; fun_prop)
+  have hnonempty : (Set.univ : Set SphereTuple).Nonempty :=
+    ⟨toSphereTuple P P_isConfiguration.1, Set.mem_univ _⟩
+  obtain ⟨Z, hZ, hmin⟩ := isCompact_univ.exists_isMinOn hnonempty hcont.continuousOn
+  let Y := fromSphereTuple Z
+  have hY : ∀ i, ‖Y i‖ = 1 := fromSphereTuple_sphere Z
+  have hmin' : ∀ W : Fin 8 → ℝ³, (∀ i, ‖W i‖ = 1) → packingMaxInner Y ≤ packingMaxInner W := by
+    intro W hW
+    exact hmin (Set.mem_univ (toSphereTuple W hW))
+""".encode(), """  obtain ⟨Y, hY, hmin'⟩ := sphere_tuple_minimum packingMaxInner packingMaxInner_continuous
+""".encode()),
+        ("""/-- Compactness produces""".encode(), """private lemma sphere_tuple_minimum (F : (Fin 8 → ℝ³) → ℝ) (hF : Continuous F) :
+    ∃ Y : Fin 8 → ℝ³, (∀ i, ‖Y i‖ = 1) ∧
+      ∀ W : Fin 8 → ℝ³, (∀ i, ‖W i‖ = 1) → F Y ≤ F W := by
+  let f : SphereTuple → ℝ := fun Z => F (fromSphereTuple Z)
+  have hcont : Continuous f := hF.comp (by unfold fromSphereTuple; fun_prop)
+  have hnonempty : (Set.univ : Set SphereTuple).Nonempty :=
+    ⟨toSphereTuple P P_isConfiguration.1, Set.mem_univ _⟩
+  obtain ⟨Z, hZ, hmin⟩ := isCompact_univ.exists_isMinOn hnonempty hcont.continuousOn
+  let Y := fromSphereTuple Z
+  have hY : ∀ i, ‖Y i‖ = 1 := fromSphereTuple_sphere Z
+  have hmin' : ∀ W : Fin 8 → ℝ³, (∀ i, ‖W i‖ = 1) → F Y ≤ F W := by
+    intro W hW
+    have roundtrip : fromSphereTuple (toSphereTuple W hW) = W := by
+      funext i
+      rfl
+    have h : F Y ≤ F (fromSphereTuple (toSphereTuple W hW)) :=
+      hmin (Set.mem_univ (toSphereTuple W hW))
+    exact le_trans h (le_of_eq (congrArg F roundtrip))
+  exact ⟨Y, hY, hmin'⟩
+
+/-- Compactness produces""".encode()),
+        ("""  · intro h
+    exact Finset.sup'_le packingIndexPairs_nonempty _""".encode(), """  · intro h
+    unfold packingMaxInner
+    exact Finset.sup'_le packingIndexPairs_nonempty (fun ij => inner ℝ (Y ij.1) (Y ij.2))""".encode()),
+        ("""  rw [heq] at hcontact""".encode(), """  have hcontact' := hcontact.trans heq""".encode()),
+        ("""⟨hij, hcontact⟩""".encode(), """⟨hij, hcontact'⟩""".encode()),
     ]),
     "Lean_Code.ContactGeometry": (
         "49a084bef0dba54a4b4fbae992b3677400f115e09e78436257c7a9ee0e478fc2", [
