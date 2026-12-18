@@ -53,6 +53,19 @@ def plan(d):
 # Match the exact pinned upstream files before adapting proof steps for Lean 4.36.
 # These replacements leave the statements and dependencies unchanged.
 ADAPT = {
+    "Lean_Code.PackingMaximum": (
+        "8fa68d158fcbccc3f103f492d3e8d3619c8504ef8041e9a2321010de597566df", [
+        ("""lemma inner_le_packingMaxInner""".encode(), """private lemma member_le_max {α : Type} (s : Finset α) (hs : s.Nonempty)
+    (f : α → ℝ) (x : α) (hx : x ∈ s) : f x ≤ s.sup' hs f :=
+  Finset.le_sup' f hx
+
+lemma inner_le_packingMaxInner""".encode()),
+        ("""  Finset.le_sup' (fun ij => inner ℝ (Y ij.1) (Y ij.2)) ((mem_packingIndexPairs (i, j)).mpr hij)""".encode(), """by
+  have hm : (i, j) ∈ packingIndexPairs := (mem_packingIndexPairs _).mpr hij
+  unfold packingMaxInner
+  exact member_le_max packingIndexPairs packingIndexPairs_nonempty
+    (fun ij => inner ℝ (Y ij.1) (Y ij.2)) (i, j) hm""".encode()),
+    ]),
     "Lean_Code.ContactGeometry": (
         "49a084bef0dba54a4b4fbae992b3677400f115e09e78436257c7a9ee0e478fc2", [
             (b'  norm_num\n  dsimp\n  linear_combination h', b'  norm_num\n  linear_combination h'),
