@@ -1,0 +1,57 @@
+name: Seven-point integration for PRs 859 and 860
+on:
+  push:
+    branches: [verify/seven-delivery]
+permissions:
+  contents: read
+  actions: read
+defaults:
+  run:
+    working-directory: formal
+env:
+  SPHERE_JOBS: "1"
+  SPHERE_TIMEOUT: "18800"
+jobs:
+  seven:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Lean and dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          python3 bootstrap.py
+          rm -f "$RUNNER_TEMP/lean.tar.zst"
+      - run: python3 seven.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Check both pinned tasks independently
+        working-directory: .
+        run: |
+          python3 - <<'PY'
+          import subprocess as sp, json
+          from pathlib import Path
+          for k,head in [('M637','889978c13c5d8015d50fa8647b010ec38cdadaaf'),('M638','4234c124f6a57023bef2e0910a2260f3f00f728a')]:
+              sp.run(['python3','-B','scripts/check_submission.py','--ids',k,'--export-modules'],check=True)
+              r=json.loads(Path('logs/submission.json').read_text())
+              assert r['passed'] and not r['incremental']
+              r.update(head=head,candidate=head,base='94e797c659de4b323bff390884252bb3158ed616',testedTree=sp.check_output(['git','rev-parse','HEAD'],text=True).strip(),upstreamRun=50303343572)
+              Path('logs/'+k+'.json').write_text(json.dumps(r,indent=2))
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: lean-modules-${{ github.run_id }}-${{ github.run_attempt }}
+          path: logs/modules/
+          retention-days: 90
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: lean-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: logs/M*.json
+          retention-days: 90
