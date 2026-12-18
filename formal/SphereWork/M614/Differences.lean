@@ -1,9 +1,5 @@
-import SphereWork.M614.InverseXChecks
-import SphereWork.M614.InverseYChecks
-import SphereWork.M614.LogXChecks
-import SphereWork.M614.LogYChecks
-import SphereWork.M614.Residual
-import SphereWork.M614.Readout
+import SphereWork.M614.InverseSeries
+import SphereWork.M614.LogSeries
 import Mathlib.Tactic.IntervalCases
 
 /-! Comparison of the two rays, with the derivative normalization made explicit. -/
@@ -52,3 +48,4 @@ theorem log_difference {W : ℝ × ℝ → Points 7} {P : ℝ × ℝ → ℝ} (h
     · exact LogY.verified.residual
 
 end Sphere.Proofs.M614Work
+end
