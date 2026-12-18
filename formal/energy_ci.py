@@ -100,19 +100,26 @@ private lemma chart_dot_near :
     linarith [aInf_mem_Ioo.2]
   refine chart_lt_near (fun Y => sliceDot Y ^ 2) P sliceTargetDen
     (sliceDot_continuous.continuousAt.pow 2) ?_
-  change sliceDot P ^ 2 < sliceTargetDen
   rw [sliceDot_P]
   exact hrad
 
+private lemma chart_pullback_near (A : (Fin 8 → ℝ³) → (Fin 8 → ℝ³))
+    (x : Fin 8 → ℝ³) (ha : ContinuousAt A x) (hx : A x = x)
+    (p : (Fin 8 → ℝ³) → Prop) (hp : ∀ᶠ y in nhds x, p y) :
+    ∀ᶠ y in nhds x, p (A y) := by
+  have ht : Tendsto A (nhds x) (nhds (A x)) := ha
+  rw [hx] at ht
+  exact ht.eventually hp
+
 private lemma chart_norm_near (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ Y in nhds P, ‖coordinateInverse (alignedConfiguration Y)‖ < ε := by
-  have hc : ContinuousAt (fun Y => coordinateInverse (alignedConfiguration Y)) P :=
-    ContinuousAt.comp (f := alignedConfiguration)
-      coordinateInverse_continuous.continuousAt alignedConfiguration_continuousAt
-  refine chart_lt_near (fun Y => ‖coordinateInverse (alignedConfiguration Y)‖) P ε hc.norm ?_
-  change ‖coordinateInverse (alignedConfiguration P)‖ < ε
-  rw [alignedConfiguration_P, coordinateInverse_P, norm_zero]
-  exact hε
+  have h0 : ‖coordinateInverse P‖ < ε := by
+    rw [coordinateInverse_P, norm_zero]
+    exact hε
+  exact chart_pullback_near alignedConfiguration P alignedConfiguration_continuousAt
+    alignedConfiguration_P (fun Y => ‖coordinateInverse Y‖ < ε)
+    (chart_lt_near (fun Y => ‖coordinateInverse Y‖) P ε
+      (coordinateInverse_continuous.norm.continuousAt) h0)
 
 private lemma chart_pos_near (g : (Fin 8 → ℝ³) → ℝ) (x : Fin 8 → ℝ³)
     (hg : ContinuousAt g x) (h : 0 < g x) : ∀ᶠ y in nhds x, 0 < g y :=
@@ -120,12 +127,14 @@ private lemma chart_pos_near (g : (Fin 8 → ℝ³) → ℝ) (x : Fin 8 → ℝ�
 
 private lemma chart_side_near (i : Fin 8) :
     ∀ᶠ Y in nhds P, 0 < inner ℝ (alignedConfiguration Y i) (polarP i) := by
-  have hc : ContinuousAt (fun Y => inner ℝ (alignedConfiguration Y i) (polarP i)) P :=
-    ((continuousAt_pi.mp alignedConfiguration_continuousAt) i).inner continuousAt_const
-  have hv : 0 < inner ℝ (alignedConfiguration P i) (polarP i) := by
-    rw [alignedConfiguration_P, P_eq_polarP, real_inner_self_eq_norm_sq, polarP_norm, one_pow]
+  have hc : ContinuousAt (fun Y : Fin 8 → ℝ³ => inner ℝ (Y i) (polarP i)) P :=
+    (continuous_apply i).continuousAt.inner continuousAt_const
+  have hv : 0 < inner ℝ (P i) (polarP i) := by
+    rw [P_eq_polarP, real_inner_self_eq_norm_sq, polarP_norm, one_pow]
     exact zero_lt_one
-  exact chart_pos_near (fun Y => inner ℝ (alignedConfiguration Y i) (polarP i)) P hc hv
+  exact chart_pullback_near alignedConfiguration P alignedConfiguration_continuousAt
+    alignedConfiguration_P (fun Y => 0 < inner ℝ (Y i) (polarP i))
+    (chart_pos_near (fun Y => inner ℝ (Y i) (polarP i)) P hc hv)
 
 /-- Every sufficiently nearby""".encode()),
         ("""hdot.and (hcoordsmall.and (Filter.eventually_all.mpr hside))""".encode(), """chart_dot_near.and ((chart_norm_near ε hε).and (Filter.eventually_all.mpr chart_side_near))""".encode()),
