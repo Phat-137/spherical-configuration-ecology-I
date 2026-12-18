@@ -155,6 +155,16 @@ def main():
                       'Only reviewed imports may be restored')
                 install_cache(required)
             env=build_local.environment()
+            if a.proposal and os.getenv('LEAN_STAGE'):
+                import lean_matrix
+                for k in ids:
+                    accept.inspect_proof(db[k])
+                for x in partial:
+                    sh=parts[x]
+                    accept.inspect_proof({'id':sh['task'],'proof':sh['proof']},x)
+                lean_matrix.execute(jobs,env)
+                if os.environ['LEAN_STAGE']!='final':
+                    return
             for x in partial:verify_part(x,parts[x],env)
             if ids:accept.batch(db,ids,env)
             if a.regress:accept.contracts(db,env)

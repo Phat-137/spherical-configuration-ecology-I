@@ -26,16 +26,17 @@ concurrency:
   group: sphere-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  verify:
+  graph:
+    if: github.event_name == 'pull_request' || inputs.mode == 'pr'
     runs-on: ubuntu-24.04
-    timeout-minutes: 330
-    env:
-      PYTHONUTF8: '1'
-      PYTHONDONTWRITEBYTECODE: '1'
-      SPHERE_JOBS: '2'
-      SPHERE_TIMEOUT: '5400'
+    outputs:
+      lanes: ${{ steps.graph.outputs.lanes }}
+      parallel: ${{ steps.graph.outputs.parallel }}
+      common: ${{ steps.graph.outputs.common }}
+      head: ${{ steps.graph.outputs.head }}
     steps:
-      - name: Check out trusted baseline
+      - &baseline
+        name: Check out trusted baseline
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           ref: ${{ github.event.pull_request.base.sha || github.sha }}
@@ -50,7 +51,8 @@ jobs:
           persist-credentials: false
           path: proposal
           fetch-depth: ${{ inputs.mode == 'pr' && '0' || '1' }}
-      - name: Build the proposed merge on the selected baseline
+      - &merge
+        name: Build the proposed merge on the selected baseline
         if: inputs.mode == 'pr'
         env:
           NUMBER: ${{ inputs.pr }}
@@ -64,14 +66,37 @@ jobs:
           candidate=$(git -c user.name=CI -c user.email=ci@example.invalid commit-tree "$tree" -p "$base" -p "$head" -m "Verify PR $NUMBER")
           git update-ref --no-deref HEAD "$candidate"
           echo "REVIEW_HEAD=$head" >> "$GITHUB_ENV"
-      - name: Verify reviewed interfaces and generated materials
+      - name: Plan Lean dependency graph
+        id: graph
         working-directory: base
         run: |
-          python3 scripts/audit.py
-          python3 scripts/community.py --check
-          python3 formal/review_check.py
-          python3 formal/check_cards.py
-      - name: Select checks and validate merged evidence
+          echo "head=$REVIEW_HEAD" >> "$GITHUB_OUTPUT"
+          python3 scripts/lean_matrix.py
+  common:
+    needs: graph
+    if: needs.graph.outputs.common == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      LEAN_STAGE: 'common'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      SPHERE_JOBS: '2'
+      SPHERE_TIMEOUT: '5400'
+    steps:
+      - *baseline
+      - &candidate
+        name: Check out proposed merge for blob comparison only
+        if: github.event_name == 'pull_request' || inputs.mode == 'pr'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.graph.outputs.head || inputs.mode == 'pr' && format('refs/pull/{0}/head', inputs.pr) || github.sha }}
+          persist-credentials: false
+          path: proposal
+          fetch-depth: ${{ inputs.mode == 'pr' && '0' || '1' }}
+      - *merge
+      - &select
+        name: Select checks and validate merged evidence
         id: plan
         working-directory: base
         env:
@@ -79,13 +104,15 @@ jobs:
           BEFORE: ${{ github.event.before }}
           IDS: ${{ inputs.ids }}
         run: python3 scripts/ci_delivery.py plan --mode "$MODE" --before "$BEFORE" --ids "$IDS"
-      - name: Restore approved imports before running Lean
+      - &imports
+        name: Restore approved imports before running Lean
         if: steps.plan.outputs.lean == 'true'
         working-directory: base
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/ci_delivery.py prepare
-      - name: Install pinned Lean and fetch locked dependencies
+      - &install
+        name: Install pinned Lean and fetch locked dependencies
         if: steps.plan.outputs.lean == 'true'
         working-directory: base/formal
         run: |
@@ -96,6 +123,88 @@ jobs:
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           python3 bootstrap.py
+      - &compile
+        name: Compile assigned Lean modules
+        working-directory: base
+        run: python3 -u scripts/monitor_lean.py
+      - &upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: sphere-${{ env.LEAN_STAGE }}
+          path: base/logs/shard/
+          overwrite: true
+          retention-days: 14
+          if-no-files-found: error
+  branch:
+    needs: [graph, common]
+    if: >-
+      !cancelled() && needs.graph.result == 'success' && needs.graph.outputs.parallel == 'true' &&
+      (needs.common.result == 'success' || needs.graph.outputs.common == 'false')
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: ${{ fromJSON(needs.graph.outputs.lanes || '["single"]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      LEAN_STAGE: ${{ matrix.lane }}
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      SPHERE_JOBS: '2'
+      SPHERE_TIMEOUT: '5400'
+    steps:
+      - *baseline
+      - *candidate
+      - *merge
+      - *select
+      - *imports
+      - *install
+      - name: Download compiled proof modules
+        if: needs.graph.outputs.common == 'true'
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: 'sphere-common'
+          path: base/logs/incoming
+      - *compile
+      - *upload
+  verify:
+    needs: [graph, common, branch]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      LEAN_STAGE: ${{ needs.graph.outputs.parallel == 'true' && 'final' || '' }}
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      SPHERE_JOBS: '2'
+      SPHERE_TIMEOUT: '5400'
+    steps:
+      - name: Require all scheduled groups
+        if: >-
+          (github.event_name == 'pull_request' || inputs.mode == 'pr') &&
+          (needs.graph.result != 'success' ||
+          (needs.graph.outputs.common == 'true' && needs.common.result != 'success') ||
+          (needs.graph.outputs.parallel == 'true' && needs.branch.result != 'success'))
+        run: exit 1
+      - *baseline
+      - *candidate
+      - *merge
+      - name: Verify reviewed interfaces and generated materials
+        working-directory: base
+        run: |
+          python3 scripts/audit.py
+          python3 scripts/community.py --check
+          python3 formal/review_check.py
+          python3 formal/check_cards.py
+      - *select
+      - *imports
+      - *install
+      - name: Download compiled proof modules
+        if: needs.graph.outputs.parallel == 'true'
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: 'sphere-*'
+          path: base/logs/incoming
       - name: Verify selected Lean targets
         if: steps.plan.outputs.lean == 'true'
         working-directory: base
