@@ -1,0 +1,75 @@
+import SphereWork.M342.Canon.Cert
+import SphereWork.M342.Boxes3
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+open Sphere.Work.M341.Cert
+
+theorem lf3_600 : (chkOpt b3_n1275 1 false).isNone = true := by decide +kernel
+theorem lf3_601 : (chkOpt b3_n1269 1 false).isNone = true := by decide +kernel
+theorem lf3_602 : (chkOpt b3_n1265 2 false).isNone = true := by decide +kernel
+theorem lf3_603 : (chkOpt b3_n1263 1 false).isNone = true := by decide +kernel
+theorem lf3_604 : (chkOpt b3_n1237 2 false).isNone = true := by decide +kernel
+theorem lf3_605 : (chkOpt b3_n1235 2 false).isNone = true := by decide +kernel
+theorem lf3_606 : (chkOpt b3_n1284 3 false).isNone = true := by decide +kernel
+theorem lf3_607 : (chkOpt b3_n1286 1 false).isNone = true := by decide +kernel
+theorem lf3_608 : (chkOpt b3_n1288 1 false).isNone = true := by decide +kernel
+theorem lf3_609 : (chkOpt b3_n1292 2 false).isNone = true := by decide +kernel
+theorem lf3_610 : (chkOpt b3_n1300 1 false).isNone = true := by decide +kernel
+theorem lf3_611 : (chkOpt b3_n1304 1 false).isNone = true := by decide +kernel
+theorem lf3_612 : (chkOpt b3_n1306 2 false).isNone = true := by decide +kernel
+theorem lf3_613 : (chkOpt b3_n1307 1 false).isNone = true := by decide +kernel
+theorem lf3_614 : (chkOpt b3_n1303 1 false).isNone = true := by decide +kernel
+theorem lf3_615 : (chkOpt b3_n1299 1 false).isNone = true := by decide +kernel
+theorem lf3_616 : (chkOpt b3_n1297 2 false).isNone = true := by decide +kernel
+theorem lf3_617 : (chkOpt b3_n1295 2 false).isNone = true := by decide +kernel
+theorem lf3_618 : (chkOpt b3_n1291 1 false).isNone = true := by decide +kernel
+theorem lf3_619 : (chkOpt b3_n1283 1 false).isNone = true := by decide +kernel
+theorem lf3_620 : (chkOpt b3_n1310 2 false).isNone = true := by decide +kernel
+theorem lf3_621 : (chkOpt b3_n1312 1 false).isNone = true := by decide +kernel
+theorem lf3_622 : (chkOpt b3_n1314 1 false).isNone = true := by decide +kernel
+theorem lf3_623 : (chkOpt b3_n1318 2 false).isNone = true := by decide +kernel
+theorem lf3_624 : (chkOpt b3_n1328 2 false).isNone = true := by decide +kernel
+theorem lf3_625 : (chkOpt b3_n1330 1 false).isNone = true := by decide +kernel
+theorem lf3_626 : (chkOpt b3_n1334 2 false).isNone = true := by decide +kernel
+theorem lf3_627 : (chkOpt b3_n1335 2 false).isNone = true := by decide +kernel
+theorem lf3_628 : (chkOpt b3_n1333 1 false).isNone = true := by decide +kernel
+theorem lf3_629 : (chkOpt b3_n1327 1 false).isNone = true := by decide +kernel
+theorem lf3_630 : (chkOpt b3_n1325 1 false).isNone = true := by decide +kernel
+theorem lf3_631 : (chkOpt b3_n1323 1 false).isNone = true := by decide +kernel
+theorem lf3_632 : (chkOpt b3_n1321 2 false).isNone = true := by decide +kernel
+theorem lf3_633 : (chkOpt b3_n1317 1 false).isNone = true := by decide +kernel
+theorem lf3_634 : (chkOpt b3_n1309 2 false).isNone = true := by decide +kernel
+theorem lf3_635 : (chkOpt b3_n1279 1 false).isNone = true := by decide +kernel
+theorem lf3_636 : (chkOpt b3_n1231 1 false).isNone = true := by decide +kernel
+theorem lf3_637 : (chkOpt b3_n819 1 false).isNone = true := by decide +kernel
+theorem lf3_638 : (chkOpt b3_n89 2 false).isNone = true := by decide +kernel
+theorem lf3_639 : (chkOpt b3_n87 2 false).isNone = true := by decide +kernel
+theorem lf3_640 : (chkOpt b3_n81 1 false).isNone = true := by decide +kernel
+theorem lf3_641 : (chkOpt b3_n79 1 false).isNone = true := by decide +kernel
+theorem lf3_642 : (chkOpt b3_n77 1 false).isNone = true := by decide +kernel
+theorem lf3_643 : (chkOpt b3_n71 1 false).isNone = true := by decide +kernel
+theorem lf3_644 : (chkOpt b3_n69 1 false).isNone = true := by decide +kernel
+theorem lf3_645 : (chkOpt b3_n67 1 false).isNone = true := by decide +kernel
+theorem lf3_646 : (chkOpt b3_n65 1 false).isNone = true := by decide +kernel
+theorem lf3_647 : (chkOpt b3_n63 1 false).isNone = true := by decide +kernel
+theorem lf3_648 : (chkOpt b3_n61 1 false).isNone = true := by decide +kernel
+theorem lf3_649 : (chkOpt b3_n57 1 false).isNone = true := by decide +kernel
+theorem lf3_650 : (chkOpt b3_n55 1 false).isNone = true := by decide +kernel
+theorem lf3_651 : (chkOpt b3_n45 1 false).isNone = true := by decide +kernel
+theorem lf3_652 : (chkOpt b3_n43 1 false).isNone = true := by decide +kernel
+theorem lf3_653 : (chkOpt b3_n41 1 false).isNone = true := by decide +kernel
+theorem lf3_654 : (chkOpt b3_n39 1 false).isNone = true := by decide +kernel
+theorem lf3_655 : (chkOpt b3_n35 1 false).isNone = true := by decide +kernel
+theorem lf3_656 : (chkOpt b3_n33 1 false).isNone = true := by decide +kernel
+theorem lf3_657 : (chkOpt b3_n31 1 false).isNone = true := by decide +kernel
+theorem lf3_658 : (chkOpt b3_n29 1 false).isNone = true := by decide +kernel
+theorem lf3_659 : (chkOpt b3_n27 1 false).isNone = true := by decide +kernel
+theorem lf3_660 : (chkOpt b3_n25 1 false).isNone = true := by decide +kernel
+theorem lf3_661 : (chkOpt b3_n23 1 false).isNone = true := by decide +kernel
+theorem lf3_662 : (chkOpt b3_n21 1 false).isNone = true := by decide +kernel
+theorem lf3_663 : (chkOpt b3_n19 1 false).isNone = true := by decide +kernel
+theorem lf3_664 : (chkOpt b3_n17 1 false).isNone = true := by decide +kernel
+theorem lf3_665 : (chkOpt b3_n13 1 false).isNone = true := by decide +kernel
+theorem lf3_666 : (chkOpt b3_n11 1 false).isNone = true := by decide +kernel
+theorem lf3_667 : (chkOpt b3_n7 1 false).isNone = true := by decide +kernel
+theorem lf3_668 : (chkOpt b3_n5 1 false).isNone = true := by decide +kernel
