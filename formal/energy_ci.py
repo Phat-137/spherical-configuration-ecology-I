@@ -57,7 +57,14 @@ def compile_set(d,labels,stage):
         out=cache/(m.replace(".","/")+".olean")
         out.parent.mkdir(parents=True,exist_ok=True)
         print("Building",m,flush=True)
-        b.run_lean(["-o",str(out),str(source(m).relative_to(root))],env)
+        # Lean 4.36 names the Nat.strong_induction_on alternative ind.
+        if m.startswith("AllS."):
+            src=source(m).read_bytes()
+            fixed=re.sub(rb"(using Nat\.strong_induction_on with\r?\n[ \t]*\| )h ",rb"\g<1>ind ",src)
+            if fixed!=src:
+                print("Adapt strong induction label",m,flush=True)
+                source(m).write_bytes(fixed)
+        b.run_lean(["-DmaxHeartbeats=10000000","-o",str(out),str(source(m).relative_to(root))],env)
     sorter=TopologicalSorter({m:set(d[m])&targets for m in targets})
     sorter.prepare()
     with ThreadPoolExecutor(max_workers=1) as pool:

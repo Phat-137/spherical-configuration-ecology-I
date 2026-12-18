@@ -60,13 +60,32 @@ jobs:
           path: formal
           merge-multiple: true
       - run: python3 energy_ci.py audit7
+  restore:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 4, 5, 6, 7]
+    steps:
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50295145064
+          name: 0-${{ matrix.shard }}
+          path: restored
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: 0-${{ matrix.shard }}
+          path: restored/0-${{ matrix.shard }}.tar
+          if-no-files-found: error
+          retention-days: 14
   wave0:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: [0, 3]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -108,7 +127,7 @@ jobs:
   wave1:
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    needs: wave0
+    needs: [wave0, restore]
     strategy:
       fail-fast: false
       matrix:
