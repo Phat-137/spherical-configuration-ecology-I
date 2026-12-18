@@ -1,0 +1,407 @@
+name: Pinned energy proofs and PRs 859-863
+on:
+  push:
+    branches: [verify/energy-imports]
+permissions:
+  contents: read
+  actions: read
+defaults:
+  run:
+    working-directory: formal
+env:
+  SPHERE_JOBS: "1"
+  SPHERE_TIMEOUT: "18800"
+jobs:
+  seven:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Lean and dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          python3 bootstrap.py
+          rm -f "$RUNNER_TEMP/lean.tar.zst"
+      - run: python3 energy_ci.py seven
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: seven
+          path: formal/seven.tar
+          retention-days: 14
+          if-no-files-found: error
+  audit7:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    needs: seven
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Lean and dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          python3 bootstrap.py
+          rm -f "$RUNNER_TEMP/lean.tar.zst"
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: 'seven'
+          path: formal
+          merge-multiple: true
+      - run: python3 energy_ci.py audit7
+  wave0:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Lean and dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          python3 bootstrap.py
+          rm -f "$RUNNER_TEMP/lean.tar.zst"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: lukasliehr/Energy-Minimization-8-Points
+          ref: 51c415bc78d4c3b164e4296d458a9d0e98c3f74d
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            LeanCode/AllS
+            LeanCode/LargeS
+      - id: plan
+        run: python3 energy_ci.py 0-${{ matrix.shard }} deps
+      - if: steps.plan.outputs.deps != ''
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: ${{ contains(steps.plan.outputs.deps, ',') && format('{{{0}}}', steps.plan.outputs.deps) || steps.plan.outputs.deps }}
+          path: formal
+          merge-multiple: true
+      - run: python3 energy_ci.py 0-${{ matrix.shard }} build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: 0-${{ matrix.shard }}
+          path: formal/0-${{ matrix.shard }}.tar
+          retention-days: 14
+          if-no-files-found: error
+  wave1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    needs: wave0
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Lean and dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          python3 bootstrap.py
+          rm -f "$RUNNER_TEMP/lean.tar.zst"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: lukasliehr/Energy-Minimization-8-Points
+          ref: 51c415bc78d4c3b164e4296d458a9d0e98c3f74d
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            LeanCode/AllS
+            LeanCode/LargeS
+      - id: plan
+        run: python3 energy_ci.py 1-${{ matrix.shard }} deps
+      - if: steps.plan.outputs.deps != ''
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: ${{ contains(steps.plan.outputs.deps, ',') && format('{{{0}}}', steps.plan.outputs.deps) || steps.plan.outputs.deps }}
+          path: formal
+          merge-multiple: true
+      - run: python3 energy_ci.py 1-${{ matrix.shard }} build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: 1-${{ matrix.shard }}
+          path: formal/1-${{ matrix.shard }}.tar
+          retention-days: 14
+          if-no-files-found: error
+  wave2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    needs: wave1
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Lean and dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          python3 bootstrap.py
+          rm -f "$RUNNER_TEMP/lean.tar.zst"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: lukasliehr/Energy-Minimization-8-Points
+          ref: 51c415bc78d4c3b164e4296d458a9d0e98c3f74d
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            LeanCode/AllS
+            LeanCode/LargeS
+      - id: plan
+        run: python3 energy_ci.py 2-${{ matrix.shard }} deps
+      - if: steps.plan.outputs.deps != ''
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: ${{ contains(steps.plan.outputs.deps, ',') && format('{{{0}}}', steps.plan.outputs.deps) || steps.plan.outputs.deps }}
+          path: formal
+          merge-multiple: true
+      - run: python3 energy_ci.py 2-${{ matrix.shard }} build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: 2-${{ matrix.shard }}
+          path: formal/2-${{ matrix.shard }}.tar
+          retention-days: 14
+          if-no-files-found: error
+  wave3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    needs: wave2
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Lean and dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          python3 bootstrap.py
+          rm -f "$RUNNER_TEMP/lean.tar.zst"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: lukasliehr/Energy-Minimization-8-Points
+          ref: 51c415bc78d4c3b164e4296d458a9d0e98c3f74d
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            LeanCode/AllS
+            LeanCode/LargeS
+      - id: plan
+        run: python3 energy_ci.py 3-${{ matrix.shard }} deps
+      - if: steps.plan.outputs.deps != ''
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: ${{ contains(steps.plan.outputs.deps, ',') && format('{{{0}}}', steps.plan.outputs.deps) || steps.plan.outputs.deps }}
+          path: formal
+          merge-multiple: true
+      - run: python3 energy_ci.py 3-${{ matrix.shard }} build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: 3-${{ matrix.shard }}
+          path: formal/3-${{ matrix.shard }}.tar
+          retention-days: 14
+          if-no-files-found: error
+  wave4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    needs: wave3
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Lean and dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          python3 bootstrap.py
+          rm -f "$RUNNER_TEMP/lean.tar.zst"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: lukasliehr/Energy-Minimization-8-Points
+          ref: 51c415bc78d4c3b164e4296d458a9d0e98c3f74d
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            LeanCode/AllS
+            LeanCode/LargeS
+      - id: plan
+        run: python3 energy_ci.py 4-${{ matrix.shard }} deps
+      - if: steps.plan.outputs.deps != ''
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: ${{ contains(steps.plan.outputs.deps, ',') && format('{{{0}}}', steps.plan.outputs.deps) || steps.plan.outputs.deps }}
+          path: formal
+          merge-multiple: true
+      - run: python3 energy_ci.py 4-${{ matrix.shard }} build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: 4-${{ matrix.shard }}
+          path: formal/4-${{ matrix.shard }}.tar
+          retention-days: 14
+          if-no-files-found: error
+  wave5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    needs: wave4
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Lean and dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          python3 bootstrap.py
+          rm -f "$RUNNER_TEMP/lean.tar.zst"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: lukasliehr/Energy-Minimization-8-Points
+          ref: 51c415bc78d4c3b164e4296d458a9d0e98c3f74d
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            LeanCode/AllS
+            LeanCode/LargeS
+      - id: plan
+        run: python3 energy_ci.py 5-${{ matrix.shard }} deps
+      - if: steps.plan.outputs.deps != ''
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: ${{ contains(steps.plan.outputs.deps, ',') && format('{{{0}}}', steps.plan.outputs.deps) || steps.plan.outputs.deps }}
+          path: formal
+          merge-multiple: true
+      - run: python3 energy_ci.py 5-${{ matrix.shard }} build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: 5-${{ matrix.shard }}
+          path: formal/5-${{ matrix.shard }}.tar
+          retention-days: 14
+          if-no-files-found: error
+  wave6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    needs: wave5
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Lean and dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          python3 bootstrap.py
+          rm -f "$RUNNER_TEMP/lean.tar.zst"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: lukasliehr/Energy-Minimization-8-Points
+          ref: 51c415bc78d4c3b164e4296d458a9d0e98c3f74d
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            LeanCode/AllS
+            LeanCode/LargeS
+      - id: plan
+        run: python3 energy_ci.py 6-${{ matrix.shard }} deps
+      - if: steps.plan.outputs.deps != ''
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: ${{ contains(steps.plan.outputs.deps, ',') && format('{{{0}}}', steps.plan.outputs.deps) || steps.plan.outputs.deps }}
+          path: formal
+          merge-multiple: true
+      - run: python3 energy_ci.py 6-${{ matrix.shard }} build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: 6-${{ matrix.shard }}
+          path: formal/6-${{ matrix.shard }}.tar
+          retention-days: 14
+          if-no-files-found: error
+  audit8:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    needs: wave6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Lean and dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          python3 bootstrap.py
+          rm -f "$RUNNER_TEMP/lean.tar.zst"
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: '*-*'
+          path: formal
+          merge-multiple: true
+      - run: python3 energy_ci.py audit8

@@ -1,0 +1,136 @@
+"""From formal/, build each pinned proof once, then audit the PRs independently."""
+from pathlib import Path
+import hashlib, os, re, subprocess, sys, tarfile, urllib.request
+import accept, build_local as b
+from external.check_sources import INPUTS
+from make_tasks import parse
+from graphlib import TopologicalSorter
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+
+seven="ThomsonN7.Solution"
+eight="ThomsonCompact.Main.Final"
+cache=b.CACHE
+root=Path.cwd()
+def source(m):
+    return root/(m.replace(".","/")+".lean")
+
+def graph():
+    deps={}
+    def visit(m):
+        if m in deps:return
+        text=source(m).read_text(encoding="utf8")
+        deps[m]=[x for x in re.findall(r"^(?:(?:public|meta|private|all) )*import[ \t]+([\w.]+)",text,re.M)
+                 if x.split(".")[0] in ("Lean_Code","ThomsonCompact","AllS","Pilot","Blueprint")]
+        for x in deps[m]:visit(x)
+    visit(eight)
+    return deps
+
+def plan(d):
+
+    order=list(TopologicalSorter({m:sorted(d[m]) for m in sorted(d)}).static_order())
+    remaining=set(d)
+    labels={}
+    for wave in range(30):
+        ancestors={}
+        clusters={}
+        for m in order:
+            if m not in remaining: continue
+            merged={m}
+            for x in d[m]:
+                if x in remaining:merged.update(clusters.get(x,()))
+            if any(x in remaining and x not in clusters for x in d[m]) or len(merged)>220:continue
+            for x in merged:clusters[x]=merged
+        bins=[[] for _ in range(min(18,(len(clusters)+119)//120))]
+        for c in sorted({tuple(sorted(v)) for v in clusters.values()},key=lambda t:(-len(t),t)):
+            min(bins,key=len).extend(c)
+        for i,ms in enumerate(bins):
+            for m in ms:labels[m]=f"{wave}-{i}"
+        remaining.difference_update(clusters)
+        print(wave,len(clusters),max(map(len,bins)),len(remaining))
+        if not remaining:return labels
+    raise ValueError("too many stages")
+
+def compile_set(d,labels,stage):
+    targets={m for m in d if labels[m]==stage}
+    env=b.environment()
+    def compile_one(m):
+        out=cache/(m.replace(".","/")+".olean")
+        out.parent.mkdir(parents=True,exist_ok=True)
+        print("Building",m,flush=True)
+        b.run_lean(["-o",str(out),str(source(m).relative_to(root))],env)
+    sorter=TopologicalSorter({m:set(d[m])&targets for m in targets})
+    sorter.prepare()
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        jobs={}
+        while sorter.is_active():
+            for m in sorter.get_ready():jobs[pool.submit(compile_one,m)]=m
+            for job in wait(jobs,return_when=FIRST_COMPLETED).done:
+                job.result()
+                sorter.done(jobs.pop(job))
+    with tarfile.open(stage+".tar","w") as tar:
+        for m in sorted(targets):
+            f=cache/m.replace(".","/")
+            for file in f.parent.glob(f.name+".*"):
+                tar.add(file,arcname=file.relative_to(cache))
+
+def unpack(stage):
+    with tarfile.open(stage+".tar") as tar:tar.extractall(cache,filter="data")
+
+def audit(is7):
+    mod=seven if is7 else eight
+    names=["ThomsonN7."+n for n in ("pentBipyramid_mem","thomson_seven","thomson_seven_unique")] if is7 else ["ThomsonCompact.Statement.all_s_global_optimality"]
+    env=b.environment()
+    accept.run("import "+mod+"\n"+"".join("#print axioms "+n+"\n" for n in names),env,names)
+    db=parse()[0]
+    failed=[]
+    for k in (["M637","M638"] if is7 else ["M593","M594","M595"]):
+        try:accept.batch(db,[k],env)
+        except (Exception,SystemExit) as e:
+            print("::error::",k,e)
+            failed.append(k)
+    if failed:sys.exit("Failed: "+str(failed))
+
+def verify_file(f,idx):
+    if hashlib.sha256(f.read_bytes()).hexdigest()!=INPUTS[idx][1]:
+        sys.exit("Upstream source mismatch: "+str(f))
+
+def main(stage):
+    if stage=="seven":
+        f=source(seven)
+        f.parent.mkdir(exist_ok=True)
+        urllib.request.urlretrieve(INPUTS[0][0],f)
+        verify_file(f,0)
+        compile_set({seven:[]},{seven:stage},stage)
+        return
+    if stage=="audit7":
+        unpack("seven")
+        return audit(True)
+    if stage=="audit8":
+        for f in root.glob("*-*.tar"):unpack(f.stem)
+        return audit(False)
+    repo=root.parent/"upstream"
+    sha=subprocess.check_output(["git","-C",str(repo),"rev-parse","HEAD"],text=True).strip()
+    if sha!="51c415bc78d4c3b164e4296d458a9d0e98c3f74d":sys.exit("Wrong upstream revision")
+    for name in ("Lean_Code","ThomsonCompact","Blueprint","AllS","Pilot"):
+        folder=repo/"LeanCode"/("LargeS" if name=="Lean_Code" else "AllS")/name
+        if not Path(name).exists():folder.rename(Path(name))
+    verify_file(source(eight),2)
+    verify_file(source("ThomsonCompact.Main.Bridge"),1)
+    d=graph()
+    labels=plan(d)
+    assert len(d)==11930 and stage in labels.values()
+    if sys.argv[2]=="deps":
+        needed=set()
+        def collect(m):
+            if m in needed:return
+            needed.add(m)
+            for x in d[m]:collect(x)
+        for m in d:
+            if labels[m]==stage:collect(m)
+        deps=sorted({labels[m] for m in needed}-{stage})
+        with open(os.environ["GITHUB_OUTPUT"],"a") as out:print("deps="+",".join(deps),file=out)
+        return
+    for f in root.glob("*-*.tar"):unpack(f.stem)
+    compile_set(d,labels,stage)
+
+if __name__=="__main__":main(sys.argv[1])
