@@ -13,12 +13,6 @@ jobs:
         with:
           persist-credentials: false
           ref: 21735a39ccce0f294f8cad0d646cd5d5bd842e21
-      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
-        with:
-          github-token: ${{ github.token }}
-          run-id: 50294043190
-          path: shards
-          merge-multiple: true
       - name: Check original receipt, coverage and dependency stamps, collect results without compiling
         env:
           GH_TOKEN: ${{ github.token }}
@@ -33,6 +27,24 @@ jobs:
           head='21735a39ccce0f294f8cad0d646cd5d5bd842e21'
           assert run['head_sha']==head==job['head_sha'] and run['conclusion']==job['conclusion']=='success'
           assert job['name']=='join' and job['run_id']==run['id'] and run['run_attempt']==1
+          import io,zipfile,time,concurrent.futures as cf
+          shards=Path('shards')
+          shards.mkdir()
+          files=[a for p in [1,2] for a in gh('actions/runs/50294043190/artifacts?per_page=100&page='+str(p))['artifacts'] if a['name']!='common']
+          assert len(files)==145
+          def download(a):
+              name=a['name']+'.tar'
+              for attempt in range(6):
+                  try:
+                      data=subprocess.check_output(['gh','api','repos/{owner}/{repo}/actions/artifacts/'+str(a['id'])+'/zip'])
+                      assert 'sha256:'+hashlib.sha256(data).hexdigest()==a['digest']
+                      z=zipfile.ZipFile(io.BytesIO(data))
+                      (shards/name).write_bytes(z.read(name))
+                      return
+                  except Exception:
+                      if attempt==5:raise
+                      time.sleep(2**attempt)
+          with cf.ThreadPoolExecutor(4) as pool:list(pool.map(download,files))
           sys.path.insert(0,'scripts')
           import check_submission as gate
           import build_local as build
