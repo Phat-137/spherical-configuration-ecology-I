@@ -53,6 +53,83 @@ def plan(d):
 # Match the exact pinned upstream files before adapting proof steps for Lean 4.36.
 # These replacements leave the statements and dependencies unchanged.
 ADAPT = {
+    "AllS.Units.N_AI.N_matrix_polynomials.N_bernstein_interval": ("317ff84cd21a420b3fa9760a7cc30fba7341f4169e1515f47bf6cb5d852c43d3", [
+        ("""def bernsteinHullBound""".encode(), """private lemma control_le_hull {n : ℕ} (f : Fin (n+1) → ℝ) (i : Fin (n+1)) :
+    f i ≤ Finset.univ.sup' Finset.univ_nonempty f :=
+  Finset.le_sup' f (Finset.mem_univ i)
+
+def bernsteinHullBound""".encode()),
+        ("""exact Finset.le_sup' (fun j=>|bernsteinControls mid j|+bernsteinRadii rad j) (Finset.mem_univ i)""".encode(), """unfold bernsteinHullBound
+        exact control_le_hull (fun j=>|bernsteinControls mid j|+bernsteinRadii rad j) i""".encode()),
+    ]),
+    "Lean_Code.SliceCovering": ("76aa8963946b6dfe77997f89b4eaaeb4555247260d1c90f0876c37f639d4a696", [
+        ("""  have hrad : aInf ^ 2 < sliceTargetDen := by
+    unfold sliceTargetDen
+    linarith [aInf_mem_Ioo.2]
+  have hdot : ∀ᶠ Y in nhds P, sliceDot Y ^ 2 < sliceTargetDen := by
+    have hc : ContinuousAt (fun Y => sliceDot Y ^ 2) P := sliceDot_continuous.continuousAt.pow 2
+    have hv : sliceDot P ^ 2 < sliceTargetDen := by rw [sliceDot_P]; exact hrad
+    exact hc.tendsto.eventually (eventually_lt_nhds hv)
+  have hcoords : ContinuousAt (fun Y => coordinateInverse (alignedConfiguration Y)) P :=
+    ContinuousAt.comp (f := alignedConfiguration)
+      coordinateInverse_continuous.continuousAt alignedConfiguration_continuousAt
+  have hcoordsmall : ∀ᶠ Y in nhds P, ‖coordinateInverse (alignedConfiguration Y)‖ < ε := by
+    have hcenter : ‖coordinateInverse (alignedConfiguration P)‖ < ε := by
+      rw [alignedConfiguration_P, coordinateInverse_P, norm_zero]
+      exact hε
+    exact hcoords.norm.tendsto.eventually (eventually_lt_nhds hcenter)
+  have hside : ∀ i : Fin 8, ∀ᶠ Y in nhds P,
+      0 < inner ℝ (alignedConfiguration Y i) (polarP i) := by
+    intro i
+    have hc : ContinuousAt (fun Y => inner ℝ (alignedConfiguration Y i) (polarP i)) P :=
+      ((continuousAt_pi.mp alignedConfiguration_continuousAt) i).inner continuousAt_const
+    have hcenter : 0 < inner ℝ (alignedConfiguration P i) (polarP i) := by
+      rw [alignedConfiguration_P, P_eq_polarP]
+      simp [polarP_norm]
+    exact hc.tendsto.eventually (eventually_gt_nhds hcenter)
+""".encode(), """""".encode()),
+        ("""/-- Every sufficiently nearby""".encode(), """private lemma chart_lt_near (g : (Fin 8 → ℝ³) → ℝ) (x : Fin 8 → ℝ³)
+    (c : ℝ) (hg : ContinuousAt g x) (h : g x < c) :
+    ∀ᶠ y in nhds x, g y < c :=
+  hg.tendsto.eventually (eventually_lt_nhds h)
+
+private lemma chart_dot_near :
+    ∀ᶠ Y in nhds P, sliceDot Y ^ 2 < sliceTargetDen := by
+  have hrad : aInf ^ 2 < sliceTargetDen := by
+    unfold sliceTargetDen
+    linarith [aInf_mem_Ioo.2]
+  refine chart_lt_near (fun Y => sliceDot Y ^ 2) P sliceTargetDen
+    (sliceDot_continuous.continuousAt.pow 2) ?_
+  change sliceDot P ^ 2 < sliceTargetDen
+  rw [sliceDot_P]
+  exact hrad
+
+private lemma chart_norm_near (ε : ℝ) (hε : 0 < ε) :
+    ∀ᶠ Y in nhds P, ‖coordinateInverse (alignedConfiguration Y)‖ < ε := by
+  have hc : ContinuousAt (fun Y => coordinateInverse (alignedConfiguration Y)) P :=
+    ContinuousAt.comp (f := alignedConfiguration)
+      coordinateInverse_continuous.continuousAt alignedConfiguration_continuousAt
+  refine chart_lt_near (fun Y => ‖coordinateInverse (alignedConfiguration Y)‖) P ε hc.norm ?_
+  change ‖coordinateInverse (alignedConfiguration P)‖ < ε
+  rw [alignedConfiguration_P, coordinateInverse_P, norm_zero]
+  exact hε
+
+private lemma chart_pos_near (g : (Fin 8 → ℝ³) → ℝ) (x : Fin 8 → ℝ³)
+    (hg : ContinuousAt g x) (h : 0 < g x) : ∀ᶠ y in nhds x, 0 < g y :=
+  hg.tendsto.eventually (eventually_gt_nhds h)
+
+private lemma chart_side_near (i : Fin 8) :
+    ∀ᶠ Y in nhds P, 0 < inner ℝ (alignedConfiguration Y i) (polarP i) := by
+  have hc : ContinuousAt (fun Y => inner ℝ (alignedConfiguration Y i) (polarP i)) P :=
+    ((continuousAt_pi.mp alignedConfiguration_continuousAt) i).inner continuousAt_const
+  have hv : 0 < inner ℝ (alignedConfiguration P i) (polarP i) := by
+    rw [alignedConfiguration_P, P_eq_polarP, real_inner_self_eq_norm_sq, polarP_norm, one_pow]
+    exact zero_lt_one
+  exact chart_pos_near (fun Y => inner ℝ (alignedConfiguration Y i) (polarP i)) P hc hv
+
+/-- Every sufficiently nearby""".encode()),
+        ("""hdot.and (hcoordsmall.and (Filter.eventually_all.mpr hside))""".encode(), """chart_dot_near.and ((chart_norm_near ε hε).and (Filter.eventually_all.mpr chart_side_near))""".encode()),
+    ]),
     "Lean_Code.PackingMaximum": (
         "8fa68d158fcbccc3f103f492d3e8d3619c8504ef8041e9a2321010de597566df", [
         ("""lemma inner_le_packingMaxInner""".encode(), """private lemma member_le_max {α : Type} (s : Finset α) (hs : s.Nonempty)
