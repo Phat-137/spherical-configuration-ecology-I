@@ -1,0 +1,59 @@
+name: Preserve verified M636 modules
+on:
+  push:
+    branches: [verify/archive636]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: 21735a39ccce0f294f8cad0d646cd5d5bd842e21
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50294043190
+          path: shards
+          merge-multiple: true
+      - name: Check original receipt, coverage and dependency stamps, collect results without compiling
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,subprocess,sys,os,tarfile
+          from pathlib import Path
+          def gh(path):
+              return json.loads(subprocess.check_output(['gh','api','repos/{owner}/{repo}/'+path]))
+          run=gh('actions/runs/50294043190')
+          job=gh('actions/jobs/155168882577')
+          head='21735a39ccce0f294f8cad0d646cd5d5bd842e21'
+          assert run['head_sha']==head==job['head_sha'] and run['conclusion']==job['conclusion']=='success'
+          assert job['name']=='join' and job['run_id']==run['id'] and run['run_attempt']==1
+          sys.path.insert(0,'scripts')
+          import check_submission as gate
+          import build_local as build
+          import accept
+          for n in ['final']+['batch-'+str(i) for i in range(144)]:
+              with tarfile.open('shards/'+n+'.tar') as tar:tar.extractall(build.CACHE,filter='data')
+          files=['formal/SphereProofs/M636.lean']+sorted(str(f) for f in Path('formal/SphereWork/M636').glob('*.lean'))
+          assert len(files)==181
+          build.REQUIRED.update(f[7:-5].replace('/','.') for f in files)
+          build.run_lean=lambda *args:sys.exit('Missing or stale import')
+          build.compile_modules(['SphereProofs.M636'],{'verify':'only'})
+          receipt=dict(started=job['started_at'],passed=True,incremental=False,interface=json.loads(Path('formal/tasks.json').read_text())['version'],toolchain=Path('formal/lean-toolchain').read_text().strip(),sha256={f:hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in files},base='5c465c3654027684700996444bd6cd84c7da8438',candidate=head,head=head,tasks=['M636'],parts=[],archive=gate.export_modules(files),axiomAllowlist=sorted(accept.ALLOW),verificationRun=run['html_url'],verificationJob=job['html_url'],method='Repack only. The earlier parallel join audited verifiedM636 using accept.batch and 144 batches plus seed.')
+          Path('logs/submission.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: lean-modules-${{ github.run_id }}-${{ github.run_attempt }}
+          path: logs/modules/
+          retention-days: 90
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: lean-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: logs/submission.json
+          retention-days: 90
