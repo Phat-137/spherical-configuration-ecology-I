@@ -50,6 +50,41 @@ def plan(d):
         if not remaining:return labels
     raise ValueError("too many stages")
 
+# Match the exact pinned upstream files before adapting proof steps for Lean 4.36.
+# These replacements leave the statements and dependencies unchanged.
+ADAPT = {
+    "Lean_Code.ContactGeometry": (
+        "49a084bef0dba54a4b4fbae992b3677400f115e09e78436257c7a9ee0e478fc2", [
+            (b'  norm_num\n  dsimp\n  linear_combination h', b'  norm_num\n  linear_combination h'),
+        ]),
+    "AllS.Units.N_AI.N_scalar_models.N_cauchy_low_high": (
+        "e4735fd1b77e4223467c83d72cf3eff55ecff8e02e2ed6312a7daba690fd8620", [
+            (b'Polynomial.finset_sum_coeff', b'Polynomial.finsetSum_coeff'),
+            (b'Polynomial.eval_finset_sum', b'Polynomial.eval_finsetSum'),
+            (b'Polynomial.coeff_monomial]', b'Polynomial.coeff_monomial_apply]'),
+            (b'Polynomial.coeff_monomial, cauchyCoeff', b'Polynomial.coeff_monomial_apply, cauchyCoeff'),
+        ]),
+    "AllS.Units.N_AI.N_scalar_models.N_entire_remainder": (
+        "715558fe832c0caafebf16372705a06b5c497e7bea94f733efe891d01254e4e5", [
+            (b'intervalIntegral.integral_finset_sum', b'intervalIntegral.integral_finsetSum'),
+        ]),
+}
+
+def adapt(m):
+    if m not in ADAPT:
+        return
+    digest, edits = ADAPT[m]
+    path = source(m)
+    src = path.read_bytes()
+    if hashlib.sha256(src).hexdigest() != digest:
+        raise ValueError(f"Unexpected source for {m}")
+    for old, new in edits:
+        if src.count(old) != 1:
+            raise ValueError(f"Unexpected proof text in {m}")
+        src = src.replace(old, new)
+    path.write_bytes(src)
+    print("Adapt proof for Lean 4.36", m, flush=True)
+
 def compile_set(d,labels,stage):
     targets={m for m in d if labels[m]==stage}
     env=b.environment()
@@ -57,6 +92,7 @@ def compile_set(d,labels,stage):
         out=cache/(m.replace(".","/")+".olean")
         out.parent.mkdir(parents=True,exist_ok=True)
         print("Building",m,flush=True)
+        adapt(m)
         # Lean 4.36 names the Nat.strong_induction_on alternative ind.
         if m.startswith("AllS."):
             src=source(m).read_bytes()
