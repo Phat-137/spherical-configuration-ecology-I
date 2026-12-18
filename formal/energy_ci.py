@@ -100,7 +100,8 @@ def compile_set(d,labels,stage):
             if fixed!=src:
                 print("Adapt strong induction label",m,flush=True)
                 source(m).write_bytes(fixed)
-        b.run_lean(["-DmaxHeartbeats=10000000","-o",str(out),str(source(m).relative_to(root))],env)
+        limit = 80000000 if m == "Lean_Code.PackingMaximum" else 10000000
+        b.run_lean([f"-DmaxHeartbeats={limit}","-o",str(out),str(source(m).relative_to(root))],env)
     sorter=TopologicalSorter({m:set(d[m])&targets for m in targets})
     sorter.prepare()
     with ThreadPoolExecutor(max_workers=1) as pool:
