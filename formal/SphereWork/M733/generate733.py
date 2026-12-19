@@ -3,7 +3,8 @@ from fractions import Fraction as F
 from pathlib import Path
 import io,gzip,json,argparse,math,tarfile,tempfile,subprocess as sp
 from forest733 import inp,vec,q
-from archive733 import bridge,root
+from archive733 import root
+from archive_fast import bridge
 from archive_routes import read_block,ledger_source,route_source
 from params733 import collect,program
 
@@ -37,12 +38,12 @@ theorem reg : input.regular = true := by decide +kernel
 theorem clip : input.clipAll plan.a = true := by decide +kernel
 """
 def render(i,b,r,p,log,k,start):
-    from matrix733 import rows
+    from matrix_fast import rows
     ns=f'Sphere.M733Proof.Mid.Archive.Leaf{i}'
     old=f'CertM733B{k}P{start+6*((i-start)//6)}.Leaf{i}'
-    s='import SphereWork.M733.CompleteCell\n'+bridge(log,k,i,start)
-    s+=f'\nnamespace {ns}\nset_option maxHeartbeats 0\nset_option maxRecDepth 32768\n'
-    s+=setup(r,p)+rows(p)+'\n'+ledger_source(b,old)+'\n'+route_source(b)+'\n'
+    s='import SphereWork.M733.CompleteCell\nimport SphereWork.M733.MatrixFast\n'+bridge(log,k,i,start)
+    s+=f'\nnamespace {ns}\nset_option maxHeartbeats 0\nset_option maxRecDepth 32768\nset_option Elab.async false\n'
+    s+=setup(r,p)+rows(p,width=11)+'\n'+ledger_source(b,old)+'\n'+route_source(b)+'\n'
     signs=' '.join(f'({j})' for j in r[9][4:])
     s+=f"""theorem cert : input.VCert {signs} :=
   FrameBox.complete signs ledgerGood (quad frameBox.reject{' (by decide +kernel)'*(len(b.codes)//2)}) rows reg clip

@@ -2,6 +2,9 @@ name: M733 shard
 on:
   workflow_call:
     inputs:
+      source_run:
+        type: string
+        required: true
       shard:
         type: number
         required: true
@@ -21,6 +24,8 @@ jobs:
     steps:
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run }}
           name: index733-${{ inputs.shard }}
           path: formal
           merge-multiple: true
@@ -34,7 +39,7 @@ jobs:
     needs: plan
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 18
       matrix: ${{ fromJSON(needs.plan.outputs.ranges) }}
     name: V${{ matrix.first }} to V${{ matrix.last }}
     steps:
@@ -91,11 +96,15 @@ jobs:
             论文全文/cert
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run }}
           name: index733-${{ inputs.shard }}
           path: formal
           merge-multiple: true
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run }}
           name: source733-${{ inputs.shard }}
           path: formal
           merge-multiple: true
