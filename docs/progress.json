@@ -12343,7 +12343,7 @@
       "kind": "Lean 大数值证书",
       "coding": false,
       "external": false,
-      "state": "可认领",
+      "state": "已验收",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/288",
       "claim": {},
       "inputs": [
@@ -12352,8 +12352,17 @@
       "users": [
         "M735"
       ],
-      "review": {},
-      "card": "formal/任务卡/M728.md"
+      "review": {
+        "scope": "merged",
+        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/876",
+        "reviewer": "Phat-137",
+        "commit": "03560bcc78c6c4d640cef56b2ade48eb209091c0",
+        "evidence": "audit/reports/03560bcc78c6c4d640cef56b2ade48eb209091c0.json",
+        "digest": "031eb2c10e83e5339668ad4e204585b74bb85fbfff63bf70422992a90ffa97be",
+        "author": "qq290637843"
+      },
+      "card": "formal/任务卡/M728.md",
+      "lines": 24967
     },
     {
       "id": "M729",

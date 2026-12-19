@@ -32936,6 +32936,7 @@
         "SphereTasks.Part7"
       ],
       "main": true,
+      "accepted": true,
       "paperNames": [
         "引理 10.13",
         "引理 10.14"
@@ -33006,7 +33007,7 @@
         "shiftSum": "SphereTasks/Common.lean#L26",
         "antiprism": "SphereTasks/Common.lean#L68"
       },
-      "recognition": "待交付",
+      "recognition": "已验收",
       "signature": "theorem verifiedM728 (hM427 : M427) : M728",
       "numeric": {
         "group": "mirror",
