@@ -1,7 +1,7 @@
 name: M712 complete geometric proof
 on:
   push:
-    branches: [verify/complete-m712]
+    branches: [verify/full-four-v2]
 permissions:
   actions: read
   contents: read

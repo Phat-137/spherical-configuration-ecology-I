@@ -1,7 +1,7 @@
 name: M714 complete geometric proof
 on:
   push:
-    branches: [verify/complete-m714]
+    branches: [verify/full-four-v2]
 permissions:
   actions: read
   contents: read
