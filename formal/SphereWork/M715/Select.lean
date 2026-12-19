@@ -1,0 +1,54 @@
+import SphereWork.M715.Frozen
+namespace Sphere.M715
+
+inductive Speed where
+| fast (e x t : ℤ)
+| diag (e x n : ℤ)
+| freeze
+
+def Speed.valid (v : Speed) (c : Chart) (H R0 w δ : R) : Bool :=
+  match v with
+  | .fast .. => true
+  | .diag .. => decide (0 < (c.a.add c.b).lo)
+  | .freeze => decide (0 < (pencil c H R0 w δ).det.lo)
+
+def Speed.move (v : Speed) (c : Chart) (H R0 w δ : R) : Move :=
+  match v with
+  | .fast e x t => plainT c H R0 w (RV e) (RV x) (RV t)
+  | .diag e x n => diagonalI c H R0 w (RV e) (RV x) ((RV n).div (RV 10))
+  | .freeze => frozenMove c H R0 w δ
+
+def Speed.terms (v : Speed) (c : Chart) (H R0 w δ : R) (sy : Bool) : Terms R :=
+  let t := v.move c H R0 w δ
+  let cross := match v with
+    | .freeze => frozenCross c H R0 w δ
+    | _ => commonCross t c H R0 w δ
+  termsI t cross c H R0 w δ sy
+
+set_option maxHeartbeats 2300000 in
+theorem Speed.sound {c : Chart} {I R1 W D : R} {a b m H R0 w δ r u v : ℝ}
+    {sy : Bool} (s : Speed)
+    (hc : c.Has a b m (2*w*(1-R0)*H) ((1-R0)*H) (R0*H) r u v)
+    (hi : I.Has H) (hr : R1.Has R0) (hw : W.Has w) (hd : D.Has δ)
+    (hxy : 0 < 2*m*R0-a*(2*w*(1-R0))-2*b*(1-R0)) (safe : safeTerms c)
+    (pu : 0 < u) (pv : 0 < v) (hD : 2*(m*(1-R0)-b*R0)=2*((u+v)/2)*δ)
+    (hq : H*δ=(u-v)/2) (hy : 0 ≤ signed sy (2*(2*(m*(1-R0)-b*R0))))
+    (ok : s.valid c I R1 W D = true) :
+    ∃ B L z x e, (s.terms c I R1 W D sy).Has (termsF a b m H R0 w r u v δ B L z x e) := by
+  cases s with
+  | fast e x t =>
+    have h := plainT_ok hc hi hr hw (rv_ok e) (rv_ok x) (rv_ok t) hxy safe.1.1
+    exact ⟨_,_,_,_,_,termsI_ok h hi hr hw hd hc safe pu pv hD hq hy
+      (commonCross_ok h hi hr hw hd hc safe.1)⟩
+  | diag e x n =>
+    have ok := of_decide_eq_true (p:=0 < (c.a.add c.b).lo) ok
+    have h := diagonalI_ok hc hi hr hw (rv_ok e) (rv_ok x)
+      ((rv_ok n).div (rv_ok 10) (by decide)) hxy safe.1.1 ok
+    exact ⟨_,_,_,_,_,termsI_ok h hi hr hw hd hc safe pu pv hD hq hy
+      (commonCross_ok h hi hr hw hd hc safe.1)⟩
+  | freeze =>
+    have ok := of_decide_eq_true (p:=0 < (pencil c I R1 W D).det.lo) ok
+    obtain ⟨L,x,h,g⟩ := frozen_ok hc hi hr hw hd hxy safe.1.1 ok pu pv hq
+    exact ⟨_,_,_,_,_,termsI_ok h hi hr hw hd hc safe pu pv hD hq hy g⟩
+
+end Sphere.M715
