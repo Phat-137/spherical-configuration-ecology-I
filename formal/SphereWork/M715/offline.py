@@ -31,9 +31,22 @@ def source():
         // The code used x=0 as a placeholder only when t=0.
         if(t!=0){assert(x.l==x.h&&x.l%S==0);cout<<" "<<x.l/S;}
         else cout<<" 0";
-        if(t<0 && (-a.l>Y.l || -a.l>Yl.l || -a.l>Pm.l)){
-          cerr<<"additional order bound: "<<indexNode<<"\\n";
+        // Check OrderI.test for the exact speed byte before distributing work.
+        // For diagonal variations Fxy is positive on viable points, although
+        // xy.pos() can have lower endpoint zero on the enclosing box.
+        assert(B.l>=0 && e>=0 && B0.l>=0 && D1.l>=0);
+        assert(yb.h<=0 && pb.h<=0 && nb.h<=0);
+        if(t<0){
+          assert((a+b).l>0 && W1.l>=0 && D.h<=0);
+          assert((4*(e*m-b*x-d*M*H/m+B*H*(h+k))-2*a*z).l>0);
+          assert(B1.l>=0 && a.l>=0 && D.h<=-a.h);
+          assert(-a.l<=min({Np.l,Nm.l,Y.l,Yl.l,Pm.l}));
+          assert(w0.l>=max(Np.h,Nm.h) && at(w0)>=0);
+        }else{
+          assert(B.l==0 && B.h==0 && W1.l==0 && W1.h==0);
+          assert((B1-D*B0).l>0);
         }
+        assert(at(Yh,3)>=0 && at(Pp,2)>=0 && at(Z)>=0 && at(X,1)>=0);
 ''' + s[b:]
     # The old lower rows were already proved, the only new outputs
     # are the interval inputs to the component-wise lower bound.

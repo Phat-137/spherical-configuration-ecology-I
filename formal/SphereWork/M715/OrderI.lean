@@ -18,6 +18,7 @@ structure OrderI where
   W1 : R
   yb : R
   pb : R
+  diagonal : Bool
 
 structure OrderI.Has (t : OrderI) (q : Packet) (B0 B1 : ℝ) : Prop where
   n : t.n.Has q B0 B1
@@ -30,12 +31,13 @@ structure OrderI.Has (t : OrderI) (q : Packet) (B0 B1 : ℝ) : Prop where
   W1 : t.W1.Has q.W1
   yb : t.yb.Has q.yb
   pb : t.pb.Has q.pb
+  factor : t.diagonal = true → 0 < B1
 
 def OrderI.test (t : OrderI) : Bool :=
   let n := t.n
   let l := max n.Np.hi n.Nm.hi
   decide (0 ≤ n.B.lo ∧ 0 ≤ t.e.lo ∧ t.yb.hi ≤ 0 ∧ t.pb.hi ≤ 0 ∧ n.nb.hi ≤ 0 ∧
-   0 ≤ n.D1.lo ∧ 0 ≤ n.B0.lo ∧ 0 < (n.B1.sub (n.D.mul n.B0)).lo ∧
+   0 ≤ n.D1.lo ∧ 0 ≤ n.B0.lo ∧ (if t.diagonal then n.D.hi ≤ 0 else 0 < (n.B1.sub (n.D.mul n.B0)).lo) ∧
    n.D.hi ≤ n.Np.lo ∧ n.D.hi ≤ n.Nm.lo ∧ n.D.hi ≤ n.Yl.lo ∧ n.D.hi ≤ n.Pm.lo ∧ n.D.hi ≤ n.Y.lo ∧
    l ≤ t.Yh.lo ∧ l ≤ t.Pp.lo ∧ l ≤ t.Z.lo ∧ l ≤ t.X.lo ∧
    (isZeroI n.B ∨ (0 ≤ n.B1.lo ∧ 0 ≤ n.a.lo ∧ n.D.hi ≤ n.a.neg.lo ∧ n.a.neg.hi ≤ n.Np.lo ∧
@@ -50,8 +52,14 @@ theorem OrderI.sound {t : OrderI} {q : Packet} {B0 B1 : ℝ} (h : t.Has q B0 B1)
       max q.Np q.Nm ≤ w := by
     obtain ⟨u,v⟩ := max_le_iff.mp hw
     exact max_le (h.n.Np.le hz u) (h.n.Nm.le hz v)
+  have strict : 0 < B1 - q.D*B0 := by
+    split at i
+    · rename_i hd
+      exact sub_pos.mpr ((mul_nonpos_of_nonpos_of_nonneg (h.n.D.npos i)
+        (h.n.h0.nonneg g)).trans_lt (h.factor hd))
+    · exact (h.n.h1.sub (h.n.D.mul h.n.h0)).strict i
   refine ⟨h.n.B.nonneg a,⟨h.e.nonneg b,h.yb.npos c,h.pb.npos d,h.n.nb.npos e⟩,
-    h.n.D1.nonneg f,h.n.h0.nonneg g,(h.n.h1.sub (h.n.D.mul h.n.h0)).strict i,
+    h.n.D1.nonneg f,h.n.h0.nonneg g,strict,
     ⟨h.n.D.le h.n.Np j,h.n.D.le h.n.Nm k,h.n.D.le h.n.Yl l,h.n.D.le h.n.Pm m,h.n.D.le h.n.Y n⟩,
     ⟨least h.Yh o,least h.Pp p,least h.Z r,least h.X s⟩,?_,v.imp (isZeroI_sound h.W1) (least h.W)⟩
   rcases u with e|⟨u1,u2,u3,u4,u5,u6,u7,u8⟩
