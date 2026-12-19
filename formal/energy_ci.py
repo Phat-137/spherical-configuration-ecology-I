@@ -58,7 +58,7 @@ VEC3_SMUL = 'local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)\n\nset_option 
 ADAPT = {
     "AllS.Units.N_FI.N_newton_hermite.N_power_jets": ("4a5b7015bfc3f571b9303497a474a1c38e2dced3905a2140e92de0af6fd8f0b9", [
         ('Polynomial.eval_finset_sum'.encode(), 'Polynomial.eval_finsetSum'.encode()),
-        ('  rw [Finset.sum_eq_single 0]\n  · simp [Polynomial.iterate_derivative_X_sub_pow_self]'.encode(), '  rw [Finset.sum_eq_single_of_mem 0 (Finset.mem_range.mpr j.succ_pos)]\n  · rw [j.choose_zero_right, one_smul, Polynomial.eval_mul, j.sub_zero,\n      Polynomial.iterate_derivative_X_sub_pow_self, Polynomial.eval_natCast, nsmul_eq_mul]\n    rfl'.encode()),
+        ('  rw [Finset.sum_eq_single 0]\n  · simp [Polynomial.iterate_derivative_X_sub_pow_self]'.encode(), '  rw [Finset.sum_eq_single_of_mem 0 (Finset.mem_range.mpr j.succ_pos)]\n  · rw [j.choose_zero_right, one_smul, Polynomial.eval_mul, j.sub_zero,\n      Polynomial.iterate_derivative_X_sub_pow_self, Polynomial.eval_natCast] <;> rfl'.encode()),
         ('    simp [Polynomial.eval_smul, Polynomial.eval_mul, hz]\n  · simp'.encode(), '    simp [Polynomial.eval_smul, Polynomial.eval_mul, hz]'.encode()),
     ]),
     "AllS.Units.N_GI.N_minimizer_exists.N_stationarity": ("49245a70077b55023d8589be29a2c8df1ddcb122fb28993c8c43bdc9bd5af88e", [
