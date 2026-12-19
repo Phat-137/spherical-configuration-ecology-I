@@ -12980,6 +12980,7 @@
         "SphereTasks.Part3"
       ],
       "main": true,
+      "accepted": true,
       "paperNames": [],
       "notes": [],
       "sourceStep": "改用近段四根盒和近段树文件，验证到百分之一的下端。",
@@ -13025,7 +13026,7 @@
         "capped8": "SphereTasks/Part3.lean#L304",
         "bestHeight": "SphereTasks/Part3.lean#L302"
       },
-      "recognition": "待交付",
+      "recognition": "已验收",
       "signature": "theorem verifiedM342 (hM336 : M336) (hM337 : M337) (hM338 : M338) (hM339 : M339) (hM340 : M340) : M342",
       "numeric": {
         "group": "mirror",
