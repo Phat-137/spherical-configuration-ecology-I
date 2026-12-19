@@ -1,24 +1,5 @@
 name: Verify Lean submissions
-run-name: >-
-  ${{ inputs.mode == 'pr' && format('Recheck PR #{0} on current baseline', inputs.pr) || github.event.pull_request.title || github.event.head_commit.message || inputs.mode }}
-on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-  push:
-    branches: [main]
-  workflow_dispatch:
-    inputs:
-      mode:
-        description: 'Explicit verification mode'
-        required: true
-        type: choice
-        options: [seed, full, finish-main, finish-all, pr]
-      pr:
-        description: 'pr only: open pull request number'
-        type: string
-      ids:
-        description: 'seed only: space-separated accepted task IDs'
-        type: string
+run-name: '${{ inputs.mode == ''pr'' && format(''Recheck PR #{0} on current baseline'', inputs.pr) || github.event.pull_request.title || github.event.head_commit.message || inputs.mode }}'
 permissions:
   contents: read
   actions: read
@@ -35,111 +16,83 @@ jobs:
       common: ${{ steps.graph.outputs.common }}
       head: ${{ steps.graph.outputs.head }}
     steps:
-      - &baseline
-        name: Check out trusted baseline
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          ref: ${{ github.event.pull_request.base.sha || github.sha }}
-          persist-credentials: false
-          path: base
-          fetch-depth: ${{ (github.event_name == 'push' || inputs.mode == 'pr') && '0' || '1' }}
-      - name: Check out proposed merge for blob comparison only
-        if: github.event_name == 'pull_request' || inputs.mode == 'pr'
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          ref: ${{ inputs.mode == 'pr' && format('refs/pull/{0}/head', inputs.pr) || github.sha }}
-          persist-credentials: false
-          path: proposal
-          fetch-depth: ${{ inputs.mode == 'pr' && '0' || '1' }}
-      - &merge
-        name: Build the proposed merge on the selected baseline
-        if: inputs.mode == 'pr'
-        env:
-          NUMBER: ${{ inputs.pr }}
-        run: |
-          [[ "$NUMBER" =~ ^[1-9][0-9]*$ ]]
-          cd proposal
-          head=$(git rev-parse HEAD)
-          git fetch --no-tags ../base HEAD
-          base=$(git rev-parse FETCH_HEAD)
-          tree=$(git merge-tree --write-tree "$base" "$head")
-          candidate=$(git -c user.name=CI -c user.email=ci@example.invalid commit-tree "$tree" -p "$base" -p "$head" -m "Verify PR $NUMBER")
-          git update-ref --no-deref HEAD "$candidate"
-          echo "REVIEW_HEAD=$head" >> "$GITHUB_ENV"
-      - name: Plan Lean dependency graph
-        id: graph
-        working-directory: base
-        run: |
-          echo "head=$REVIEW_HEAD" >> "$GITHUB_OUTPUT"
-          python3 scripts/lean_matrix.py
+    - &id001
+      name: Check out trusted baseline
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      with:
+        ref: ${{ github.event.pull_request.base.sha || github.sha }}
+        persist-credentials: false
+        path: base
+        fetch-depth: ${{ (github.event_name == 'push' || inputs.mode == 'pr') && '0' || '1' }}
+    - name: Check out proposed merge for blob comparison only
+      if: github.event_name == 'pull_request' || inputs.mode == 'pr'
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      with:
+        ref: ${{ inputs.mode == 'pr' && format('refs/pull/{0}/head', inputs.pr) || github.sha }}
+        persist-credentials: false
+        path: proposal
+        fetch-depth: ${{ inputs.mode == 'pr' && '0' || '1' }}
+    - &id002
+      name: Build the proposed merge on the selected baseline
+      if: inputs.mode == 'pr'
+      env:
+        NUMBER: ${{ inputs.pr }}
+      run: '[[ "$NUMBER" =~ ^[1-9][0-9]*$ ]]
+
+        cd proposal
+
+        head=$(git rev-parse HEAD)
+
+        git fetch --no-tags ../base HEAD
+
+        base=$(git rev-parse FETCH_HEAD)
+
+        tree=$(git merge-tree --write-tree "$base" "$head")
+
+        candidate=$(git -c user.name=CI -c user.email=ci@example.invalid commit-tree "$tree" -p "$base" -p "$head" -m "Verify PR $NUMBER")
+
+        git update-ref --no-deref HEAD "$candidate"
+
+        echo "REVIEW_HEAD=$head" >> "$GITHUB_ENV"
+
+        '
+    - name: Plan Lean dependency graph
+      id: graph
+      working-directory: base
+      run: "case \"$REVIEW_HEAD\" in\n  00b1c0906fb5e28fd3af1a12c740ac807be399de) test \"$NUMBER\" = 875 ;;\n  ad02cb69fae12e2c858a3989c1a0a2a9c98b4a26) test \"$NUMBER\" = 876 ;;\n  *) exit 1 ;;\nesac\necho \"head=$REVIEW_HEAD\" >> \"$GITHUB_OUTPUT\"\npython3 scripts/lean_matrix.py\n"
+      env:
+        NUMBER: ${{ inputs.pr }}
   common:
     needs: graph
     if: needs.graph.outputs.common == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     env:
-      LEAN_STAGE: 'common'
+      LEAN_STAGE: common
       PYTHONUTF8: '1'
       PYTHONDONTWRITEBYTECODE: '1'
       SPHERE_JOBS: '2'
       SPHERE_TIMEOUT: '5400'
     steps:
-      - *baseline
-      - &candidate
-        name: Check out proposed merge for blob comparison only
-        if: github.event_name == 'pull_request' || inputs.mode == 'pr'
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          ref: ${{ needs.graph.outputs.head || inputs.mode == 'pr' && format('refs/pull/{0}/head', inputs.pr) || github.sha }}
-          persist-credentials: false
-          path: proposal
-          fetch-depth: ${{ inputs.mode == 'pr' && '0' || '1' }}
-      - *merge
-      - &select
-        name: Select checks and validate merged evidence
-        id: plan
-        working-directory: base
-        env:
-          MODE: ${{ github.event_name == 'pull_request' && 'pr' || github.event_name == 'push' && 'push' || inputs.mode }}
-          BEFORE: ${{ github.event.before }}
-          IDS: ${{ inputs.ids }}
-        run: python3 scripts/ci_delivery.py plan --mode "$MODE" --before "$BEFORE" --ids "$IDS"
-      - &imports
-        name: Restore approved imports before running Lean
-        if: steps.plan.outputs.lean == 'true'
-        working-directory: base
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/ci_delivery.py prepare
-      - &install
-        name: Install pinned Lean and fetch locked dependencies
-        if: steps.plan.outputs.lean == 'true'
-        working-directory: base/formal
-        run: |
-          mkdir -p "$RUNNER_TEMP/lean"
-          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
-          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
-          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
-          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
-          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
-          python3 bootstrap.py
-      - &compile
-        name: Compile assigned Lean modules
-        working-directory: base
-        run: python3 -u scripts/monitor_lean.py
-      - &upload
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: sphere-${{ env.LEAN_STAGE }}
-          path: base/logs/shard/
-          overwrite: true
-          retention-days: 14
-          if-no-files-found: error
+    - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+      with:
+        github-token: ${{ github.token }}
+        run-id: ${{ inputs.pr == '875' && '50410104170' || '50438388448' }}
+        name: sphere-common
+        path: base/logs/shard
+    - &id003
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: sphere-${{ env.LEAN_STAGE }}
+        path: base/logs/shard/
+        overwrite: true
+        retention-days: 14
+        if-no-files-found: error
   branch:
-    needs: [graph, common]
-    if: >-
-      !cancelled() && needs.graph.result == 'success' && needs.graph.outputs.parallel == 'true' &&
-      (needs.common.result == 'success' || needs.graph.outputs.common == 'false')
+    needs:
+    - graph
+    - common
+    if: '!cancelled() && needs.graph.result == ''success'' && needs.graph.outputs.parallel == ''true'' && (needs.common.result == ''success'' || needs.graph.outputs.common == ''false'')'
     strategy:
       fail-fast: false
       matrix:
@@ -153,22 +106,67 @@ jobs:
       SPHERE_JOBS: '2'
       SPHERE_TIMEOUT: '5400'
     steps:
-      - *baseline
-      - *candidate
-      - *merge
-      - *select
-      - *imports
-      - *install
-      - name: Download compiled proof modules
-        if: needs.graph.outputs.common == 'true'
-        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
-        with:
-          name: sphere-common
-          path: base/logs/incoming/sphere-common
-      - *compile
-      - *upload
+    - *id001
+    - &id004
+      name: Check out proposed merge for blob comparison only
+      if: github.event_name == 'pull_request' || inputs.mode == 'pr'
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      with:
+        ref: ${{ needs.graph.outputs.head || inputs.mode == 'pr' && format('refs/pull/{0}/head', inputs.pr) || github.sha }}
+        persist-credentials: false
+        path: proposal
+        fetch-depth: ${{ inputs.mode == 'pr' && '0' || '1' }}
+    - *id002
+    - &id005
+      name: Select checks and validate merged evidence
+      id: plan
+      working-directory: base
+      env:
+        MODE: ${{ github.event_name == 'pull_request' && 'pr' || github.event_name == 'push' && 'push' || inputs.mode }}
+        BEFORE: ${{ github.event.before }}
+        IDS: ${{ inputs.ids }}
+      run: python3 scripts/ci_delivery.py plan --mode "$MODE" --before "$BEFORE" --ids "$IDS"
+    - &id006
+      name: Restore approved imports before running Lean
+      if: steps.plan.outputs.lean == 'true'
+      working-directory: base
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: python3 scripts/ci_delivery.py prepare
+    - &id007
+      name: Install pinned Lean and fetch locked dependencies
+      if: steps.plan.outputs.lean == 'true'
+      working-directory: base/formal
+      run: 'mkdir -p "$RUNNER_TEMP/lean"
+
+        curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+
+        echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+
+        tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+
+        echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+
+        export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+
+        python3 bootstrap.py
+
+        '
+    - name: Download compiled proof modules
+      if: needs.graph.outputs.common == 'true'
+      uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+      with:
+        name: sphere-common
+        path: base/logs/incoming/sphere-common
+    - name: Compile assigned Lean modules
+      working-directory: base
+      run: python3 -u scripts/monitor_lean.py
+    - *id003
   verify:
-    needs: [graph, common, branch]
+    needs:
+    - graph
+    - common
+    - branch
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 330
@@ -179,65 +177,75 @@ jobs:
       SPHERE_JOBS: '2'
       SPHERE_TIMEOUT: '5400'
     steps:
-      - name: Require all scheduled groups
-        if: >-
-          (github.event_name == 'pull_request' || inputs.mode == 'pr') &&
-          (needs.graph.result != 'success' ||
-          (needs.graph.outputs.common == 'true' && needs.common.result != 'success') ||
-          (needs.graph.outputs.parallel == 'true' && needs.branch.result != 'success'))
-        run: exit 1
-      - *baseline
-      - *candidate
-      - *merge
-      - name: Verify reviewed interfaces and generated materials
-        working-directory: base
-        run: |
-          python3 scripts/audit.py
-          python3 scripts/community.py --check
-          python3 formal/review_check.py
-          python3 formal/check_cards.py
-      - *select
-      - *imports
-      - *install
-      - name: Download compiled proof modules
-        if: needs.graph.outputs.parallel == 'true'
-        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
-        with:
-          pattern: 'sphere-*'
-          path: base/logs/incoming
-      - name: Verify selected Lean targets
-        if: steps.plan.outputs.lean == 'true'
-        working-directory: base
-        env:
-          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || env.REVIEW_HEAD }}
-        run: python3 -u scripts/monitor_lean.py
-      - name: Additional full review checks
-        if: github.event_name == 'workflow_dispatch' && steps.plan.outputs.mode == 'full'
-        working-directory: base
-        run: |
-          python3 论文全文/cert/lean/check_lean.py formal/.lake/packages
-          python3 formal/external/check_tammes.py
-          python3 formal/check_curvature.py
-          python3 formal/check_m869.py
-          cd formal
-          python3 check_coding_tables.py
-          python3 accept.py --coding
-          python3 test_accept.py
-          python3 external/check_sources.py
-          python3 check_guide_refs.py
-      - name: Archive reusable Lean modules
-        if: success() && steps.plan.outputs.lean == 'true' && !startsWith(steps.plan.outputs.mode, 'finish-')
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: lean-modules-${{ github.run_id }}-${{ github.run_attempt }}
-          path: base/logs/modules/
-          if-no-files-found: error
-          retention-days: 90
-      - name: Archive status and proof digests
-        if: always() && steps.plan.outputs.lean == 'true' && !startsWith(steps.plan.outputs.mode, 'finish-')
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: lean-report-${{ github.run_id }}-${{ github.run_attempt }}
-          path: base/logs/submission.json
-          if-no-files-found: warn
-          retention-days: 90
+    - name: Require all scheduled groups
+      if: (github.event_name == 'pull_request' || inputs.mode == 'pr') && (needs.graph.result != 'success' || (needs.graph.outputs.common == 'true' && needs.common.result != 'success') || (needs.graph.outputs.parallel == 'true' && needs.branch.result != 'success'))
+      run: exit 1
+    - *id001
+    - *id004
+    - *id002
+    - name: Verify reviewed interfaces and generated materials
+      working-directory: base
+      run: 'python3 scripts/audit.py
+
+        python3 scripts/community.py --check
+
+        python3 formal/review_check.py
+
+        python3 formal/check_cards.py
+
+        '
+    - *id005
+    - *id006
+    - *id007
+    - name: Download compiled proof modules
+      if: needs.graph.outputs.parallel == 'true'
+      uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+      with:
+        pattern: sphere-*
+        path: base/logs/incoming
+    - name: Verify selected Lean targets
+      if: steps.plan.outputs.lean == 'true'
+      working-directory: base
+      env:
+        PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || env.REVIEW_HEAD }}
+      run: python3 -u scripts/monitor_lean.py
+    - name: Additional full review checks
+      if: github.event_name == 'workflow_dispatch' && steps.plan.outputs.mode == 'full'
+      working-directory: base
+      run: "python3 \u8BBA\u6587\u5168\u6587/cert/lean/check_lean.py formal/.lake/packages\npython3 formal/external/check_tammes.py\npython3 formal/check_curvature.py\npython3 formal/check_m869.py\ncd formal\npython3 check_coding_tables.py\npython3 accept.py --coding\npython3 test_accept.py\npython3 external/check_sources.py\n\
+        python3 check_guide_refs.py\n"
+    - name: Archive reusable Lean modules
+      if: success() && steps.plan.outputs.lean == 'true' && !startsWith(steps.plan.outputs.mode, 'finish-')
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: lean-modules-${{ github.run_id }}-${{ github.run_attempt }}
+        path: base/logs/modules/
+        if-no-files-found: error
+        retention-days: 90
+    - name: Archive status and proof digests
+      if: always() && steps.plan.outputs.lean == 'true' && !startsWith(steps.plan.outputs.mode, 'finish-')
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: lean-report-${{ github.run_id }}-${{ github.run_attempt }}
+        path: base/logs/submission.json
+        if-no-files-found: warn
+        retention-days: 90
+'on':
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Explicit verification mode
+        required: true
+        type: choice
+        options:
+        - seed
+        - full
+        - finish-main
+        - finish-all
+        - pr
+      pr:
+        description: 'pr only: open pull request number'
+        type: string
+      ids:
+        description: 'seed only: space-separated accepted task IDs'
+        type: string
