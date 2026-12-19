@@ -403,6 +403,8 @@ def adapt_coeff(text):
 
 ADAPT.update({'AllS.Units.N_GI.N_continuous_annulus.N_inner_endpoint_exclusion': ('46b631419fcf878b6debb9452a84d68b9615acbfb608474a9ea0ee2b9a31414e', [(b'    apply mul_lt_mul_of_pos_left _ hLam\n    linarith\n  have hC', b'    apply mul_lt_mul_of_pos_left _ hLam\n    have hbase : contactTotalWeight + 63/1024 \xe2\x89\xa4 twoValueExp contactTotalWeight (3/8) 1 := by\n      linarith only [hT]\n    exact lt_of_le_of_lt hbase hF\n  have hC')]), 'AllS.Units.N_GI.N_signed_mean.N_basis_row_04': ('c6fa6c3852d20e9b5bcda5603e6da8796954d3c2439e3d61822587bca16a5aea', [(b'meanPartner (\xe2\x9f\xa82,by decide\xe2\x9f\xa9:Fin 8)=(\xe2\x9f\xa81,by decide\xe2\x9f\xa9:Fin 8)', b'meanPartner (2 : Fin 8) = (1 : Fin 8)')])})
 
+ADAPT.update({'ThomsonCompact.TailC.Boundary.Sound': ('aa4d77247ade70c6b696e06301d57faa355fad62dd8a8e104262ddb1182d343f', [(b'    field_simp; linarith\n  rw [h3, abs_div', b"    exact (eq_div_iff hbD.ne').2 ((mul_comm _ _).trans hid)\n  rw [h3, abs_div")])})
+
 def adapt(m):
     if m not in ADAPT:
         return
@@ -442,21 +444,19 @@ def compile_set(d,labels,stage):
                 print("Adapt strong induction label",m,flush=True)
                 source(m).write_bytes(fixed)
         limit = 80000000 if m == "Lean_Code.PackingMaximum" else 10000000
-        depth = ["-DmaxRecDepth=8192"] if m == "ThomsonCompact.Floor.B.SoundRowT" else []
+        depth = ["-DmaxRecDepth=32768", "-s65536"]
         b.run_lean([*depth,f"-DmaxHeartbeats={limit}","-o",str(out),str(source(m).relative_to(root))],env)
     failed={}
     blocked={}
-    passed=set()
-    if stage == '2-0':
-        import json
-        prior=json.loads((cache/'energy-status/2-0.json').read_text())
-        passed=set(prior['passed'])
-        retry={'AllS.Units.N_GI.N_continuous_annulus.N_inner_endpoint_exclusion', 'AllS.Units.N_GI.N_signed_mean.N_basis_row_04'}
-        assert len(passed)==226 and targets-passed==retry and passed<=targets
-        assert set(prior['failed'])==retry and not prior['blocked']
-        assert all((cache/(m.replace('.','/')+'.olean')).is_file() for m in passed)
-        assert all(not (set(d[m]) & retry) for m in passed)
-        print('Reusing',len(passed),'verified modules, retrying',sorted(retry),flush=True)
+    import json
+    prior=json.loads((cache/'energy-status'/f'{stage}.json').read_text())
+    passed=set(prior['passed'])
+    retry=set(prior['failed']) | set(prior['blocked'])
+    assert passed | retry == targets and not passed & retry
+    assert len(passed)=={'3-2':18,'3-5':112}.get(stage,len(passed))
+    assert all((cache/(m.replace('.','/')+'.olean')).is_file() for m in passed)
+    assert all(not (set(d[m]) & retry) for m in passed)
+    print('Reusing',len(passed),'verified modules, retrying',len(retry),flush=True)
     def available(m):
         return m in passed if m in targets else (cache/(m.replace(".","/")+".olean")).is_file()
     sorter=TopologicalSorter({m:set(d[m])&targets for m in targets})
