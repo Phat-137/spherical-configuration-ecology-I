@@ -1,10 +1,11 @@
 """Generate Lean submissions for a fixed M715 plan. No numerical search."""
-import argparse
+import argparse, sys
 import json
 import re
 import tarfile
 from pathlib import Path
 import zstandard
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"witnesses/replay"))
 from offline import SEVEN, PARTS, digest
 
 
@@ -64,21 +65,12 @@ class Proof:
 
     def fact(self,i,j):
         if (i,j) in self.facts:return self.facts[i,j]
-        name=f'CertM715B{i}P{j//512*512}'
-        self.imports.add(name)
-        n=min(32,len(self.ledger_for(i))-j//32*32)
-        k=j%32
-        path=[]
-        while n>1:
-            if k%2: path.append('right')
-            elif k+1<n: path.append('left')
-            n=(n+1)//2
-            k//=2
-        term=f'{name}.test{j%512//32*32}'
-        for fn in reversed(path):
-            term=f'({fn} {term})'
-        self.facts[i,j]=term
-        return term
+        from run import expr
+        _,_,op,*args=self.ledger_for(i)[j].decode().split()
+        name=f'wallFact{i}x{j}'
+        self.body.append(f'private theorem {name} : {expr(op,args)} = true := by decide +kernel')
+        self.facts[i,j]=name
+        return name
 
     def ordinary(self,c,rows,claims):
         assert rows[0][0]=='strict' and all(a[0]=='kink' for a in rows[1:])
@@ -147,9 +139,9 @@ class Proof:
         else:
             tag,ref,body=rest
             if tag=='old':
-                self.imports.add(f'Geometry.M715Leaf{body}')
+                self.imports.add('SphereWork.M715.BasicBool')
                 l,h=zip(*bs)
-                proof=f'oldNode {vec(l)} {vec(h)} (@geo{b}_{n}) (by decide +kernel)'
+                proof=f'oldNode {vec(l)} {vec(h)} (fun hx => check_sound (l := {vec(l)}) (u := {vec(h)}) (large := {boolean(b)}) (code := 1) (by decide +kernel) hx) (by decide +kernel)'
             elif tag in ('paired','ordinary'):
                 i,start,count=ref
                 rows=[]

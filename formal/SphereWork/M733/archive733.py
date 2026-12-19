@@ -46,7 +46,7 @@ def unpack(src):
         samples.append((data,u))
     return n,scale,cols,samples
 
-def bridge(src,shard,leaf,start,conditional=False,limit=None):
+def bridge(src,shard,leaf,start,conditional=False,limit=None,standalone=False):
     n,s,cols,samples=unpack(src)
     if not samples:return
     mod=f'CertM733B{shard}P{start+6*((leaf-start)//6)}'
@@ -64,7 +64,9 @@ def bridge(src,shard,leaf,start,conditional=False,limit=None):
         pp,mm=[defs.split('def '+name+' ',1)[1].split(':= ',1)[1].split('\ndef ',1)[0] for name in ['plus','minus']]
     args='a b c d e f g h i'
     body=['import SphereWork.M733.ArchiveBound','import SphereWork.M733.ArchiveFast']
-    if conditional:
+    if standalone:
+        body+=[defs.split("namespace Sample733")[1].replace("set_option maxHeartbeats 0","namespace "+old+"\nset_option maxHeartbeats 0"),*proofs[:-1],"end "+old]
+    elif conditional:
         old=ns+'.Source'
         body+=[defs.split('namespace Sample733',1)[1].replace('set_option maxHeartbeats 0','namespace '+old+'\nset_option maxHeartbeats 0'),'end '+old]
     else:

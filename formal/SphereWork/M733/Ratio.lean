@@ -1,5 +1,5 @@
 import SphereWork.M733.Caps
-import SphereWork.M733.Reserve
+import SphereWork.M733.ReserveAt
 noncomputable section
 namespace Sphere.M733Proof.Mid
 open Sphere.Proofs.M732Work
@@ -16,10 +16,10 @@ lemma Span.delta_cast (a : Span) (n : ℕ) : (a.delta n:ℝ) = a.upperPulse.R n 
   | succ n ih =>
     rw [delta,Rat.cast_add,Rat.cast_mul,avg_cast,ih,Pulse.R]
     rfl
-def Span.sufficient (a : Span) (s : ℚ) :=
-  0 < a.h ∧ a.y ≤ a.h ∧ s*a.avg 23 ≤ a.delta 23
-lemma Span.Bound.slope {a : Span} {s : ℚ} {p : Pulse} (b : a.Bound p) (e : a.sufficient s) :
-    Slope p s := by
+def Span.sufficient (a : Span) (N : ℕ) (s : ℚ) :=
+  0 < a.h ∧ a.y ≤ a.h ∧ s*a.avg N ≤ a.delta N
+lemma Span.Bound.slope {N : ℕ} {a : Span} {s : ℚ} {p : Pulse} (b : a.Bound p) (e : a.sufficient N s) :
+    SlopeAt N p s := by
   have hy := (abs_nonneg _).trans b.width
   refine ⟨b.sound,a.upperPulse,?_,?_,b.hi,?_,?_⟩
   · change |(a.y:ℝ)| ≤ (a.h:ℝ)

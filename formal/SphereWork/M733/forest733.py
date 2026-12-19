@@ -248,9 +248,9 @@ def group(folder,roots,rows,params,lo,hi):
     return mod
 
 
-def join(folder,roots,groups):
+def join(folder,roots,groups,last=LAST):
     starts=sorted(groups)
-    assert starts[0]==1 and all(groups[l]+1==h for l,h in zip(starts,starts[1:]+[LAST+1]))
+    assert starts[0]==1 and all(groups[l]+1==h for l,h in zip(starts,starts[1:]+[last+1]))
     imports=set()
     chunks=[]
     def render(n,depth=0):

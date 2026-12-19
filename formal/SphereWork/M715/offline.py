@@ -18,6 +18,7 @@ def source():
     s = packet_sample.source()
     a, b = s.index('bool check(Box'), s.index('    // e=d')
     body = s[a:b].replace('y.h=min(y.h,hi);return true;', 'y.h=min(y.h,hi);return bool(1);')
+    body = body.replace('x=I(lo,hi);return true;', 'x=I(lo,hi);return bool(1);')
     tags = iter(['empty']*5 + ['basic','radius','edge','extra','angle'])
     import re
     body = re.sub('return true;',lambda _: 'return emitTag("'+next(tags)+'");',body)
@@ -184,7 +185,7 @@ def partition(a,raw,data):
         for b in range(2):
             g,w=walk(b,rootbox(b))
             roots.append(save(b,g,w) if w>=0 else g)
-        assert node==907902 and pos==len(raw) and leaves==453952
+        assert node==419564 and pos==len(raw) and leaves==209783
     assert next(rows,None) is None and not data.readline()
     for j,chunk in enumerate(groups):
         with zstandard.open(out/f'part{j}.zst','wt',encoding='utf8') as f:

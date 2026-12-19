@@ -107,7 +107,7 @@ def recover7(task,out):
     for branch,box in enumerate(roots(task)):walk(box)
     print(task,node,tags)
     assert not pointers and not masks and pos==len(raw)
-    assert node=={'M712':529075,'M714':161912,'M715':907902}[task]
+    assert node=={'M712':529075,'M714':161912,'M715':419564}[task]
 
 def recover8(out):
     raw=(root/'论文全文/cert/mirror/regions/force.tree').read_bytes()

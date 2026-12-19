@@ -1,4 +1,4 @@
-import SphereWork.M715.Frozen
+import SphereWork.M715.WallTerms
 namespace Sphere.M715
 
 inductive Speed where
@@ -27,7 +27,9 @@ def Speed.terms (v : Speed) (c : Chart) (H R0 w δ : R) (sy : Bool) : Terms R :=
   let cross := match v with
     | .freeze => frozenCross c H R0 w δ
     | _ => commonCross t c H R0 w δ
-  termsI t cross c H R0 w δ sy
+  match v with
+  | .freeze => if 0 < c.r.lo then wallTerms t cross c H R0 w δ sy else termsI t cross c H R0 w δ sy
+  | _ => termsI t cross c H R0 w δ sy
 
 set_option maxHeartbeats 2300000 in
 theorem Speed.sound {c : Chart} {I R1 W D : R} {a b m H R0 w δ r u v : ℝ}
@@ -52,7 +54,14 @@ theorem Speed.sound {c : Chart} {I R1 W D : R} {a b m H R0 w δ r u v : ℝ}
       (commonCross_ok h hi hr hw hd hc safe.1),fun _ => hpos⟩
   | freeze =>
     have ok := of_decide_eq_true (p:=0 < (pencil c I R1 W D).det.lo) ok
-    obtain ⟨L,x,h,g⟩ := frozen_ok hc hi hr hw hd hxy safe.1.1 ok pu pv hq
-    exact ⟨_,_,_,_,_,termsI_ok h hi hr hw hd hc safe pu pv hD hq hy g,by simp [isDiagonal]⟩
+    obtain ⟨L,x,h,g,eqs⟩ := frozen_ok hc hi hr hw hd hxy safe.1.1 ok pu pv hq
+    refine ⟨0,L,0,x,1,?_,by simp [isDiagonal]⟩
+    change Terms.Has (if 0 < c.r.lo then
+      wallTerms (frozenMove c I R1 W D) (frozenCross c I R1 W D) c I R1 W D sy
+      else termsI (frozenMove c I R1 W D) (frozenCross c I R1 W D) c I R1 W D sy) _
+    split
+    · rename_i sr
+      exact wallTerms_ok h hi hr hw hd hc safe pu pv hD hq hy sr hxy (eqs (hc.hr.strict sr)) g
+    · exact termsI_ok h hi hr hw hd hc safe pu pv hD hq hy g
 
 end Sphere.M715

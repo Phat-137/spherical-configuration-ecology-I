@@ -104,6 +104,7 @@ int tag;bool check(Box box){
     Z=1-2*(d.sq()+m.sq()+(H*delta).sq());D=-1+2*(b.sq()+k.sq()+(H*delta).sq());
     I Fyy=2*h.sq()+4*(m.sq()+k.sq()),Fxx=1+2*a.sq()+4*(b.sq()+d.sq()),Fzz=7-Fxx-Fyy,Fxy=2*xy.pos();
 
+    auto meet=[](I& x,I y){L lo=max(x.l,y.l),hi=min(x.h,y.h);if(lo>hi)return false;x=I(lo,hi);return true;};
     // Angular derivative of p_0.
     if(pc.h<=0 && (m*A-a*R).h<=0 && (a-2*Lam*(b+I(1)/4)).l>0 && (a-a*b-h*k+H*(m*A-a*R)).l>=0){++angular;return true;}
     // Vary (a,b,m) alone, keeping (h,k,d) fixed.
@@ -163,7 +164,7 @@ int tag;bool check(Box box){
     };
     // e=d', x=k', z=h', B=-b'/H, M=-m*m'/H.  t selects a variation.
     auto test=[&](int e,I x,int t,int sp,int sy){
-        I z,B,W1,r1,M,U,B1,B0;
+        I z,B,W1,r1,M,U,B1,B0,tx,ty,gap; bool wall=t==0;
         if(t<0){ // preserve the diagonal entries of F
             z=I(-t)/10;
             B=e*R/(a+b);
@@ -182,16 +183,33 @@ int tag;bool check(Box box){
                 x=(A0*D0-H.sq()*A1*D1)/den;
                 M=m*(A1*D0-A0*D1)/den;
                 U=2*(M-K*x-R);
+                I dp=r*(m-k)-h*u,dm=r*(m+k)+h*v;
+                if(dp.l>S/100 && dm.l>S/100){
+                  I xp=(a*u+r*X)/dp, xm=(a*v+r*Y)/dm;
+                  if(!meet(x,(xp+xm)/2))return false;
+                }
                 if(x.l<0)return false;
+                tx=A*x/r;
+                ty=(a+H.sq()*A*M/m)/r;
+                if(!meet(U,2*(ell*tx+delta*ty)))return false;
+                if(!meet(M,U/2+K*x+R))return false;
+                ty=(a+H.sq()*A*M/m)/r;
+                if(!meet(U,2*(ell*tx+delta*ty)))return false;
             }else{
                 M=(R*e+K*x)*t;
                 U=2*(t-1)*(R*e+K*x);
             }
             B1=4*(R*e*(Fxx-Fzz)+(K*x-M)*(Fyy-Fzz)+Fxy*(e*m-b*x-d*M*H/m));
             B0=16*K*(1-Lam)*x;
+            if(wall){
+               I xyder=m-b*x-d*M*H/m;
+               I deltaF=1+2*a.sq()+4*(b.sq()-m.sq()+H.sq()*(2*R-1))-2*h.sq();
+               if(!meet(B1,4*(R*deltaF-U*(Fyy-Fzz)/2+Fxy*xyder)))return false;
+            }
             if((B1-D*B0).l<=0)return false;
         }
         I J=2*(m*x-b*e-M*H*k/m+d*B*H),JH=m*z-h*M*H/m+2*B*H*d-e*a;
+        if(wall && !meet(J,2*(ell*ty+H.sq()*delta*tx)))return false;
         I ell1=(U*ell-J*delta)/(2*V),delta1=(J*ell-U*H.sq()*delta)/(2*V);
         I v1=(U*(ell.sq()+H.sq()*delta.sq())-J*sy*(sy*C).pos())/V;
         I Z1=U+4*(K*x-b*B)+v1,D1=U+4*(K*x-b*B)-v1;
@@ -199,6 +217,10 @@ int tag;bool check(Box box){
         I adj=cs*(J-U*H.sq()*cs/(2*ell.sq()))/V;
         D1.l=max(D1.l,(4*(K*x-b*B)+adj).l);
         Z1.l=max(Z1.l,(2*U+4*(K*x-b*B)-adj).l);
+        if(wall){
+          if(!meet(D1,4*(K*x+delta*ty)))return false;
+          if(!meet(Z1,4*(ell*tx+K*x)))return false;
+        }
         I p1=(a+2*b)*B-K*z-A*x;
         // (mean, signed half-difference/H, derivative of mean/H, derivative of half-difference).
         Pair P{pp,(sp*pc).pos(),p1+r1*ell+r*ell1,sp*(JH+r1*H.sq()*delta+r*delta1)};

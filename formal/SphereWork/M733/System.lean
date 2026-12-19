@@ -1,11 +1,10 @@
 import SphereWork.M733.Plan
-noncomputable section
 namespace Sphere.M733Proof.Mid.Input
 open Sphere.Proofs.M732Work
 set_option maxHeartbeats 1400000
-lemma Data.pass23 {x : Coord} {z : Trial} {a : Input} {u : Plan} {t : ℝ}
+lemma Data.passAt {x : Coord} {z : Trial} {a : Input} {u : Plan} {t : ℝ}
     (d : Data a x z t) (hc : Sphere.Configuration z.cloud) (cap : z.RateCap)
-    (va : a.Valid u.a z) (c : a.Checks u x z) : Test z 23 := by
+    (va : a.Valid u.a z) (c : a.Checks u x z) : Test z u.cutoff := by
   refine ⟨?_,?_,?_⟩
   · rw [← z.H1_eval]
     exact c.first _ (a.first_form d.hx d.ht d.f z.B z.C z.M)
@@ -31,15 +30,15 @@ lemma Data.pass23 {x : Coord} {z : Trial} {a : Input} {u : Plan} {t : ℝ}
     · exact ⟨_,h3,p3,Or.inr (Or.inl ⟨(Rat.cast_le.mpr k).trans va.h3.lo,le_rfl⟩)⟩
     · exact ⟨_,h4,p4,Or.inr (Or.inr ⟨(Rat.cast_le.mpr k).trans va.h4.lo,le_rfl⟩)⟩
   obtain ⟨r,face,hr,choice⟩ := pick
-  apply Reserve.tail (s := fun i => (u.s i:ℝ)) (w := fun i => (u.w i:ℝ)*z.totalSize^2)
+  apply ReserveAt.tail (s := fun i => (u.s i:ℝ)) (w := fun i => (u.w i:ℝ)*z.totalSize^2)
     (g := g) (v := v) (r := r)
   exact ⟨
-    va.h0.slope c.t0, Charge.sound c.f0 (d.component5 hc) va.h5 va.h0 d.hx d.ht cap,
-    va.h1.slope c.t1, Charge.sound c.f1 (d.component6 hc) va.h6 va.h0 d.hx d.ht cap,
-    va.h2.slope c.t2, Charge.sound c.f2 (d.component7 hc) va.h7 va.h0 d.hx d.ht cap,
-    va.h3.slope c.t3, Charge.sound c.f3 (d.component8 hc) va.h8 va.h0 d.hx d.ht cap,
-    va.h4.slope c.t4, Charge.sound c.f4 (d.component9 hc) va.h9 va.h0 d.hx d.ht cap,
+    va.h0.slope c.t0, Charge.sound u.cutoff c.f0 (d.component5 hc) va.h5 va.h0 d.hx d.ht cap,
+    va.h1.slope c.t1, Charge.sound u.cutoff c.f1 (d.component6 hc) va.h6 va.h0 d.hx d.ht cap,
+    va.h2.slope c.t2, Charge.sound u.cutoff c.f2 (d.component7 hc) va.h7 va.h0 d.hx d.ht cap,
+    va.h3.slope c.t3, Charge.sound u.cutoff c.f3 (d.component8 hc) va.h8 va.h0 d.hx d.ht cap,
+    va.h4.slope c.t4, Charge.sound u.cutoff c.f4 (d.component9 hc) va.h9 va.h0 d.hx d.ht cap,
     Plan.pay c.fee z, Rat.cast_pos.mpr hv, hr,choice,p0.le,p3.le,p4.le,
     Loan.get u opt1 va.h1 h1 face d.hx, Loan.get u opt2 va.h2 h2 face d.hx⟩
-#print axioms Data.pass23
+#print axioms Data.passAt
 end Sphere.M733Proof.Mid.Input

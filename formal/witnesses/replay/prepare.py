@@ -9,7 +9,7 @@ seven=here.parent/'seven'
 cone=here.parent/'compact733'
 root=here.parents[2]
 sizes={'M712':36,'M714':18,'M715':54,'M733':74}
-counts={'M712':1046340,'M714':65014,'M715':475840,'M733':84941770}
+counts={'M712':1046340,'M714':65014,'M715':220456,'M733':84941770}
 
 def replace(s,a,b):
     assert s.count(a)==1,a
@@ -78,7 +78,7 @@ def prepare7(k):
     if k=='M715':
         n+=stats['lower']
     print(k,stats,node,n,flush=True)
-    assert n==counts[k] and node=={'M712':529075,'M714':161912,'M715':907902}[k]
+    assert n==counts[k] and node=={'M712':529075,'M714':161912,'M715':419564}[k]
 
 def prepare8():
     sp.run([sys.executable,str(cone/'cone.py'),'work'],cwd=Path.cwd(),check=True)

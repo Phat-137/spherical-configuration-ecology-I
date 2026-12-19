@@ -31,7 +31,7 @@ lemma Table.kept {tab : Table} {a : Input} {u : Plan} {p : Pose} {x : Coord} {t 
     simp [Triple.vec] at e0 e1 e2
     simp [direction,z,e0,e1,e2]
   have data : Input.Data a x z t := ⟨f,hx,ht,regular⟩
-  refine ⟨v.x,v.y,v.z,23,data.pass23 hc (cert.rateCap onCell)
+  refine ⟨v.x,v.y,v.z,u.cutoff,data.passAt hc (cert.rateCap onCell)
     (data.clipped n hc hz clip) (rows x z ?_)⟩
   rintro q ⟨j,hj,hm⟩
   have e := cert.positive onCell hj (extend_ok hx) hm

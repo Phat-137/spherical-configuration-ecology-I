@@ -110,7 +110,7 @@ def read_block(path,hints,shard):
             yield i,Leaf(fp,f.extractfile(f'./{i}.log').read().decode(),f.extractfile(f'./{i}.cuts').read().decode())
     assert not fp.read(1)
 
-def ledger_source(leaf,old,conditional=False):
+def ledger_source(leaf,old,conditional=False,standalone=False):
     body=['def ledger : Ledger := ⟨#'+str(leaf.codes)+',#'+str(list(map(list,leaf.cuts)))+'⟩']
     parts=[]
     if conditional:body+=['section']
@@ -126,6 +126,8 @@ def ledger_source(leaf,old,conditional=False):
             m*=2
         if conditional:
             body+=[f'variable (test{j} : {xs[0]} = true)',f'include test{j}']
+        if standalone:
+            body.append(f"theorem {old}.test{j} : {xs[0]} = true := by decide +kernel")
         for path in paths:
             e=f'test{j}' if conditional else f'{old}.test{j}'
             for u in path.split('.')[1:]:e=f'(Bool.and_eq_true_iff.mp {e}).{u}'

@@ -1,7 +1,7 @@
 name: M715 complete geometric proof
 on:
   push:
-    branches: [verify/complete-m715]
+    branches: [verify/full-wall-adaptive]
 permissions:
   actions: read
   contents: read

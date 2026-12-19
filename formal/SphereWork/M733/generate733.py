@@ -13,6 +13,8 @@ def tup(xs):
 def array(xs):
     return '!['+','.join(xs)+']'
 def setup(r,p):
+    from matrix733 import forms
+    cutoff=2+sum("finiteRow" in row for row in forms(p)[0])
     spans=array(tup([0 if l<.0001 else l,max(h,.0001),y]) for l,h,y in zip(p[10:40:3],p[11:40:3],p[12:40:3]))
     charges=[]
     for i in range(5):
@@ -31,19 +33,19 @@ def setup(r,p):
             low.append(max(0,m) if i and r[9][i]==sign else m)
     signs=' '.join(f'({i})' for i in r[9][4:])
     return f"""def input : Input := {inp(r,p[:10])}
-def plan : Plan := ⟨{spans},{array(charges)},{q(p[60])},{vec(p[40:45])}⟩
+def plan : Plan := ⟨{cutoff},{spans},{array(charges)},{q(p[60])},{vec(p[40:45])}⟩
 def frameBox : FrameBox := ⟨{','.join(map(str,bounds))},{vec(low)}⟩
 theorem signs : frameBox.checks input {signs} = true := by decide +kernel
 theorem reg : input.regular = true := by decide +kernel
 theorem clip : input.clipAll plan.a = true := by decide +kernel
 """
-def render(i,b,r,p,log,k,start):
+def render(i,b,r,p,log,k,start,standalone=False):
     from matrix_fast import rows
     ns=f'Sphere.M733Proof.Mid.Archive.Leaf{i}'
     old=f'CertM733B{k}P{start+6*((i-start)//6)}.Leaf{i}'
-    s='import SphereWork.M733.CompleteCell\nimport SphereWork.M733.MatrixFast\n'+bridge(log,k,i,start)
+    s='import SphereWork.M733.CompleteCell\nimport SphereWork.M733.MatrixFast\n'+bridge(log,k,i,start,standalone=standalone)
     s+=f'\nnamespace {ns}\nset_option maxHeartbeats 0\nset_option maxRecDepth 32768\nset_option Elab.async false\n'
-    s+=setup(r,p)+rows(p,width=11)+'\n'+ledger_source(b,old)+'\n'+route_source(b)+'\n'
+    s+=setup(r,p)+rows(p,width=11)+'\n'+ledger_source(b,"CutProof" if standalone else old,standalone=standalone)+'\n'+route_source(b)+'\n'
     signs=' '.join(f'({j})' for j in r[9][4:])
     s+=f"""theorem cert : input.VCert {signs} :=
   FrameBox.complete signs ledgerGood (quad frameBox.reject{' (by decide +kernel)'*(len(b.codes)//2)}) rows reg clip

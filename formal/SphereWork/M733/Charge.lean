@@ -10,11 +10,11 @@ def Charge.Check (c : Charge) (a b : Span) (L D : QForm) :=
   0 ≤ c.r ∧ c.r ≤ 1 ∧ a.h+a.y ≤ c.r*b.l ∧
   (L.plus D).amp c.j ∧ (L.plus (D.times (QJet.fixed (-1)))).amp c.j ∧
   (L.plus D).cost c.j ≤ c.u ∧ (L.plus (D.times (QJet.fixed (-1)))).cost c.j ≤ c.u
-lemma Charge.sound {z : Trial} {x : Coord} {t : ℝ} {p q : Pulse} {v w : QJet}
+lemma Charge.sound (N : ℕ) {z : Trial} {x : Coord} {t : ℝ} {p q : Pulse} {v w : QJet}
     {L D W : QForm} {c : Charge} {a b : Span} (h : c.Check a b L D)
     (f : Component z x t p v w L D W) (ha : a.Bound p) (hb : b.Bound q)
     (hx : ∀ i, |x i| ≤ 1) (ht : t=1 ∨ t= -1) (cap : z.RateCap) :
-    Guard p q 23 (((c.r^23*c.u:ℚ):ℝ)*z.totalSize^2) := by
+    Guard p q N (((c.r^N*c.u:ℚ):ℝ)*z.totalSize^2) := by
   obtain ⟨r0,r1,hi,j1,j2,u1,u2⟩ := h
   have hr : 0 ≤ (c.r:ℝ) := by exact_mod_cast r0
   refine ⟨c.r,ha.sound,hb.sound,hr,by exact_mod_cast r1,?_,?_⟩

@@ -16,7 +16,7 @@ mask=[
 weights=[4,2,2,4,4,1,1,2,4,4]
 pre="""import SphereWork.M733.KeepCell
 
-/- Exact sparse evaluation of the 21 finite moments.
+/- Exact sparse evaluation of the finite moments.
 No approximation is added. The generic formulas and the thin ones are equal
 as rational jets for arbitrary input, spans and moment indices. -/
 namespace Sphere.M733Proof.Mid.MatrixFast
@@ -114,13 +114,13 @@ def groups(p, width=4):
     if isinstance(width,int) and width < 1:
         raise ValueError('width must be positive')
     qs,_=forms(p)
-    start=len(qs)-21
+    start=next(i for i,q in enumerate(qs) if "finiteRow" in q)
     if isinstance(width,int):
         bounds=[(i,min(i+width,hi)) for lo,hi in [(0,start),(start,len(qs))]
                 for i in range(lo,hi,width)]
     else:
-        if min(width)<1 or sum(width)!=21:
-            raise ValueError('expected a positive partition of the 21 finite rows')
+        if min(width)<1 or sum(width)!=len(qs)-start:
+            raise ValueError('expected a positive partition of the finite rows')
         bounds=[(0,start)]
         for count in width:
             first=bounds[-1][1]

@@ -13,6 +13,8 @@ prep=P('prep'+num)
 generated=P('generated')
 manifest=P('witnesses/replay')/(task+'.archives.json')
 config=json.loads(manifest.read_text())
+if task=='M733':
+    config.update(parts=83,name='Sphere.M733Proof.Mid.finished733',type='M202 → M401 → M201 → M733')
 parts=config['parts']
 def call(*args,**kw):
     sp.run(args,check=True,**kw)
@@ -39,7 +41,40 @@ def env():
     e.pop('GH_TOKEN',None)
     e['LEAN_PATH']=os.pathsep.join([str(p.resolve()) for p in (generated,P('out'))]+[e['LEAN_PATH'],str(P.cwd())])
     return e
+def fresh():
+    build.compile_modules(['SphereTasks.Batch733'],env())
+    call('lean','-o','.crowd-cache/ReplayCore.olean','witnesses/replay/ReplayCore.lean',env=env())
+    if task=='M715':
+        call(sys.executable,'-B','witnesses/replay/prepare.py',task)
+        P('inputs').mkdir()
+        for i in range(54):
+            call('tar','-czf',f'inputs/{i}.tgz','-C',f'parts/{i}','./rows')
+        call(sys.executable,'-B','witnesses/replay/recover.py',task)
+        call('zstd','-q',task+'.jsonl')
+        call(sys.executable,'-B',repo/'offline.py','--out',prep)
+        mods=[*config['imports'],'SphereWork.M715.BasicBool']
+        files=['inputs',task+'.jsonl.zst']
+    else:
+        call(sys.executable,'-B',repo/'adaptive.py','--out',prep,'--forest')
+        mods=[*config['imports'],'SphereWork.M733.ArchiveBasis','SphereWork.M733.MatrixFast']
+        files=[]
+    build.compile_modules(mods,env())
+    call('tar','--zstd','-cf','base.tar.zst',prep,'.crowd-cache',*files)
+
+def adaptive_plan(k):
+    if k=='join':
+        shutil.copyfile(prep/'Final733.lean',generated/'Final733.lean')
+        return ['Final733']
+    lo=int(k)*16+1
+    hi=min(lo+15,1322)
+    ids=range(lo,hi+1)
+    call(sys.executable,'-B',repo/'adaptive.py','--out',generated,'--leaf',*map(str,ids))
+    m=f'Forest733x{lo}to{hi}'
+    shutil.copyfile(prep/(m+'.lean'),generated/(m+'.lean'))
+    return [f'Archive733Leaf{i}' for i in ids]+[m]
+
 def setup():
+    if task in ("M715","M733"):return fresh()
     with ThreadPoolExecutor(6) as pool:list(pool.map(fetch,config['archives']))
     os.environ.pop('GH_TOKEN',None)
     for i in range(config['old']):
@@ -68,9 +103,11 @@ def compile_batch(k):
     generated.mkdir(exist_ok=True)
     if k=='join':
         for i in range(parts):call('tar','--zstd','-xf',f'links-{i}.tar.zst')
-    args=['--join'] if k=='join' else ['--part',k,'--parts',str(parts)]
-    call(sys.executable,'-B',repo/'batches.py','--map',task+'.jsonl.zst','--inputs',prep,'--out',generated,*args)
-    plan=json.loads((generated/f'plan{num}-{k}.json').read_text())
+    if task=="M733":plan=adaptive_plan(k)
+    else:
+        args=['--join'] if k=='join' else ['--part',k,'--parts',str(parts)]
+        call(sys.executable,'-B',repo/'batches.py','--map',task+'.jsonl.zst','--inputs',prep,'--out',generated,*args)
+        plan=json.loads((generated/f'plan{num}-{k}.json').read_text())
     assert plan and len(set(plan))==len(plan)
     e=env()
     for i,m in enumerate(plan):

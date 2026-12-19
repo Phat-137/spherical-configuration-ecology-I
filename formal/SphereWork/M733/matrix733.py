@@ -20,13 +20,17 @@ def forms(p):
                 at[j,sign,k]=len(qs)
                 q=face(j,sign)
                 qs.append(f'(assist {q} {face(dest,k)})' if loan else q)
-    qs.extend(f'(input.finiteRow plan.a {k})' for k in range(21))
+    count=int(p[64])-len(qs)
+    if count not in (7,11,15,18,20,21):
+        raise ValueError("unsupported M733 moment cutoff")
+    qs.extend(f'(input.finiteRow plan.a {k})' for k in range(count))
     if len(qs)!=p[64]:
         raise ValueError(f'M733 row count {len(qs)} != {p[64]}')
     return qs,at
 
 def rows(p,conditional=False):
     qs,at=forms(p)
+    count=sum("finiteRow" in row for row in qs)
     dest=int(p[61])
     def hit(j,s=1,k=0):
         term=f'r{at[j,1 if j==2 else s,k]}'
@@ -59,6 +63,6 @@ def rows(p,conditional=False):
                   '      simp only [List.mem_cons,List.not_mem_nil,or_false] at ha hb',
                   '      rcases ha with rfl|rfl <;> rcases hb with rfl|rfl']
             out.extend(f'      · exact {hit(j,s,k)}' for s in (1,-1) for k in (1,-1))
-    out+=['  · intro k hk','    interval_cases k']
-    out.extend(f'    · exact r{i}' for i in range(len(qs)-21,len(qs)))
+    out+=['  · intro k hk',f'    change k+2 < {count+2} at hk',f'    have bound : k < {count} := by omega','    clear hk','    interval_cases k']
+    out.extend(f'    · exact r{i}' for i in range(len(qs)-count,len(qs)))
     return '\n'.join(out)+'\n'
