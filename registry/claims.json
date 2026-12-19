@@ -27,31 +27,31 @@
     "waitingUpstream": true
   },
   "M712": {
-    "owner": "Fytc",
-    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/274#issuecomment-7839208624",
+    "owner": "Phat-137",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/274#issuecomment-7870393327",
     "scope": "全题",
-    "claimedAt": "2026-12-18T11:37:01Z",
-    "declaration": "- 编号和认领范围：M712 全题；原签名完整交付，不分区。\n- 模型精确版本及思考强度：主代理模型版本不可见；Ultramath 子代理使用 deepseek/deepseek-v4.1-flash，reasoning effort max。\n- 贡献者：@Fytc（GitHub 账号 Fytc）；AI 协作如上。目前本题无我方已提交 PR，正在准备完整证明。\n- 按原题卡和正式验收流程提交；若有尚未合并的上游，保留题卡的既定依赖，不把条件证明写成上游已验收。"
+    "claimedAt": "2026-12-19T16:16:29Z",
+    "declaration": "认领 M712 全题。Fytc 已释放，由维护者 Phat-137 接手，负责最终汇总。感谢 Fytc 前期核查。\n\n沿用已发布的自适应二分见证，完成叶判据、子树覆盖和整题组合。本地做开发与轻量核对，大规模认证交给 GitHub Actions 分片并行执行。按原题卡签名交付。\n\n协作工具为 Codex（GPT-6，具体构建版本和思考强度不可见）。目前没有本题 PR。"
   },
   "M714": {
-    "owner": "Fytc",
-    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/276#issuecomment-7838426317",
+    "owner": "Phat-137",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/276#issuecomment-7870393328",
     "scope": "全题",
-    "claimedAt": "2026-12-18T11:01:57Z",
-    "declaration": "- 编号和认领范围：M714 全题；原签名完整交付，不分区。\n- 模型精确版本及思考强度：主代理模型版本不可见；Ultramath 子代理使用 deepseek/deepseek-v4.1-flash，reasoning effort max。\n- 贡献者：@Fytc（GitHub 账号 Fytc）；AI 协作如上。目前本题无我方已提交 PR，正在准备完整证明。\n- 按原题卡和正式验收流程提交；若有尚未合并的上游，保留题卡的既定依赖，不把条件证明写成上游已验收。"
+    "claimedAt": "2026-12-19T16:16:29Z",
+    "declaration": "认领 M714 全题。Fytc 已释放，由维护者 Phat-137 接手，负责最终汇总。感谢 Fytc 前期核查。\n\n沿用已发布的自适应二分见证，完成叶判据、子树覆盖和整题组合。本地做开发与轻量核对，大规模认证交给 GitHub Actions 分片并行执行。按原题卡签名交付。\n\n协作工具为 Codex（GPT-6，具体构建版本和思考强度不可见）。目前没有本题 PR。"
   },
   "M715": {
-    "owner": "Fytc",
-    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/277#issuecomment-7838888811",
+    "owner": "Phat-137",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/277#issuecomment-7870393324",
     "scope": "全题",
-    "claimedAt": "2026-12-18T11:22:26Z",
-    "declaration": "- 编号和认领范围：M715 全题；原签名完整交付，不分区。\n- 模型精确版本及思考强度：主代理模型版本不可见；Ultramath 子代理使用 deepseek/deepseek-v4.1-flash，reasoning effort max。\n- 贡献者：@Fytc（GitHub 账号 Fytc）；AI 协作如上。目前本题无我方已提交 PR，正在准备完整证明。\n- 按原题卡和正式验收流程提交；若有尚未合并的上游，保留题卡的既定依赖，不把条件证明写成上游已验收。"
+    "claimedAt": "2026-12-19T16:16:29Z",
+    "declaration": "认领 M715 全题。Fytc 已释放，由维护者 Phat-137 接手，负责最终汇总。感谢 Fytc 前期核查。\n\n沿用已发布的自适应二分见证，完成叶判据、子树覆盖和整题组合。本地做开发与轻量核对，大规模认证交给 GitHub Actions 分片并行执行。按原题卡签名交付。\n\n协作工具为 Codex（GPT-6，具体构建版本和思考强度不可见）。目前没有本题 PR。"
   },
   "M733": {
-    "owner": "Fytc",
-    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/293#issuecomment-7839727915",
+    "owner": "Phat-137",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/293#issuecomment-7870393329",
     "scope": "全题",
-    "claimedAt": "2026-12-18T12:00:22Z",
-    "declaration": "- 编号和认领范围：M733 全题；原签名完整交付，不分区。\n- 模型精确版本及思考强度：主代理模型版本不可见；Ultramath 子代理使用 deepseek/deepseek-v4.1-flash，reasoning effort max。\n- 贡献者：@Fytc（GitHub 账号 Fytc）；AI 协作如上。目前本题无我方已提交 PR，正在准备完整证明。\n- 按原题卡和正式验收流程提交；若有尚未合并的上游，保留题卡的既定依赖，不把条件证明写成上游已验收。"
+    "claimedAt": "2026-12-19T16:16:29Z",
+    "declaration": "认领 M733 全题。Fytc 已释放，由维护者 Phat-137 接手，负责最终汇总。感谢 Fytc 前期核查。\n\n沿用方向消元见证和已验收的 Batch733 共享检查器，补齐几何系数、方向覆盖与驻点推导。本地做开发与轻量核对，大规模认证交给 GitHub Actions 分片并行执行。按原题卡签名交付。\n\n协作工具为 Codex（GPT-6，具体构建版本和思考强度不可见）。目前没有本题 PR。"
   }
 }
