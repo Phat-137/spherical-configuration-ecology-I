@@ -286,7 +286,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     needs: wave4
-    if: ${ !cancelled() }
+    if: ${{ !cancelled() }}
     strategy:
       fail-fast: false
       matrix:
@@ -334,7 +334,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     needs: wave5
-    if: ${ !cancelled() }
+    if: ${{ !cancelled() }}
     strategy:
       fail-fast: false
       matrix:
@@ -382,7 +382,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     needs: wave6
-    if: ${ !cancelled() }
+    if: ${{ !cancelled() }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
