@@ -56,6 +56,30 @@ def plan(d):
 VEC3 = 'local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)'.encode()
 VEC3_SMUL = 'local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)\n\nset_option synthInstance.maxHeartbeats 100000 in\nlocal instance : ContinuousSMul ℝ ℝ³ := inferInstance'.encode()
 ADAPT = {
+    "ThomsonCompact.CoeffMap.Deg.W0LinkD": ("10e365bbdcb7f36523ff55986979f5bb05187e88152b6e1409a284a1eede021d", [
+        ('    simp only [sourceKernelL, momentCoordinateKernel, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul]\n    rfl'.encode(), '    simp only [sourceKernelL, momentCoordinateKernel, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul] <;> rfl'.encode()),
+        ('    simp only [sourceKernelL, scalarCoordinateKernel, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul]\n    rfl'.encode(), '    simp only [sourceKernelL, scalarCoordinateKernel, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul] <;> rfl'.encode()),
+    ]),
+    "AllS.Units.N_GI.N_variance_sharp.N_column_dual_bound": ("a53819bd5c923ea1ccf5d5d2d71275003cf98a7d810dbe24dacac93fee07a894", [
+        ('    simp only [sum_inner,real_inner_smul_left]\n    rfl'.encode(), '    simp only [sum_inner,real_inner_smul_left] <;> rfl'.encode()),
+    ]),
+    "AllS.Units.N_AI.N_fixed_tables.GramEntrySupport": ("cac040bd7066a1fd34767211c350640b35c2f1388457403d235c8a8785796fc0", [
+        ('  simp only [map_smul,smul_eq_mul]\n  rfl'.encode(), '  simp only [map_smul,smul_eq_mul] <;> rfl'.encode()),
+    ]),
+    "AllS.Units.N_GI.N_signed_mean.N_column_dual_bound": ("5cce0c80a6e6196c513169a76f32740f8c5ad10e6e59f8255820cc814217cf2e", [
+        ('    simp only [sum_inner,real_inner_smul_left]\n    rfl'.encode(), '    simp only [sum_inner,real_inner_smul_left] <;> rfl'.encode()),
+    ]),
+    "AllS.Units.N_FI.N_quotient.N_inverse_laws": ("df217457be28929a5495f323940c3a45c8447036fb5b2afbead814f91a66cd20", [
+        ('    simp only [recoveredPolynomial,hs,hc,map_smul,mul_smul,smul_add]\n    rfl'.encode(), '    simp only [recoveredPolynomial,hs,hc,map_smul,mul_smul,smul_add] <;> rfl'.encode()),
+    ]),
+    "AllS.Units.N_GI.N_derivative_stability.N_row_error": ("c732be62c6fe39f377eae2b1b1e33eb222bd90e76010bb15ea6a415f5f74f27f", [
+        ('by positivity : 0≤‖tangentVector q i‖'.encode(), 'div_nonneg (mul_nonneg (norm_nonneg _) (norm_nonneg _)) hs.le : 0≤‖tangentVector q i‖'.encode()),
+        ('(chartStretch_nonneg _) (by positivity)'.encode(), '(chartStretch_nonneg _) (show 0 ≤ 1 / chartMinRoot ‖q‖ from div_nonneg zero_le_one hs.le)'.encode()),
+        ('1/chartMinRoot ‖q‖ := by positivity'.encode(), '1/chartMinRoot ‖q‖ := add_nonneg hc (div_nonneg zero_le_one hs.le)'.encode()),
+    ]),
+    "AllS.Units.N_GI.N_centered_quadratic.N_contact_operator": ("d8a57a6c3cd833fc04642d30da5cb324f3a5bdfb5180665ffb7d88f44d086eda", [
+        ('  simp only [add_assoc]\n  rfl'.encode(), '  simp only [add_assoc] <;> rfl'.encode()),
+    ]),
     "ThomsonCompact.Floor.B.SoundRow": ("4bda2d7bf4afb28d7372427c21272969b5edc08ef9568c2e5022f26198e4226e", [
         ('by simp [hp0, h1]'.encode(), 'by\n      intro d hd\n      simp only [List.mem_cons, List.not_mem_nil, or_false] at hd\n      rcases hd with rfl | rfl\n      · exact hp0\n      · exact h1'.encode()),
         ('by simp [hq0]'.encode(), 'by\n      intro d hd\n      rw [List.mem_singleton.mp hd]\n      exact hq0'.encode()),
