@@ -254,6 +254,21 @@ lemma inner_le_packingMaxInner""".encode()),
         ]),
 }
 
+
+# Mathlib 4.36 exposes coefficients as p.coeff d. The pinned sources
+# apply the old projection to d first, including partially in congrArg.
+def adapt_coeff(text):
+    term=r"[^()]*"
+    for _ in range(8):
+        term=r"(?:[^()]|\("+term+r"\))*"
+    atom=r"\("+term+r"\)|[a-zA-Z_]\w*"
+    text=re.sub(r"congrArg \(MvPolynomial\.coeff ("+atom+r")\)",
+                r"congrArg (fun p => AddMonoidAlgebra.coeff p \1)",text)
+    text=re.sub(r"(?<![\x60\w])MvPolynomial\.coeff\s+("+atom+r")\s+("+atom+r")",
+                r"(AddMonoidAlgebra.coeff \2 \1)",text)
+    return text.replace("MvPolynomial.coeff_zero] at hcoeff",
+                        "MvPolynomial.coeff_zero, Finsupp.zero_apply] at hcoeff")
+
 def adapt(m):
     if m not in ADAPT:
         return
@@ -277,6 +292,14 @@ def compile_set(d,labels,stage):
         out.parent.mkdir(parents=True,exist_ok=True)
         print("Building",m,flush=True)
         adapt(m)
+        if m.startswith(("AllS.", "ThomsonCompact.", "Blueprint.", "Pilot.")):
+            path = source(m)
+            raw = path.read_bytes()
+            if b"MvPolynomial.coeff" in raw:
+                updated = adapt_coeff(raw.decode()).encode()
+                if updated != raw:
+                    path.write_bytes(updated)
+                    print("Adapt coefficient projection", m, flush=True)
         # Lean 4.36 names the Nat.strong_induction_on alternative ind.
         if m.startswith("AllS."):
             src=source(m).read_bytes()
