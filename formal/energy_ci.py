@@ -52,7 +52,15 @@ def plan(d):
 
 # Match the exact pinned upstream files before adapting proof steps for Lean 4.36.
 # These replacements leave the statements and dependencies unchanged.
+# Resolve the vector derivative instance once per file.
+VEC3 = 'local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)'.encode()
+VEC3_SMUL = 'local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)\n\nset_option synthInstance.maxHeartbeats 100000 in\nlocal instance : ContinuousSMul ℝ ℝ³ := inferInstance'.encode()
 ADAPT = {
+    "Lean_Code.SolidAngleDerivative": ("a71b94e75f4e4848215b2a47b7a02fe6f3042e17d7ab1090bf551873193568d7", [(VEC3, VEC3_SMUL)]),
+    "Lean_Code.CycleSeparationValue": ("4b8274d8596e81a3907a0e964b52df22be2982d752b63a05cd5de0c01cee385f", [(VEC3, VEC3_SMUL)]),
+    "Lean_Code.LocalChart": ("72331d74ccb0cba7ee1890ed9592398ec81404168448e095cad5a450e3a4c2fb", [(VEC3, VEC3_SMUL)]),
+    "Lean_Code.Stationarity": ("3cb95c797eca032352f4e76ad6490220c62931c7ddf613cf4c1b197b85400411", [(VEC3, VEC3_SMUL)]),
+    "Lean_Code.StationarityCalculus": ("ad5c203b5f83a4b606a6ac5e9edf70e4df6f4159f01b301922a603fb4ac08190", [(VEC3, VEC3_SMUL)]),
     "Lean_Code.ShortArcPatchChains": ("933dafa62668de5e324c24fcfdf23cbf819eb5e524425ad9fb11e3832c3cf82f", [
         ("""    apply ContinuousOn.div
     · fun_prop
