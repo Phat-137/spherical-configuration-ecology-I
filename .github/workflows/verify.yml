@@ -163,8 +163,8 @@ jobs:
         if: needs.graph.outputs.common == 'true'
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
-          pattern: 'sphere-common'
-          path: base/logs/incoming
+          name: sphere-common
+          path: base/logs/incoming/sphere-common
       - *compile
       - *upload
   verify:
