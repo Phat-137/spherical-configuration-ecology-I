@@ -56,6 +56,17 @@ def plan(d):
 VEC3 = 'local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)'.encode()
 VEC3_SMUL = 'local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)\n\nset_option synthInstance.maxHeartbeats 100000 in\nlocal instance : ContinuousSMul ℝ ℝ³ := inferInstance'.encode()
 ADAPT = {
+    "ThomsonCompact.Floor.B.SoundRow": ("4bda2d7bf4afb28d7372427c21272969b5edc08ef9568c2e5022f26198e4226e", [
+        ('by simp [hp0, h1]'.encode(), 'by\n      intro d hd\n      simp only [List.mem_cons, List.not_mem_nil, or_false] at hd\n      rcases hd with rfl | rfl\n      · exact hp0\n      · exact h1'.encode()),
+        ('by simp [hq0]'.encode(), 'by\n      intro d hd\n      rw [List.mem_singleton.mp hd]\n      exact hq0'.encode()),
+    ]),
+    "AllS.Units.N_GI.N_product_gauge.N_invariant_and_one": ("3b473d2437f0008d1fe2ac9b7d213298a02addb977bfc33b99bbc87605322c15", [
+        ('Finset.prod_le_one '.encode(), 'Finset.prod_le_one₀ '.encode()),
+        ('Finset.prod_le_prod_of_subset_of_le_one '.encode(), 'Finset.prod_le_prod_of_subset_of_le_one₀ '.encode()),
+    ]),
+    "AllS.Units.N_AI.N_elementary_series.PointLogSupport": ("aed7b171e1204cabc14c217660d66bdbdb88d2a7c0e9c650c1131a738d42d8d0", [
+        ('  have hg : LogInitialGate (v:ℝ) n ⟨qLogLower n v,qLogUpper n v⟩ := by\n    constructor\n    · exact (qLogLower_cast n v).le\n    · exact (qLogUpper_cast n v).symm.le\n  exact Box.contains_log_initial (by exact_mod_cast hv1) (by exact_mod_cast hv2) hg'.encode(), '  have h1 : (1 : ℝ) ≤ (v : ℝ) := by exact_mod_cast hv1\n  have h2 : (v : ℝ) ≤ (2 : ℝ) := by exact_mod_cast hv2\n  have hr := logTransform_range (v : ℝ) h1 h2\n  have hu : logTransform (v : ℝ) < 1 := lt_of_le_of_lt hr.2 (by norm_num)\n  have h := elementary_series_log_geometric (logTransform (v : ℝ)) n hr.1 hu\n  rw [logTransform_inverse (v : ℝ) h1] at h\n  rw [qLogLower_cast, qLogUpper_cast]\n  exact h'.encode()),
+    ]),
     "AllS.Units.N_FI.N_newton_hermite.N_power_jets": ("4a5b7015bfc3f571b9303497a474a1c38e2dced3905a2140e92de0af6fd8f0b9", [
         ('Polynomial.eval_finset_sum'.encode(), 'Polynomial.eval_finsetSum'.encode()),
         ('  rw [Finset.sum_eq_single 0]\n  · simp [Polynomial.iterate_derivative_X_sub_pow_self]'.encode(), '  rw [Finset.sum_eq_single_of_mem 0 (Finset.mem_range.mpr j.succ_pos)]\n  · rw [j.choose_zero_right, one_smul, Polynomial.eval_mul, j.sub_zero,\n      Polynomial.iterate_derivative_X_sub_pow_self, Polynomial.eval_natCast] <;> rfl'.encode()),
