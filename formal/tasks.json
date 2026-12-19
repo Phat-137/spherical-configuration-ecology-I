@@ -12899,6 +12899,7 @@
         "SphereTasks.Part3"
       ],
       "main": true,
+      "accepted": true,
       "paperNames": [],
       "notes": [],
       "sourceStep": "依远段二十根区间重放收缩和闭盒分裂，排除较大亏量。",
@@ -12941,7 +12942,7 @@
         "capped8": "SphereTasks/Part3.lean#L304",
         "bestHeight": "SphereTasks/Part3.lean#L302"
       },
-      "recognition": "已认领",
+      "recognition": "已验收",
       "signature": "theorem verifiedM341 (hM336 : M336) (hM337 : M337) (hM338 : M338) (hM339 : M339) (hM340 : M340) : M341",
       "numeric": {
         "group": "mirror",
@@ -32306,6 +32307,7 @@
         "SphereTasks.Part7"
       ],
       "main": true,
+      "accepted": true,
       "paperNames": [
         "引理 10.10"
       ],
@@ -32372,7 +32374,7 @@
         "fourFixed": "SphereTasks/Part7.lean#L221",
         "mirrorCritical8": "SphereTasks/Part7.lean#L189"
       },
-      "recognition": "已认领",
+      "recognition": "已验收",
       "signature": "theorem verifiedM721 (hM202 : M202) (hM401 : M401) (hM201 : M201) : M721",
       "numeric": {
         "group": "mirror",

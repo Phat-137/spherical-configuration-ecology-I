@@ -4800,15 +4800,9 @@
       "kind": "Lean 大数值证书",
       "coding": false,
       "external": false,
-      "state": "已认领",
+      "state": "已验收",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/104",
-      "claim": {
-        "owner": "inertia42",
-        "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/104#issuecomment-7863138918",
-        "scope": "全题",
-        "claimedAt": "2026-12-19T07:28:54Z",
-        "declaration": "认领 M341「最大四点和远离等号时的排除」全题，覆盖亏量 [1/20, 1/4]，无分区。保留题卡完整签名和五个显式输入。\n\n署名 @inertia42，模型为 GPT-6.3 Astra，Codex Persistent 模式，具体推理强度不可见。由 Codex 子代理协助，无其他协作者。已核对原认领及释放记录，目前无相关 PR。"
-      },
+      "claim": {},
       "inputs": [
         "M336",
         "M337",
@@ -4819,8 +4813,17 @@
       "users": [
         "M347"
       ],
-      "review": {},
-      "card": "formal/任务卡/M341.md"
+      "review": {
+        "scope": "merged",
+        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/883",
+        "reviewer": "Phat-137",
+        "commit": "b94d2f94a511ee687882ab8e7446e43921bf32c2",
+        "evidence": "audit/reports/b94d2f94a511ee687882ab8e7446e43921bf32c2.json",
+        "digest": "5b9ae7d1e48d9397dd5b65ddf9147bb848043bff2b5630bf1637680192c9c716",
+        "author": "inertia42"
+      },
+      "card": "formal/任务卡/M341.md",
+      "lines": 93866
     },
     {
       "id": "M342",
@@ -12226,15 +12229,9 @@
       "kind": "Lean 大数值证书",
       "coding": false,
       "external": false,
-      "state": "已认领",
+      "state": "已验收",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/282",
-      "claim": {
-        "owner": "qq290637843",
-        "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/282#issuecomment-7837927876",
-        "scope": "全题",
-        "claimedAt": "2026-12-18T10:39:35Z",
-        "declaration": "认领 M721 全题（不分区）。保留原签名 `verifiedM721 (hM202 : M202) (hM401 : M401) (hM201 : M201) : M721`。范围是验证原附件的三个区域：近退化的 20 个闭区间、中段 12 个入口闭区间、外段 6 个入口闭区间，含整数舍入、严格正定、正测度合成以及五十次起的尾项。外部重放只作复核，不代替 Lean 证明。\n\n模型：GPT-6.2 Astra（gpt-6.2-astra）；思考强度：ultra。协作者：当前无。本题旧认领已释放，检查时无重叠 PR。"
-      },
+      "claim": {},
       "inputs": [
         "M202",
         "M401",
@@ -12243,8 +12240,17 @@
       "users": [
         "M724"
       ],
-      "review": {},
-      "card": "formal/任务卡/M721.md"
+      "review": {
+        "scope": "merged",
+        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/882",
+        "reviewer": "Phat-137",
+        "commit": "01040d4258a5e33c5a8fca46d6e85f4f55b5724a",
+        "evidence": "audit/reports/01040d4258a5e33c5a8fca46d6e85f4f55b5724a.json",
+        "digest": "123a2d7528f2da2e1a5073ac52f9af2b8fb4b64d4cef91c0f7f94294cc00ccf7",
+        "author": "qq290637843"
+      },
+      "card": "formal/任务卡/M721.md",
+      "lines": 64511
     },
     {
       "id": "M722",

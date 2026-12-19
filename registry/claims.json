@@ -1,11 +1,4 @@
 {
-  "M341": {
-    "owner": "inertia42",
-    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/104#issuecomment-7863138918",
-    "scope": "全题",
-    "claimedAt": "2026-12-19T07:28:54Z",
-    "declaration": "认领 M341「最大四点和远离等号时的排除」全题，覆盖亏量 [1/20, 1/4]，无分区。保留题卡完整签名和五个显式输入。\n\n署名 @inertia42，模型为 GPT-6.3 Astra，Codex Persistent 模式，具体推理强度不可见。由 Codex 子代理协助，无其他协作者。已核对原认领及释放记录，目前无相关 PR。"
-  },
   "M593": {
     "owner": "ChouYuanjue",
     "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/367#issuecomment-7832842194",
@@ -60,13 +53,6 @@
     "scope": "全题",
     "claimedAt": "2026-12-18T11:22:26Z",
     "declaration": "- 编号和认领范围：M715 全题；原签名完整交付，不分区。\n- 模型精确版本及思考强度：主代理模型版本不可见；Ultramath 子代理使用 deepseek/deepseek-v4.1-flash，reasoning effort max。\n- 贡献者：@Fytc（GitHub 账号 Fytc）；AI 协作如上。目前本题无我方已提交 PR，正在准备完整证明。\n- 按原题卡和正式验收流程提交；若有尚未合并的上游，保留题卡的既定依赖，不把条件证明写成上游已验收。"
-  },
-  "M721": {
-    "owner": "qq290637843",
-    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/282#issuecomment-7837927876",
-    "scope": "全题",
-    "claimedAt": "2026-12-18T10:39:35Z",
-    "declaration": "认领 M721 全题（不分区）。保留原签名 `verifiedM721 (hM202 : M202) (hM401 : M401) (hM201 : M201) : M721`。范围是验证原附件的三个区域：近退化的 20 个闭区间、中段 12 个入口闭区间、外段 6 个入口闭区间，含整数舍入、严格正定、正测度合成以及五十次起的尾项。外部重放只作复核，不代替 Lean 证明。\n\n模型：GPT-6.2 Astra（gpt-6.2-astra）；思考强度：ultra。协作者：当前无。本题旧认领已释放，检查时无重叠 PR。"
   },
   "M733": {
     "owner": "Fytc",

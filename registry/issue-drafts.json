@@ -1,10 +1,5 @@
 [
   {
-    "id": "M341",
-    "title": "[M341] 最大四点和远离等号时的排除",
-    "body": "**主线 · Lean 大数值证书**　[任务卡](https://github.com/Phat-137/spherical-configuration-ecology-I/blob/main/formal/任务卡/M341.md) · [贡献指南](https://github.com/Phat-137/spherical-configuration-ecology-I/blob/main/CONTRIBUTING.md)\n\n依远段二十根区间重放收缩和闭盒分裂，排除较大亏量。\n\n对高度亏量从二十分之一到四分之一的二十个闭区间，使用两层长度、投影及三次矩限制。依 cert/mirror/design/cover.cpp 和 proof.tree 复核每个子区间覆盖、符号选择和同一相对方位下的交集。下界不够的分母不得用于除法；全部子域都矛盾时才能排除整个范围，公共端点应保留。\n\n直接输入为 M336、M337、M338、M339、M340。可独立证明，无须等待上游交付。\n\n```lean\ntheorem verifiedM341 (hM336 : M336) (hM337 : M337) (hM338 : M338) (hM339 : M339) (hM340 : M340) : M341\n```\n\n请交付 `formal/SphereProofs/M341.lean`，在仓库根目录运行 `python -X utf8 -B scripts/check_submission.py --ids M341`。\n\n请核对留言和未合并 PR，回复认领范围、分区边界、模型精确版本、思考强度及协作者。人工完成可注明人工。仅交分区时请用 Refs 引用本 Issue。\n\n[数值指南](https://github.com/Phat-137/spherical-configuration-ecology-I/blob/main/formal/07-大数值证书任务.md)要求分别记录数据复算、Lean 证明和全域覆盖。"
-  },
-  {
     "id": "M593",
     "title": "[M593] 八点对数势的全局比较与刚性",
     "body": "**全文补充 · 普通**　[任务卡](https://github.com/Phat-137/spherical-configuration-ecology-I/blob/main/formal/任务卡/M593.md) · [贡献指南](https://github.com/Phat-137/spherical-configuration-ecology-I/blob/main/CONTRIBUTING.md)\n\n补充证明文献的对数端点全局能量比较和等号，将弦长归一化转成内积核。\n\n处理端点参数的文献输入。平方弦长是二倍的一减内积，因此负对数弦长和题面核在正比例及常数调整后相同。对互异八点给出总体比较，检查等号构型的标号和镜像。此处不可通过直接对正参数作零代入来继承其等号分类。\n\n直接输入为 无。可独立证明，无须等待上游交付。\n\n```lean\ntheorem verifiedM593 : M593\n```\n\n请交付 `formal/SphereProofs/M593.lean`，在仓库根目录运行 `python -X utf8 -B scripts/check_submission.py --ids M593`。\n\n请核对留言和未合并 PR，回复认领范围、分区边界、模型精确版本、思考强度及协作者。人工完成可注明人工。仅交分区时请用 Refs 引用本 Issue。\n\n请与同组协调[外部结果的接入](https://github.com/Phat-137/spherical-configuration-ecology-I/blob/main/EXTERNAL.md)。"
@@ -38,11 +33,6 @@
     "id": "M715",
     "title": "[M715] 正混合二阶矩的严格变分",
     "body": "**主线 · Lean 大数值证书**　[任务卡](https://github.com/Phat-137/spherical-configuration-ecology-I/blob/main/formal/任务卡/M715.md) · [贡献指南](https://github.com/Phat-137/spherical-configuration-ecology-I/blob/main/CONTRIBUTING.md)\n\n在正混合矩域以两偏差之和归一化，核验单一方向的严格导数并恢复曲线。\n\n原证书位于 cert/mirror/seven_b/v.cpp。交付每个给定构型与其镜面对合下的一条可微曲线，保持点互异、单位长度和该对合，能量导数严格为正。第二列横坐标上限放宽到百分之三十。只处理严格正的混合矩，偏差允许任意接近零，所选曲线须同时作用于同一势的全部项。\n\n直接输入为 无。可独立证明，无须等待上游交付。\n\n```lean\ntheorem verifiedM715 : M715\n```\n\n请交付 `formal/SphereProofs/M715.lean`，在仓库根目录运行 `python -X utf8 -B scripts/check_submission.py --ids M715`。\n\n请核对留言和未合并 PR，回复认领范围、分区边界、模型精确版本、思考强度及协作者。人工完成可注明人工。仅交分区时请用 Refs 引用本 Issue。\n\n[数值指南](https://github.com/Phat-137/spherical-configuration-ecology-I/blob/main/formal/07-大数值证书任务.md)要求分别记录数据复算、Lean 证明和全域覆盖。"
-  },
-  {
-    "id": "M721",
-    "title": "[M721] 四固定点三个区域上的驻点定理",
-    "body": "**主线 · Lean 大数值证书**　[任务卡](https://github.com/Phat-137/spherical-configuration-ecology-I/blob/main/formal/任务卡/M721.md) · [贡献指南](https://github.com/Phat-137/spherical-configuration-ecology-I/blob/main/CONTRIBUTING.md)\n\n在三个驻点域选速度，递推成对力并估计五十次起尾项，迫使三角度同时为零。\n\n原证书位于 cert/mirror/cube/check.cpp。对三组半径、角度和矩限制的并集，交付仅由镜面内驻定推出三角为零的结论。第一组允许正半径差任意接近零，第二、三组中两个平方和都需满足各自的双侧限制。保留角度主值条件，不额外假设最大内积、质心或二设计条件。\n\n直接输入为 M202、M401、M201。可独立证明，无须等待上游交付。\n\n```lean\ntheorem verifiedM721 (hM202 : M202) (hM401 : M401) (hM201 : M201) : M721\n```\n\n请交付 `formal/SphereProofs/M721.lean`，在仓库根目录运行 `python -X utf8 -B scripts/check_submission.py --ids M721`。\n\n请核对留言和未合并 PR，回复认领范围、分区边界、模型精确版本、思考强度及协作者。人工完成可注明人工。仅交分区时请用 Refs 引用本 Issue。\n\n[数值指南](https://github.com/Phat-137/spherical-configuration-ecology-I/blob/main/formal/07-大数值证书任务.md)要求分别记录数据复算、Lean 证明和全域覆盖。"
   },
   {
     "id": "M733",
