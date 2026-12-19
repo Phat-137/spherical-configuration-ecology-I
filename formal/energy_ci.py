@@ -56,6 +56,17 @@ def plan(d):
 VEC3 = 'local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)'.encode()
 VEC3_SMUL = 'local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)\n\nset_option synthInstance.maxHeartbeats 100000 in\nlocal instance : ContinuousSMul ℝ ℝ³ := inferInstance'.encode()
 ADAPT = {
+    "AllS.Units.N_FI.N_newton_hermite.N_power_jets": ("4a5b7015bfc3f571b9303497a474a1c38e2dced3905a2140e92de0af6fd8f0b9", [
+        ('Polynomial.eval_finset_sum'.encode(), 'Polynomial.eval_finsetSum'.encode()),
+        ('  rw [Finset.sum_eq_single 0]\n  · simp [Polynomial.iterate_derivative_X_sub_pow_self]'.encode(), '  rw [Finset.sum_eq_single_of_mem 0 (Finset.mem_range.mpr j.succ_pos)]\n  · rw [j.choose_zero_right, one_smul, Polynomial.eval_mul, j.sub_zero,\n      Polynomial.iterate_derivative_X_sub_pow_self, Polynomial.eval_natCast, nsmul_eq_mul]\n    rfl'.encode()),
+        ('    simp [Polynomial.eval_smul, Polynomial.eval_mul, hz]\n  · simp'.encode(), '    simp [Polynomial.eval_smul, Polynomial.eval_mul, hz]'.encode()),
+    ]),
+    "AllS.Units.N_GI.N_minimizer_exists.N_stationarity": ("49245a70077b55023d8589be29a2c8df1ddcb122fb28993c8c43bdc9bd5af88e", [
+        ('have hn := hc.eventually (isOpen_Ioi.mem_nhds hp)'.encode(), 'have hn : ∀ᶠ t in nhds (0 : ℝ), 0 < ‖γ t i - γ t j‖ :=\n        (continuousAt_const (y := (0 : ℝ))).eventually_lt hc hp'.encode()),
+    ]),
+    "AllS.Units.N_GI.N_outer_annulus.N_concave_scalar": ("af2bc51baa8b4c8d870fc22707f65a930ffca590cd0d44d1a3baec8e96beb502", [
+        ('hc.eventually (isOpen_Ioi.mem_nhds hr)'.encode(), '(continuousAt_const (y := (0 : ℝ))).eventually_lt hc hr'.encode()),
+    ]),
     "AllS.Units.N_GI.N_minimizer_exists.N_continuous_energy": ("fede4ec678d3e1db843ed9572885c6afa89329bc1ceed36f898d63cfcafda224", [
         ('  apply continuousOn_finset_sum\n  intro i _\n  apply continuousOn_finset_sum\n  intro j hj'.encode(), '  refine continuousOn_finsetSum _ (fun i _ => ?_)\n  refine continuousOn_finsetSum _ (fun j hj => ?_)'.encode()),
     ]),
@@ -64,7 +75,7 @@ ADAPT = {
         ('          have h := hm2 ht.le\n          rwa [hz2] at h)'.encode(), '          exact (hm2 (show t < (0 : ℝ) from ht).le).trans hz2.le)'.encode()),
     ]),
     "AllS.Units.N_AI.N_scalar_models.N_log_integrated_defect": ("2fed6745628f5dfef681b54328beac5dbb3581c31c5f7564584ee9a00097ecc5", [
-        ("    apply ContinuousOn.div (by fun_prop) (by fun_prop)\n    exact fun u hu => (hpos u hu).ne'".encode(), "    have hn : Continuous (fun u : ℝ => (finitePolynomial r).eval u) :=\n      fun u => ((finitePolynomial r).hasDerivAt u).continuousAt\n    have hdP : Continuous (fun u : ℝ => P.eval u) :=\n      fun u => (P.hasDerivAt u).continuousAt\n    exact hn.continuousOn.div hdP.continuousOn (fun u hu => (hpos u hu).ne')".encode()),
+        ("    apply ContinuousOn.div (by fun_prop) (by fun_prop)\n    exact fun u hu => (hpos u hu).ne'".encode(), "    have hn : Continuous (fun u : ℝ => (finitePolynomial r).eval u) :=\n      continuous_iff_continuousAt.mpr (fun u => ((finitePolynomial r).hasDerivAt u).continuousAt)\n    have hdP : Continuous (fun u : ℝ => P.eval u) :=\n      continuous_iff_continuousAt.mpr (fun u => (P.hasDerivAt u).continuousAt)\n    exact hn.continuousOn.div hdP.continuousOn (fun u hu => (hpos u hu).ne')".encode()),
     ]),
     "ThomsonCompact.Floor.SoundMetric": ("963f558bd561478f32b4ac87b021f2e9388baed46e21a05ab7219980f43f3e4c", [
         ('  obtain ⟨-, h2, h3⟩ := checkTotal_parts h'.encode(), '  have hparts := (checkTotal_parts (f := f) (n := n) h).2\n  have h2 := hparts.1\n  have h3 := hparts.2'.encode()),
