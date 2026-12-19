@@ -95,7 +95,9 @@ def render(db,order,verify):
                 a.append(f'|`h{x} : {x}`|[{z["title"]}](../{path(z["module"])}#L{z["line"]})|')
             a+=['','每个输入均为该题的结论。证明中通过显式形参使用，不导入上游证明。','']
         a+=formalize(i)
-        if k in witnesses:
+        if k in ('M712','M714','M715'):
+            a+=['[自适应二分见证与形式化指南](../witnesses/seven/README.md) · [下载本题压缩树](../witnesses/seven/'+k+'.tree.xz)'+(' · [沿用原判据版](../witnesses/seven/M715simple.tree.xz)' if k=='M715' else '')+'。按见证读取分裂轴和叶判据，旧版仍可用。','']
+        elif k in witnesses:
             a+=['**现成数据**　[见证、读取方法和复核命令](../witnesses/README.md) · [Lean 实测与排期](../witnesses/timing.md)。按原路线只需认证给定数据、证明覆盖并推出题面。无需重新搜索。下方原论文脚本供回查。','']
         if k in ('M576','M581'):
             a+=['[共享引理 CubeDeficit](../SphereTasks/CubeDeficit.lean) · [论文 §8.12.5](../../论文全文/七点与八点球面完全单调能量的全局实现与几何分类.md#L4552) · [乘子公式](../../论文全文/七点与八点球面完全单调能量的全局实现与几何分类.md#L4598)','']
