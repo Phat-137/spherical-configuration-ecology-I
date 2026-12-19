@@ -56,6 +56,72 @@ def plan(d):
 VEC3 = 'local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)'.encode()
 VEC3_SMUL = 'local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)\n\nset_option synthInstance.maxHeartbeats 100000 in\nlocal instance : ContinuousSMul ℝ ℝ³ := inferInstance'.encode()
 ADAPT = {
+    'AllS.Units.N_GI.N_centered_quadratic.N_stress_rotation': ("f1bdd66147725d14d11079dda36a8e12f4d55fc9aa17794ec5a5ab0edc9fe741", [(
+        """theorem stressH_raw_rotation (k : Fin 8 × Fin 2) (j : Fin 3) :
+    stressH (meanTangentRaw k) (boundaryRotation j)=0 := by
+  rw [boundaryRotation_mean]
+  have hsm (c : ℝ) (u v : TangentCoordinates) : stressH u (c • v)=c*stressH u v := by
+    rw [stressH_symm,stressH_smul_left,stressH_symm]
+  fin_cases j
+  all_goals
+    first
+    | change stressH (meanTangentRaw k) ((-packingZHeight) • meanTangentRaw (5,0)-meanTangentRaw (6,1))=0
+    | change stressH (meanTangentRaw k) (packingZHeight • meanTangentRaw (6,0)-meanTangentRaw (5,1))=0
+    | change stressH (meanTangentRaw k) (packingRadius • meanTangentRaw (0,0))=0
+    simp only [stressH_sub_right,hsm,meanH_raw]
+  all_goals
+    rcases k with ⟨k,b⟩
+    fin_cases k <;> fin_cases b <;>
+      norm_num [meanHEntry,meanScalarWeight,meanPartner,meanPhiEigen,meanMeridianEigen,meanBetaFactor,
+        meanSinSign,Fin.ext_iff] <;>
+      ring_nf <;> simp [packing_parameters.2.2.1,packingHeight,Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)] <;> ring_nf <;> norm_num [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
+
+""".encode(),
+        """set_option maxHeartbeats 10000000 in
+private theorem stressRotationAxis0 (k : Fin 8 × Fin 2) :
+    stressH (meanTangentRaw k) ((-packingZHeight) • meanTangentRaw (5,0)-meanTangentRaw (6,1))=0 := by
+  have hsm (c : ℝ) (u v : TangentCoordinates) : stressH u (c • v)=c*stressH u v := by
+    rw [stressH_symm,stressH_smul_left,stressH_symm]
+  simp only [stressH_sub_right,hsm,meanH_raw]
+  rcases k with ⟨k,b⟩
+  fin_cases k <;> fin_cases b <;>
+      norm_num [meanHEntry,meanScalarWeight,meanPartner,meanPhiEigen,meanMeridianEigen,meanBetaFactor,
+        meanSinSign,Fin.ext_iff] <;>
+      ring_nf <;> (try simp [packing_parameters.2.2.1,packingHeight,Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]) <;> ring_nf <;> norm_num [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
+
+set_option maxHeartbeats 10000000 in
+private theorem stressRotationAxis1 (k : Fin 8 × Fin 2) :
+    stressH (meanTangentRaw k) (packingZHeight • meanTangentRaw (6,0)-meanTangentRaw (5,1))=0 := by
+  have hsm (c : ℝ) (u v : TangentCoordinates) : stressH u (c • v)=c*stressH u v := by
+    rw [stressH_symm,stressH_smul_left,stressH_symm]
+  simp only [stressH_sub_right,hsm,meanH_raw]
+  rcases k with ⟨k,b⟩
+  fin_cases k <;> fin_cases b <;>
+      norm_num [meanHEntry,meanScalarWeight,meanPartner,meanPhiEigen,meanMeridianEigen,meanBetaFactor,
+        meanSinSign,Fin.ext_iff] <;>
+      ring_nf <;> (try simp [packing_parameters.2.2.1,packingHeight,Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]) <;> ring_nf <;> norm_num [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
+
+set_option maxHeartbeats 10000000 in
+private theorem stressRotationAxis2 (k : Fin 8 × Fin 2) :
+    stressH (meanTangentRaw k) (packingRadius • meanTangentRaw (0,0))=0 := by
+  have hsm (c : ℝ) (u v : TangentCoordinates) : stressH u (c • v)=c*stressH u v := by
+    rw [stressH_symm,stressH_smul_left,stressH_symm]
+  simp only [stressH_sub_right,hsm,meanH_raw]
+  rcases k with ⟨k,b⟩
+  fin_cases k <;> fin_cases b <;>
+      norm_num [meanHEntry,meanScalarWeight,meanPartner,meanPhiEigen,meanMeridianEigen,meanBetaFactor,
+        meanSinSign,Fin.ext_iff] <;>
+      ring_nf <;> (try simp [packing_parameters.2.2.1,packingHeight,Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]) <;> ring_nf <;> norm_num [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
+
+theorem stressH_raw_rotation (k : Fin 8 × Fin 2) (j : Fin 3) :
+    stressH (meanTangentRaw k) (boundaryRotation j)=0 := by
+  rw [boundaryRotation_mean]
+  fin_cases j
+  · exact stressRotationAxis0 k
+  · exact stressRotationAxis1 k
+  · exact stressRotationAxis2 k
+
+""".encode())]),
     "AllS.Units.N_GI.N_signed_mean.N_gram_exact": ("cf68d6c02a1ed3fa23518ba4b28503158b5b78c7b42df946d4ff41023e9bd05d", [
         ('    meanPhiEigen,meanMeridianEigen,meanBetaFactor,meanSinSign,meanPartner]\n  simp [Fin.ext_iff]\n  <;> ring'.encode(), '    meanPhiEigen,meanMeridianEigen,meanBetaFactor,meanSinSign,meanPartner]\n  all_goals (try simp [Fin.ext_iff]) <;> ring'.encode()),
         ('    meanRadialFactor,meanBetaFactor,meanSinSign,meanPartner]\n  simp [Fin.ext_iff]\n  <;> ring'.encode(), '    meanRadialFactor,meanBetaFactor,meanSinSign,meanPartner]\n  all_goals (try simp [Fin.ext_iff]) <;> ring'.encode()),
@@ -376,20 +442,50 @@ def compile_set(d,labels,stage):
         limit = 80000000 if m == "Lean_Code.PackingMaximum" else 10000000
         depth = ["-DmaxRecDepth=8192"] if m == "ThomsonCompact.Floor.B.SoundRowT" else []
         b.run_lean([*depth,f"-DmaxHeartbeats={limit}","-o",str(out),str(source(m).relative_to(root))],env)
+    failed={}
+    blocked={}
+    passed=set()
+    def available(m):
+        return m in passed if m in targets else (cache/(m.replace(".","/")+".olean")).is_file()
     sorter=TopologicalSorter({m:set(d[m])&targets for m in targets})
     sorter.prepare()
     with ThreadPoolExecutor(max_workers=1) as pool:
         jobs={}
         while sorter.is_active():
-            for m in sorter.get_ready():jobs[pool.submit(compile_one,m)]=m
+            for m in sorted(sorter.get_ready()):
+                missing=[x for x in d[m] if not available(x)]
+                if missing:
+                    blocked[m]=missing
+                    sorter.done(m)
+                else:
+                    jobs[pool.submit(compile_one,m)]=m
+            if not jobs:continue
             for job in wait(jobs,return_when=FIRST_COMPLETED).done:
-                job.result()
-                sorter.done(jobs.pop(job))
+                m=jobs.pop(job)
+                try:
+                    job.result()
+                    passed.add(m)
+                except (Exception,SystemExit) as exc:
+                    failed[m]=repr(exc)
+                    print(f"::error::{m}: {exc!r}",flush=True)
+                sorter.done(m)
     with tarfile.open(stage+".tar","w") as tar:
-        for m in sorted(targets):
+        import json
+        report=Path(stage+".json")
+        report.write_text(json.dumps(dict(passed=sorted(passed),failed=failed,blocked=blocked),indent=2))
+        tar.add(report,arcname="energy-status/"+report.name)
+        for m in sorted(passed):
             f=cache/m.replace(".","/")
             for file in f.parent.glob(f.name+".*"):
                 tar.add(file,arcname=file.relative_to(cache))
+
+    summary=f"{stage}: {len(passed)} passed, {len(failed)} failed, {len(blocked)} blocked"
+    print(summary)
+    if "GITHUB_STEP_SUMMARY" in os.environ:
+        with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+            print(summary,*failed,sep="\n\n",file=f)
+    if failed or blocked:
+        raise SystemExit(summary)
 
 def unpack(stage):
     with tarfile.open(stage+".tar") as tar:tar.extractall(cache,filter="data")
@@ -425,6 +521,13 @@ def main(stage):
         return audit(True)
     if stage=="audit8":
         for f in root.glob("*-*.tar"):unpack(f.stem)
+        import json
+        expected={f"{i}-{j}" for i,n in enumerate((8,18,18,18,11,5,1)) for j in range(n)}
+        missing=expected-{f.stem for f in root.glob("*-*.tar")}
+        if missing:sys.exit(f"Missing groups: {sorted(missing)}")
+        for report in (cache/"energy-status").glob("*.json"):
+            status=json.loads(report.read_text())
+            if status["failed"] or status["blocked"]:sys.exit(f"Incomplete: {report.name}")
         return audit(False)
     repo=root.parent/"upstream"
     sha=subprocess.check_output(["git","-C",str(repo),"rev-parse","HEAD"],text=True).strip()
