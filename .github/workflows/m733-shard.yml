@@ -1,0 +1,121 @@
+name: M733 shard
+on:
+  workflow_call:
+    inputs:
+      shard:
+        type: number
+        required: true
+permissions:
+  actions: read
+  contents: read
+defaults:
+  run:
+    working-directory: formal
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    outputs:
+      ranges: ${{ steps.output.outputs.ranges }}
+      artifact: ${{ steps.output.outputs.artifact }}
+    steps:
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: index733-${{ inputs.shard }}
+          path: formal
+          merge-multiple: true
+      - id: output
+        run: |
+          echo "ranges=$(jq -c '{include:[.include[] | .pos |= tojson]}' index${{ inputs.shard }}.json)" >> "$GITHUB_OUTPUT"
+          echo "artifact=$(jq -r .artifact index${{ inputs.shard }}.json)" >> "$GITHUB_OUTPUT"
+  subset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.plan.outputs.ranges) }}
+    name: V${{ matrix.first }} to V${{ matrix.last }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            formal
+            registry
+            audit
+            论文全文/cert
+      - name: Install the pinned Lean toolchain and mathlib
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 8 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          python3 -m pip install zstandard
+          python3 -B bootstrap.py
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: shared733
+          path: formal
+          merge-multiple: true
+      - name: Restore only the needed comparisons and compile the new proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAYLOAD_ID: ${{ needs.plan.outputs.artifact }}
+          RANGE_JSON: ${{ toJSON(matrix) }}
+        run: python3 -Bu witnesses/replay/deploy733.py worker ${{ inputs.shard }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: fresh733-${{ inputs.shard }}-${{ matrix.first }}
+          path: formal/fresh-${{ inputs.shard }}-${{ matrix.first }}.tar.zst
+          compression-level: 0
+          retention-days: 45
+          overwrite: true
+          if-no-files-found: error
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    needs: subset
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            formal
+            registry
+            audit
+            论文全文/cert
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: index733-${{ inputs.shard }}
+          path: formal
+          merge-multiple: true
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: source733-${{ inputs.shard }}
+          path: formal
+          merge-multiple: true
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: fresh733-${{ inputs.shard }}-*
+          path: formal
+          merge-multiple: true
+      - name: Check digests and package the complete shard for final import
+        run: |
+          if ! command -v mksquashfs >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get -y install squashfs-tools
+          fi
+          python3 -Bu witnesses/replay/deploy733.py image ${{ inputs.shard }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: proof733-${{ inputs.shard }}
+          path: formal/proof733-${{ inputs.shard }}.sqfs*
+          compression-level: 0
+          retention-days: 45
+          overwrite: true
+          if-no-files-found: error
