@@ -1,0 +1,59 @@
+name: Four witness checks and analytic reductions
+on:
+  push:
+    branches: [verify/four-geometry-01]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analytic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Lean 4.36
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+      - name: Check conditional reductions and axiom closure
+        working-directory: formal
+        run: |
+          python3 -B bootstrap.py
+          python3 -B build_local.py SphereWork.M712.Bridge SphereWork.M712.Segments SphereWork.M714.Reduction SphereWork.M715.Root SphereWork.M733.Bridge
+          python3 -B - <<'PY'
+          from accept import run,environment
+          mods='M712.Bridge M712.Segments M714.Reduction M715.Root M733.Bridge'.split()
+          names=['Sphere.'+n for n in 'M712Bridge.exclude M712Bridge.secant_exclude M712Bridge.sound M712Bridge.endpoints_sound M714Work.initial M714Work.assemble M714Work.certify_sound M714Work.exclude_of_certify M715.assemble M715.rootGoal_of_certify M715.certify_sound M733Proof.no_ascent M733Proof.assemble M733Proof.affine_lower'.split()]
+          run('\n'.join(['import SphereWork.'+m for m in mods]+['#print axioms '+n for n in names])+'\n',environment(),names)
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: analytic-reductions
+          path: formal/.crowd-cache/SphereWork/**/*.olean*
+          if-no-files-found: error
+  M712:
+    uses: ./.github/workflows/four-task.yml
+    with:
+      task: M712
+      count: 36
+  M714:
+    uses: ./.github/workflows/four-task.yml
+    with:
+      task: M714
+      count: 18
+  M715:
+    uses: ./.github/workflows/four-task.yml
+    with:
+      task: M715
+      count: 54
+  M733:
+    uses: ./.github/workflows/four-task.yml
+    with:
+      task: M733
+      count: 74

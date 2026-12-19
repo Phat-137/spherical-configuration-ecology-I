@@ -1,0 +1,714 @@
+name: Witness arithmetic
+on:
+  workflow_call:
+    inputs:
+      task:
+        type: string
+        required: true
+      count:
+        type: number
+        required: true
+env:
+  TASK: ${{ inputs.task }}
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      ids: ${{ steps.plan.outputs.ids }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Lean 4.36
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+      - id: plan
+        name: Compile shared checkers and export existing comparisons
+        run: |
+          cd formal
+          mkdir -p ../core/SphereTasks
+          export LEAN_PATH="$GITHUB_WORKSPACE/core"
+          lean -o ../core/SphereTasks/Batch733.olean SphereTasks/Batch733.lean
+          lean -o ../core/ReplayCore.olean witnesses/replay/ReplayCore.lean
+          cd ..
+          python3 -B formal/witnesses/replay/prepare.py "$TASK"
+          python3 -c 'import json;print("ids="+json.dumps(list(range(${{ inputs.count }}))))' >> "$GITHUB_OUTPUT"
+          for i in parts/*; do tar -czf "$i.tgz" -C "$i" .; done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: core-${{ inputs.task }}
+          path: core/
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-0
+          path: parts/0.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-1
+          path: parts/1.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-2
+          path: parts/2.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 3
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-3
+          path: parts/3.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-4
+          path: parts/4.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 5
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-5
+          path: parts/5.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-6
+          path: parts/6.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-7
+          path: parts/7.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 8
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-8
+          path: parts/8.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 9
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-9
+          path: parts/9.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 10
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-10
+          path: parts/10.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 11
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-11
+          path: parts/11.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 12
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-12
+          path: parts/12.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 13
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-13
+          path: parts/13.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 14
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-14
+          path: parts/14.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 15
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-15
+          path: parts/15.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 16
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-16
+          path: parts/16.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 17
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-17
+          path: parts/17.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 18
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-18
+          path: parts/18.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 19
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-19
+          path: parts/19.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 20
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-20
+          path: parts/20.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 21
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-21
+          path: parts/21.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 22
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-22
+          path: parts/22.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 23
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-23
+          path: parts/23.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 24
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-24
+          path: parts/24.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 25
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-25
+          path: parts/25.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 26
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-26
+          path: parts/26.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 27
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-27
+          path: parts/27.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 28
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-28
+          path: parts/28.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 29
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-29
+          path: parts/29.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 30
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-30
+          path: parts/30.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 31
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-31
+          path: parts/31.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 32
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-32
+          path: parts/32.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 33
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-33
+          path: parts/33.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 34
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-34
+          path: parts/34.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 35
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-35
+          path: parts/35.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 36
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-36
+          path: parts/36.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 37
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-37
+          path: parts/37.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 38
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-38
+          path: parts/38.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 39
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-39
+          path: parts/39.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 40
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-40
+          path: parts/40.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 41
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-41
+          path: parts/41.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 42
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-42
+          path: parts/42.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 43
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-43
+          path: parts/43.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 44
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-44
+          path: parts/44.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 45
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-45
+          path: parts/45.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 46
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-46
+          path: parts/46.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 47
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-47
+          path: parts/47.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 48
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-48
+          path: parts/48.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 49
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-49
+          path: parts/49.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 50
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-50
+          path: parts/50.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 51
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-51
+          path: parts/51.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 52
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-52
+          path: parts/52.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 53
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-53
+          path: parts/53.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 54
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-54
+          path: parts/54.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 55
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-55
+          path: parts/55.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 56
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-56
+          path: parts/56.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 57
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-57
+          path: parts/57.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 58
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-58
+          path: parts/58.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 59
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-59
+          path: parts/59.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 60
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-60
+          path: parts/60.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 61
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-61
+          path: parts/61.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 62
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-62
+          path: parts/62.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 63
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-63
+          path: parts/63.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 64
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-64
+          path: parts/64.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 65
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-65
+          path: parts/65.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 66
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-66
+          path: parts/66.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 67
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-67
+          path: parts/67.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 68
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-68
+          path: parts/68.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 69
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-69
+          path: parts/69.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 70
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-70
+          path: parts/70.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 71
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-71
+          path: parts/71.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 72
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-72
+          path: parts/72.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - if: inputs.count > 73
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: input-${{ inputs.task }}-73
+          path: parts/73.tgz
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+
+  check:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.prepare.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Lean 4.36
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: core-${{ inputs.task }}
+          path: core
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: input-${{ inputs.task }}-${{ matrix.id }}
+          path: inputs
+      - name: Prove comparisons and audit transitive axioms
+        run: |
+          cd inputs
+          tar -xzf ${{ matrix.id }}.tgz
+          export LEAN_PATH="$GITHUB_WORKSPACE/core"
+          python3 -B ../formal/witnesses/replay/run.py "$TASK" ${{ matrix.id }}
+          tar -cf - out | zstd -T2 -3 -o verified.tar.zst
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: arithmetic-${{ inputs.task }}-${{ matrix.id }}
+          path: inputs/verified.tar.zst
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: report-${{ inputs.task }}-${{ matrix.id }}
+          path: inputs/${{ matrix.id }}.json
+          if-no-files-found: error
+          overwrite: true
+  inventory:
+    needs: check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: report-${{ inputs.task }}-*
+          merge-multiple: true
+      - name: Check shard inventory and arithmetic counts
+        run: |
+          python3 - <<'PY'
+          from collections import Counter
+          import json,os
+          c=Counter()
+          task=os.environ['TASK']
+          for i in range(${{ inputs.count }}):
+              r=json.load(open(f'{i}.json'))
+              assert r['task']==task and r['index']==i and r['modules']
+              c.update(r['stats'])
+          print(task,c)
+          if task=='M712': assert c['chord']+c['tail']==1046340
+          if task=='M714': assert c['strict']+c['lower']//2==68474
+          if task=='M715': assert c['strict']+c['lower']==475840+15946
+          if task=='M733': assert (c['rows'],c['cuts'],c['pairs'])==(84941770,1093030,2690115)
+          PY
