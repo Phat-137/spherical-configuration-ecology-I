@@ -82,17 +82,21 @@ def env():
 
 
 def common():
-    fetch('core-M733')
-    fetch('addresses-M733')
-    os.environ.pop('GH_TOKEN',None)
-    command('curl','-fsSL','--retry','7','--retry-all-errors',url,'-o',cone)
-    assert cfg[cone.name]==hints['xz']
-    matches(tree,hints['tree'])
-    matches(cone,hints['xz'])
-    matches(addresses,cfg[addresses.name])
-    build.CACHE.mkdir(exist_ok=True)
-    shutil.copyfile('core/ReplayCore.olean',build.CACHE/'ReplayCore.olean')
-    build.compile_modules(cfg['imports'],env())
+    if P('shared733.tar.zst').is_file():
+        os.environ.pop('GH_TOKEN',None)
+        extract_base()
+    else:
+        fetch('core-M733')
+        fetch('addresses-M733')
+        os.environ.pop('GH_TOKEN',None)
+        command('curl','-fsSL','--retry','7','--retry-all-errors',url,'-o',cone)
+        assert cfg[cone.name]==hints['xz']
+        matches(tree,hints['tree'])
+        matches(cone,hints['xz'])
+        matches(addresses,cfg[addresses.name])
+        build.CACHE.mkdir(exist_ok=True)
+        shutil.copyfile('core/ReplayCore.olean',build.CACHE/'ReplayCore.olean')
+    build.compile_modules([*cfg['imports'],'SphereWork.M733.ArchiveBasis','SphereWork.M733.MatrixFast'],env())
     command('tar','--zstd','-cf','shared733.tar.zst','.crowd-cache',cone,addresses)
 
 
