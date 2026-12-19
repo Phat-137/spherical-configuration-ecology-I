@@ -16,7 +16,7 @@ structure Payload where
   alt : ℤ
 
 def Payload.make (f : Payload) (t : Terms R) (sp sy : Bool) : Witness :=
-  ⟨orderBox t sp sy,atBox t sp sy,f.x,f.y,f.p,f.z,f.w,f.n,f.direct,f.other,f.order,f.alt⟩
+  ⟨orderBox t sp sy f.speed.isDiagonal,atBox t sp sy,f.x,f.y,f.p,f.z,f.w,f.n,f.direct,f.other,f.order,f.alt⟩
 
 def slot (s : Option Payload) (c : Chart) (H R0 w δ : R) (sp sy : Bool) :=
   match s with
@@ -61,7 +61,7 @@ theorem slot_sound {c : Chart} {I R1 W D : R} {a b m H R0 w δ r u v : ℝ}
   | some f =>
     change (f.speed.valid c I R1 W D && (f.make (f.speed.terms c I R1 W D sy) sp sy).test) = true at ok
     obtain ⟨y,j⟩ := Bool.and_eq_true_iff.mp ok
-    obtain ⟨B,L,z,x,e,h⟩ := Speed.sound f.speed hc hi hr hw hd hxy safe pu pv hD hq h2 y
-    exact ⟨_,j,B,L,z,x,e,liftTerms (sp:=sp) (sy:=sy) h hp h2⟩
+    obtain ⟨B,L,z,x,e,h,hpos⟩ := Speed.sound f.speed hc hi hr hw hd hxy safe pu pv hD hq h2 y
+    exact ⟨_,j,B,L,z,x,e,liftTerms (sp:=sp) (sy:=sy) (diag:=f.speed.isDiagonal) h hp h2 hpos⟩
 
 end Sphere.M715

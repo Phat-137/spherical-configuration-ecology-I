@@ -6,10 +6,14 @@ inductive Speed where
 | diag (e x n : ℤ)
 | freeze
 
+def Speed.isDiagonal : Speed → Bool
+  | .diag .. => true
+  | _ => false
+
 def Speed.valid (v : Speed) (c : Chart) (H R0 w δ : R) : Bool :=
   match v with
   | .fast .. => true
-  | .diag .. => decide (0 < (c.a.add c.b).lo)
+  | .diag e x n => diagonalValid c H R0 w (RV e) (RV x) ((RV n).div (RV 10))
   | .freeze => decide (0 < (pencil c H R0 w δ).det.lo)
 
 def Speed.move (v : Speed) (c : Chart) (H R0 w δ : R) : Move :=
@@ -34,21 +38,21 @@ theorem Speed.sound {c : Chart} {I R1 W D : R} {a b m H R0 w δ r u v : ℝ}
     (pu : 0 < u) (pv : 0 < v) (hD : 2*(m*(1-R0)-b*R0)=2*((u+v)/2)*δ)
     (hq : H*δ=(u-v)/2) (hy : 0 ≤ signed sy (2*(2*(m*(1-R0)-b*R0))))
     (ok : s.valid c I R1 W D = true) :
-    ∃ B L z x e, (s.terms c I R1 W D sy).Has (termsF a b m H R0 w r u v δ B L z x e) := by
+    ∃ B L z x e, (s.terms c I R1 W D sy).Has (termsF a b m H R0 w r u v δ B L z x e) ∧
+      (s.isDiagonal = true → 0 < B1F a b m H R0 w B L z x e) := by
   cases s with
   | fast e x t =>
     have h := plainT_ok hc hi hr hw (rv_ok e) (rv_ok x) (rv_ok t) hxy safe.1.1
     exact ⟨_,_,_,_,_,termsI_ok h hi hr hw hd hc safe pu pv hD hq hy
-      (commonCross_ok h hi hr hw hd hc safe.1)⟩
+      (commonCross_ok h hi hr hw hd hc safe.1),by simp [isDiagonal]⟩
   | diag e x n =>
-    have ok := of_decide_eq_true (p:=0 < (c.a.add c.b).lo) ok
-    have h := diagonalI_ok hc hi hr hw (rv_ok e) (rv_ok x)
+    obtain ⟨h,hpos⟩ := diagonalI_ok hc hi hr hw (rv_ok e) (rv_ok x)
       ((rv_ok n).div (rv_ok 10) (by decide)) hxy safe.1.1 ok
     exact ⟨_,_,_,_,_,termsI_ok h hi hr hw hd hc safe pu pv hD hq hy
-      (commonCross_ok h hi hr hw hd hc safe.1)⟩
+      (commonCross_ok h hi hr hw hd hc safe.1),fun _ => hpos⟩
   | freeze =>
     have ok := of_decide_eq_true (p:=0 < (pencil c I R1 W D).det.lo) ok
     obtain ⟨L,x,h,g⟩ := frozen_ok hc hi hr hw hd hxy safe.1.1 ok pu pv hq
-    exact ⟨_,_,_,_,_,termsI_ok h hi hr hw hd hc safe pu pv hD hq hy g⟩
+    exact ⟨_,_,_,_,_,termsI_ok h hi hr hw hd hc safe pu pv hD hq hy g,by simp [isDiagonal]⟩
 
 end Sphere.M715

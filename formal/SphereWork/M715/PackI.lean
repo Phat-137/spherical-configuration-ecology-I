@@ -43,22 +43,23 @@ def PairData.up (t : PairData) (h : R) := t.p.add (h.mul t.c)
 def PairData.down (t : PairData) (h : R) := t.p.sub (h.mul t.c)
 def PairData.db (t : PairData) (h : R) := (h.mul t.i).sub t.j
 
-def orderBox (t : Terms R) (sp sy : Bool) : OrderI :=
+def orderBox (t : Terms R) (sp sy diag : Bool) : OrderI :=
   let h := t.H
   let n := pairN t
   let u := pairX t
   let y := pairY t sy
   let p := pairP t sp
   ⟨⟨h,t.B,t.B0,t.B1,n.up h,n.down h,t.nc,n.db h,t.D1,t.D,t.a,u.down h,y.down h,p.down h⟩,
-    t.e,u.up h,y.up h,p.up h,t.Z,t.W,t.W1,y.db h,p.db h⟩
+    t.e,u.up h,y.up h,p.up h,t.Z,t.W,t.W1,y.db h,p.db h,diag⟩
 
 def atBox (t : Terms R) (sp sy : Bool) : AtData :=
   ⟨t.H,pairX t,pairY t sy,pairP t sp,t.Z,t.Z1,t.W,t.W1⟩
 
 set_option maxHeartbeats 1200000 in
-theorem liftTerms {t : Terms R} {q : Terms ℝ} {sp sy : Bool}
-    (h : t.Has q) (p : 0 ≤ signed sp q.pc) (y : 0 ≤ signed sy q.yc) :
-    (orderBox t sp sy).Has (realPack q sp sy) q.B0 q.B1 ∧
+theorem liftTerms {t : Terms R} {q : Terms ℝ} {sp sy diag : Bool}
+    (h : t.Has q) (p : 0 ≤ signed sp q.pc) (y : 0 ≤ signed sy q.yc)
+    (factor : diag = true → 0 < q.B1) :
+    (orderBox t sp sy diag).Has (realPack q sp sy) q.B0 q.B1 ∧
     (atBox t sp sy).Has (realPack q sp sy) := by
   have cp := (sg_ok h.pc sp).pos
   have cy := (sg_ok h.yc sy).pos
@@ -69,7 +70,7 @@ theorem liftTerms {t : Terms R} {q : Terms ℝ} {sp sy : Bool}
   refine ⟨⟨⟨h.H,h.B,h.B0,h.B1,h.np.add (h.H.mul h.nc),h.np.sub (h.H.mul h.nc),h.nc,
     (h.H.mul h.ni).sub h.nj,h.D1,h.D,h.a,h.b.sub (h.H.mul h.R0),h.yp.sub (h.H.mul cy),
     h.pp.sub (h.H.mul cp)⟩,h.e,h.b.add (h.H.mul h.R0),h.yp.add (h.H.mul cy),
-    h.pp.add (h.H.mul cp),h.Z,h.W,h.W1,(h.H.mul h.yi).sub jy,(h.H.mul h.pi).sub jp⟩,
+    h.pp.add (h.H.mul cp),h.Z,h.W,h.W1,(h.H.mul h.yi).sub jy,(h.H.mul h.pi).sub jp,factor⟩,
     ⟨h.H,?_,?_,?_,h.Z,h.Z1,h.W,h.W1⟩⟩
   · refine ⟨⟨_,_,_,_,h.b,h.R0,h.B.neg,h.e,rfl,rfl,?_,?_⟩⟩ <;> simp only [realPack] <;> ring
   · exact ⟨⟨_,_,_,_,h.yp,cy,h.yi,jy,rfl,rfl,rfl,rfl⟩⟩
