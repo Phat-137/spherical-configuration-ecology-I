@@ -56,6 +56,19 @@ def plan(d):
 VEC3 = 'local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)'.encode()
 VEC3_SMUL = 'local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)\n\nset_option synthInstance.maxHeartbeats 100000 in\nlocal instance : ContinuousSMul ℝ ℝ³ := inferInstance'.encode()
 ADAPT = {
+    "AllS.Units.N_GI.N_signed_mean.N_gram_exact": ("cf68d6c02a1ed3fa23518ba4b28503158b5b78c7b42df946d4ff41023e9bd05d", [
+        ('    meanPhiEigen,meanMeridianEigen,meanBetaFactor,meanSinSign,meanPartner]\n  simp [Fin.ext_iff]\n  <;> ring'.encode(), '    meanPhiEigen,meanMeridianEigen,meanBetaFactor,meanSinSign,meanPartner]\n  all_goals (try simp [Fin.ext_iff]) <;> ring'.encode()),
+        ('    meanRadialFactor,meanBetaFactor,meanSinSign,meanPartner]\n  simp [Fin.ext_iff]\n  <;> ring'.encode(), '    meanRadialFactor,meanBetaFactor,meanSinSign,meanPartner]\n  all_goals (try simp [Fin.ext_iff]) <;> ring'.encode()),
+    ]),
+    "AllS.Units.N_GI.N_signed_mean.N_physical_bounds": ("4dec67111f4a86a9d677feaaf428b090538dec3adba24087f3977b5e0e7d12d3", [
+        ('  norm_num [Fin.sum_univ_succ,Fin.succ,Fin.instOfNat,Fin.ofNat,meanPartner,meanScalarWeight]\n  simp [Fin.ext_iff]\n  <;> ring'.encode(), '  norm_num [Fin.sum_univ_succ,Fin.succ,Fin.instOfNat,Fin.ofNat,meanPartner,meanScalarWeight]\n  all_goals (try simp [Fin.ext_iff]) <;> ring'.encode()),
+    ]),
+    "AllS.Units.N_GI.N_centered_quadratic.N_synthesis_helpers": ("919f8345ea4f212c72544103abb5c19ed17528110b69a929aacbf3c4d4668038", [
+        ('    centeredPhiEigen,centeredMeridianEigen,centeredBetaFactor,meanSinSign,meanPartner]\n  simp [Fin.ext_iff]\n  <;> ring'.encode(), '    centeredPhiEigen,centeredMeridianEigen,centeredBetaFactor,meanSinSign,meanPartner]\n  all_goals (try simp [Fin.ext_iff]) <;> ring'.encode()),
+    ]),
+    "AllS.Units.N_GI.N_derivative_stability.N_operator_error": ("4f6d165fbbfb26621737f08e8892909f6c75ef79b87e1271c6d973faafe4ee4d", [
+        ('    have := chartStretch_nonneg ‖q‖\n    positivity'.encode(), '    have hr : 0 ≤ chartMinRoot ‖q‖ := Real.sqrt_nonneg _\n    exact add_nonneg (chartStretch_nonneg _) (div_nonneg zero_le_one hr)'.encode()),
+    ]),
     "AllS.Units.N_GI.N_trial_ceiling.N_scalar_log": ("edc38d5f18c5eeafea073c08c310002fb6aa97ad6516321bf3fde8a57339f435", [
         ('      (((hasDerivAt_id t).pow 2).div\n        (((hasDerivAt_const t 1).sub (hasDerivAt_id t)).const_mul 2) (by positivity))).add'.encode(), '      (((hasDerivAt_id t).pow 2).div\n        (((hasDerivAt_const t 1).sub (hasDerivAt_id t)).const_mul 2) (mul_ne_zero (by norm_num : (2 : ℝ) ≠ 0) hne))).add'.encode()),
     ]),

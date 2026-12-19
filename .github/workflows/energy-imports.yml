@@ -72,6 +72,40 @@ jobs:
           path: restored/2-${{ matrix.shard }}.tar
           if-no-files-found: error
           retention-days: 14
+  restoreRunning:
+    timeout-minutes: 350
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [2]
+    steps:
+      - name: Reuse running group 2 from the pinned build
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in {1..160}; do
+            result=$(gh api repos/$GITHUB_REPOSITORY/actions/jobs/155837673149 --jq '.conclusion // "pending"')
+            case "$result" in
+              success) exit 0 ;;
+              pending) sleep 60 ;;
+              *) echo "Group 2 ended with $result"; exit 1 ;;
+            esac
+          done
+          exit 1
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50505145450
+          name: 2-${{ matrix.shard }}
+          path: restored
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: 2-${{ matrix.shard }}
+          path: restored/2-${{ matrix.shard }}.tar
+          if-no-files-found: error
+          retention-days: 14
   wave2:
     runs-on: ubuntu-latest
     timeout-minutes: 350
@@ -79,7 +113,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 2]
+        shard: [0]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -87,7 +121,7 @@ jobs:
       - name: Install Lean and dependencies
         run: |
           mkdir -p "$RUNNER_TEMP/lean"
-          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 8 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
           echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
           tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
@@ -121,7 +155,7 @@ jobs:
   wave3:
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    needs: [wave2, restore2]
+    needs: [wave2, restore2, restoreRunning]
     strategy:
       fail-fast: false
       matrix:
@@ -133,7 +167,7 @@ jobs:
       - name: Install Lean and dependencies
         run: |
           mkdir -p "$RUNNER_TEMP/lean"
-          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 8 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
           echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
           tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
@@ -179,7 +213,7 @@ jobs:
       - name: Install Lean and dependencies
         run: |
           mkdir -p "$RUNNER_TEMP/lean"
-          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 8 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
           echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
           tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
@@ -225,7 +259,7 @@ jobs:
       - name: Install Lean and dependencies
         run: |
           mkdir -p "$RUNNER_TEMP/lean"
-          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 8 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
           echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
           tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
@@ -271,7 +305,7 @@ jobs:
       - name: Install Lean and dependencies
         run: |
           mkdir -p "$RUNNER_TEMP/lean"
-          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 8 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
           echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
           tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
@@ -313,7 +347,7 @@ jobs:
       - name: Install Lean and dependencies
         run: |
           mkdir -p "$RUNNER_TEMP/lean"
-          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 8 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
           echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
           tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
