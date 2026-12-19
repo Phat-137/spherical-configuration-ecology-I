@@ -10949,15 +10949,9 @@
       "kind": "普通",
       "coding": false,
       "external": false,
-      "state": "已认领",
+      "state": "已验收",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/254",
-      "claim": {
-        "owner": "into-the-vrains",
-        "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/254#issuecomment-7863503502",
-        "scope": "全题",
-        "claimedAt": "2026-12-19T07:58:31Z",
-        "declaration": "接续维护者的[释放说明](https://github.com/Phat-137/spherical-configuration-ecology-I/issues/254#issuecomment-7862946575)，认领 M617「半转支的全局唯一性及完整群」全题，不分区。\n\n按任务卡保留 `verifiedM617` 的六个显式输入 M606、M611、M612、M613、M614、M616。范围包括小正扰动下全局极小者的全等唯一性、非退化性、完整点群 C₂ 和轨道分拆 [1,2,2,2]。\n\n贡献者为 @into-the-vrains，使用 OpenAI Codex（`gpt-6.3-astra`，思考强度 `ultra`）协助，暂无其他协作者或本题 PR。"
-      },
+      "claim": {},
       "inputs": [
         "M606",
         "M611",
@@ -10970,8 +10964,17 @@
         "M618",
         "M619"
       ],
-      "review": {},
-      "card": "formal/任务卡/M617.md"
+      "review": {
+        "scope": "merged",
+        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/881",
+        "reviewer": "Phat-137",
+        "commit": "c14e5b9c51c178fde96240c5f31ce65a4dcfe52d",
+        "evidence": "audit/reports/c14e5b9c51c178fde96240c5f31ce65a4dcfe52d.json",
+        "digest": "7e1f1772510fc627507f2c947cfffdfa4fd9e40fa1004a0315e62b71b2b414de",
+        "author": "into-the-vrains"
+      },
+      "card": "formal/任务卡/M617.md",
+      "lines": 5158
     },
     {
       "id": "M618",

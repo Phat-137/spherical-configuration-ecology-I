@@ -28757,6 +28757,7 @@
         "SphereTasks.Part6"
       ],
       "main": true,
+      "accepted": true,
       "paperNames": [],
       "notes": [],
       "sourceStep": "固定半径取角变量边界，再解唯一径向正根，由十个同轨角恢复完整半转群。",
@@ -28803,7 +28804,7 @@
         "HasType": "SphereStatements.lean#L87",
         "C2": "SphereStatements.lean#L73"
       },
-      "recognition": "已认领",
+      "recognition": "已验收",
       "signature": "theorem verifiedM617 (hM606 : M606) (hM611 : M611) (hM612 : M612) (hM613 : M613) (hM614 : M614) (hM616 : M616) : M617",
       "numeric": null
     },
