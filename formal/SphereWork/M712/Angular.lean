@@ -16,7 +16,7 @@ open scoped RealInnerProductSpace BigOperators Topology
 -- Analytic derivative lemmas from SphereProofs/M711, kept independent of submissions.
 namespace Angular
 
-private abbrev valid (x : ℝ) := -1 ≤ x ∧ x < 1
+abbrev valid (x : ℝ) := -1 ≤ x ∧ x < 1
 private abbrev positiveTail (c : ℕ → ℝ) := ∀ n, 0 < n → 0 ≤ c n
 private abbrev expands (c : ℕ → ℝ) (f : ℝ → ℝ) :=
   ∀ x : ℝ, -1 ≤ x → x < 1 → HasSum (fun n => c n * (1+x)^n) (f x)
@@ -123,9 +123,9 @@ private lemma right_derivative {c : ℕ → ℝ} {f : ℝ → ℝ}
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' hmin hmax
     (hslope.mono fun _ h => h.1) (hslope.mono fun _ h => h.2)
 
-private noncomputable def force (f : ℝ → ℝ) := derivWithin f (Set.Ici (-1))
+noncomputable def force (f : ℝ → ℝ) := derivWithin f (Set.Ici (-1))
 
-private lemma force_data {f : ℝ → ℝ} (hf : ShiftSeries f) :
+lemma force_data {f : ℝ → ℝ} (hf : ShiftSeries f) :
     (∀ x, valid x → HasDerivWithinAt f (force f x) (Set.Ici (-1)) x) ∧
     (∀ x, valid x → 0 < force f x) ∧
     (∀ x y, valid x → valid y → x < y → force f x < force f y) ∧

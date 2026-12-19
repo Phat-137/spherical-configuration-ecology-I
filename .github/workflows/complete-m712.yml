@@ -1,0 +1,104 @@
+name: M712 complete geometric proof
+on:
+  push:
+    branches: [verify/complete-m712]
+permissions:
+  actions: read
+  contents: read
+defaults:
+  run:
+    working-directory: formal
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 8 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          python3 -m pip install zstandard
+          python3 -B bootstrap.py
+      - run: python3 -Bu witnesses/replay/assemble.py M712 prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: base
+          path: formal/base.tar.zst
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+  batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    needs: prepare
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        id: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 8 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          python3 -m pip install zstandard
+          python3 -B bootstrap.py
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          path: formal
+          merge-multiple: true
+          name: base
+      - run: python3 -Bu witnesses/replay/assemble.py M712 ${{ matrix.id }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: links-${{ matrix.id }}
+          path: formal/links-${{ matrix.id }}.tar.zst
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    needs: batch
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 8 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          python3 -m pip install zstandard
+          python3 -B bootstrap.py
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          path: formal
+          merge-multiple: true
+      - run: python3 -Bu witnesses/replay/assemble.py M712 join
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: links-join
+          path: formal/links-join.tar.zst
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
