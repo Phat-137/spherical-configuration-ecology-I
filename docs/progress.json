@@ -4800,9 +4800,15 @@
       "kind": "Lean 大数值证书",
       "coding": false,
       "external": false,
-      "state": "可认领",
+      "state": "已认领",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/104",
-      "claim": {},
+      "claim": {
+        "owner": "inertia42",
+        "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/104#issuecomment-7863138918",
+        "scope": "全题",
+        "claimedAt": "2026-12-19T07:28:54Z",
+        "declaration": "认领 M341「最大四点和远离等号时的排除」全题，覆盖亏量 [1/20, 1/4]，无分区。保留题卡完整签名和五个显式输入。\n\n署名 @inertia42，模型为 GPT-6.3 Astra，Codex Persistent 模式，具体推理强度不可见。由 Codex 子代理协助，无其他协作者。已核对原认领及释放记录，目前无相关 PR。"
+      },
       "inputs": [
         "M336",
         "M337",
@@ -9738,7 +9744,7 @@
       "kind": "普通",
       "coding": false,
       "external": false,
-      "state": "可认领",
+      "state": "已验收",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/229",
       "claim": {},
       "inputs": [
@@ -9752,8 +9758,17 @@
         "M574",
         "M575"
       ],
-      "review": {},
-      "card": "formal/任务卡/M573.md"
+      "review": {
+        "scope": "merged",
+        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/878",
+        "reviewer": "Phat-137",
+        "commit": "145dab9fde2a719199b286522c06508db981128a",
+        "evidence": "audit/reports/145dab9fde2a719199b286522c06508db981128a.json",
+        "digest": "3bff0118801d4e07da8967d38c7a23c7059fd94bd72bca8e0dd13235048118a1",
+        "author": "inertia42"
+      },
+      "card": "formal/任务卡/M573.md",
+      "lines": 1462
     },
     {
       "id": "M574",
@@ -9828,9 +9843,15 @@
       "kind": "普通",
       "coding": false,
       "external": false,
-      "state": "可认领",
+      "state": "已认领",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/232",
-      "claim": {},
+      "claim": {
+        "owner": "inertia42",
+        "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/232#issuecomment-7863320922",
+        "scope": "全题",
+        "claimedAt": "2026-12-19T07:43:49Z",
+        "declaration": "接续释放留言，认领 M576「恢复十二条真实接触边」全题，不分区。保留原签名中的 M572、M575 两个显式前提。计划在立方体截面比较奇偶投影和同方向的接触构型，以三组缺额和投影偏差控制能量差，核对十二条接触边及其余边的可行性。\n\n贡献者 @inertia42，使用 GPT-6.3 Astra，Codex Persistent 模式，具体推理强度不可见。无其他协作者，已核对本题暂无开放 PR。另题 M734 的 #877 独立验收中，交付文件互不重叠。"
+      },
       "inputs": [
         "M572",
         "M575"
@@ -10895,9 +10916,15 @@
       "kind": "普通",
       "coding": false,
       "external": false,
-      "state": "可认领",
+      "state": "已认领",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/254",
-      "claim": {},
+      "claim": {
+        "owner": "into-the-vrains",
+        "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/254#issuecomment-7863503502",
+        "scope": "全题",
+        "claimedAt": "2026-12-19T07:58:31Z",
+        "declaration": "接续维护者的[释放说明](https://github.com/Phat-137/spherical-configuration-ecology-I/issues/254#issuecomment-7862946575)，认领 M617「半转支的全局唯一性及完整群」全题，不分区。\n\n按任务卡保留 `verifiedM617` 的六个显式输入 M606、M611、M612、M613、M614、M616。范围包括小正扰动下全局极小者的全等唯一性、非退化性、完整点群 C₂ 和轨道分拆 [1,2,2,2]。\n\n贡献者为 @into-the-vrains，使用 OpenAI Codex（`gpt-6.3-astra`，思考强度 `ultra`）协助，暂无其他协作者或本题 PR。"
+      },
       "inputs": [
         "M606",
         "M611",
@@ -12553,7 +12580,7 @@
       "kind": "普通",
       "coding": false,
       "external": false,
-      "state": "可认领",
+      "state": "已验收",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/294",
       "claim": {},
       "inputs": [
@@ -12565,8 +12592,17 @@
       "users": [
         "M735"
       ],
-      "review": {},
-      "card": "formal/任务卡/M734.md"
+      "review": {
+        "scope": "merged",
+        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/877",
+        "reviewer": "Phat-137",
+        "commit": "0b8476a14ebfef2aa4ed3bcecdebc276a4976341",
+        "evidence": "audit/reports/0b8476a14ebfef2aa4ed3bcecdebc276a4976341.json",
+        "digest": "57f99812b8734e3f29a16bf3bd5a46110bd1651fd815dc12f2b5c4c9dd9e40a6",
+        "author": "inertia42"
+      },
+      "card": "formal/任务卡/M734.md",
+      "lines": 6188
     },
     {
       "id": "M735",

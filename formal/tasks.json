@@ -12941,7 +12941,7 @@
         "capped8": "SphereTasks/Part3.lean#L304",
         "bestHeight": "SphereTasks/Part3.lean#L302"
       },
-      "recognition": "待交付",
+      "recognition": "已认领",
       "signature": "theorem verifiedM341 (hM336 : M336) (hM337 : M337) (hM338 : M338) (hM339 : M339) (hM340 : M340) : M341",
       "numeric": {
         "group": "mirror",
@@ -25556,6 +25556,7 @@
         "SphereTasks.Part5"
       ],
       "main": true,
+      "accepted": true,
       "paperNames": [],
       "notes": [],
       "sourceStep": "通过组内最大值控制非固定偏移，重新选择分层轴排除超出平方根的尺度。",
@@ -25599,7 +25600,7 @@
         "cubeA": "SphereTasks/Part5.lean#L783",
         "parityProjection": "SphereTasks/Part5.lean#L785"
       },
-      "recognition": "待交付",
+      "recognition": "已验收",
       "signature": "theorem verifiedM573 (hM122 : M122) (hM569 : M569) (hM570 : M570) (hM571 : M571) (hM572 : M572) : M573",
       "numeric": null
     },
@@ -25832,7 +25833,7 @@
         "allCubeContacts": "SphereTasks/Part5.lean#L813",
         "cubeD": "SphereTasks/Part5.lean#L784"
       },
-      "recognition": "待交付",
+      "recognition": "已认领",
       "signature": "theorem verifiedM576 (hM572 : M572) (hM575 : M575) : M576",
       "numeric": null
     },
@@ -28799,7 +28800,7 @@
         "HasType": "SphereStatements.lean#L87",
         "C2": "SphereStatements.lean#L73"
       },
-      "recognition": "待交付",
+      "recognition": "已认领",
       "signature": "theorem verifiedM617 (hM606 : M606) (hM611 : M611) (hM612 : M612) (hM613 : M613) (hM614 : M614) (hM616 : M616) : M617",
       "numeric": null
     },
@@ -33545,6 +33546,7 @@
         "SphereTasks.Part7"
       ],
       "main": true,
+      "accepted": true,
       "paperNames": [
         "引理 10.17"
       ],
@@ -33614,7 +33616,7 @@
         "shiftSum": "SphereTasks/Common.lean#L26",
         "antiprism": "SphereTasks/Common.lean#L68"
       },
-      "recognition": "待交付",
+      "recognition": "已验收",
       "signature": "theorem verifiedM734 (hM416 : M416) (hM423 : M423) (hM426 : M426) (hM428 : M428) : M734",
       "numeric": null
     },

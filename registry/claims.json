@@ -1,10 +1,31 @@
 {
+  "M341": {
+    "owner": "inertia42",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/104#issuecomment-7863138918",
+    "scope": "全题",
+    "claimedAt": "2026-12-19T07:28:54Z",
+    "declaration": "认领 M341「最大四点和远离等号时的排除」全题，覆盖亏量 [1/20, 1/4]，无分区。保留题卡完整签名和五个显式输入。\n\n署名 @inertia42，模型为 GPT-6.3 Astra，Codex Persistent 模式，具体推理强度不可见。由 Codex 子代理协助，无其他协作者。已核对原认领及释放记录，目前无相关 PR。"
+  },
   "M528": {
     "owner": "Fytc",
     "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/350#issuecomment-7835335562",
     "scope": "全题",
     "claimedAt": "2026-12-18T08:45:32Z",
     "declaration": "- 编号和认领范围：M528 全题；原签名完整交付，不分区。\n- 模型精确版本及思考强度：主代理模型版本不可见；Ultramath 子代理使用 deepseek/deepseek-v4.1-flash，reasoning effort max。\n- 贡献者：@Fytc（GitHub 账号 Fytc）；AI 协作如上。目前本题无我方已提交 PR，正在准备完整证明。\n- 按原题卡和正式验收流程提交；若有尚未合并的上游，保留题卡的既定依赖，不把条件证明写成上游已验收。"
+  },
+  "M576": {
+    "owner": "inertia42",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/232#issuecomment-7863320922",
+    "scope": "全题",
+    "claimedAt": "2026-12-19T07:43:49Z",
+    "declaration": "接续释放留言，认领 M576「恢复十二条真实接触边」全题，不分区。保留原签名中的 M572、M575 两个显式前提。计划在立方体截面比较奇偶投影和同方向的接触构型，以三组缺额和投影偏差控制能量差，核对十二条接触边及其余边的可行性。\n\n贡献者 @inertia42，使用 GPT-6.3 Astra，Codex Persistent 模式，具体推理强度不可见。无其他协作者，已核对本题暂无开放 PR。另题 M734 的 #877 独立验收中，交付文件互不重叠。"
+  },
+  "M617": {
+    "owner": "into-the-vrains",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/254#issuecomment-7863503502",
+    "scope": "全题",
+    "claimedAt": "2026-12-19T07:58:31Z",
+    "declaration": "接续维护者的[释放说明](https://github.com/Phat-137/spherical-configuration-ecology-I/issues/254#issuecomment-7862946575)，认领 M617「半转支的全局唯一性及完整群」全题，不分区。\n\n按任务卡保留 `verifiedM617` 的六个显式输入 M606、M611、M612、M613、M614、M616。范围包括小正扰动下全局极小者的全等唯一性、非退化性、完整点群 C₂ 和轨道分拆 [1,2,2,2]。\n\n贡献者为 @into-the-vrains，使用 OpenAI Codex（`gpt-6.3-astra`，思考强度 `ultra`）协助，暂无其他协作者或本题 PR。"
   },
   "M712": {
     "owner": "Fytc",

@@ -2712,6 +2712,15 @@
     "digest": "b1f33ff8954f12c0b22e4046476e6dabfac6db22a18313562d260357f3e54e73",
     "author": "ChouYuanjue"
   },
+  "M573": {
+    "scope": "merged",
+    "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/878",
+    "reviewer": "Phat-137",
+    "commit": "145dab9fde2a719199b286522c06508db981128a",
+    "evidence": "audit/reports/145dab9fde2a719199b286522c06508db981128a.json",
+    "digest": "3bff0118801d4e07da8967d38c7a23c7059fd94bd72bca8e0dd13235048118a1",
+    "author": "inertia42"
+  },
   "M574": {
     "scope": "merged",
     "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/835",
@@ -3418,6 +3427,15 @@
     "commit": "cf6e6e5f6c819ae764f3386d7b0b903b0e81768b",
     "evidence": "audit/reports/cf6e6e5f6c819ae764f3386d7b0b903b0e81768b.json",
     "digest": "a9ff24449542abcbe1e5c98b6e2d5443d366c723caddf0a51b63a86376cdbc94",
+    "author": "inertia42"
+  },
+  "M734": {
+    "scope": "merged",
+    "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/877",
+    "reviewer": "Phat-137",
+    "commit": "0b8476a14ebfef2aa4ed3bcecdebc276a4976341",
+    "evidence": "audit/reports/0b8476a14ebfef2aa4ed3bcecdebc276a4976341.json",
+    "digest": "57f99812b8734e3f29a16bf3bd5a46110bd1651fd815dc12f2b5c4c9dd9e40a6",
     "author": "inertia42"
   },
   "M735": {
