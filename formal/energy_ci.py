@@ -53,6 +53,18 @@ def plan(d):
 # Match the exact pinned upstream files before adapting proof steps for Lean 4.36.
 # These replacements leave the statements and dependencies unchanged.
 ADAPT = {
+    "Lean_Code.ShortArcPatchChains": ("933dafa62668de5e324c24fcfdf23cbf819eb5e524425ad9fb11e3832c3cf82f", [
+        ("""    apply ContinuousOn.div
+    · fun_prop
+    · fun_prop
+    · intro u hu
+      exact (shortArcParameter_den_pos θ hθ u hu).ne'""".encode(), """    have hA : Continuous (fun u : ℝ => Real.sin (θ - u) / Real.sin θ) :=
+      (Real.continuous_sin.comp (continuous_const.sub continuous_id)).div_const (Real.sin θ)
+    have hB : Continuous (fun u : ℝ => Real.sin u / Real.sin θ) :=
+      Real.continuous_sin.div_const (Real.sin θ)
+    exact ContinuousOn.div hB.continuousOn (hA.add hB).continuousOn
+      (fun u hu => (shortArcParameter_den_pos θ hθ u hu).ne')""".encode()),
+    ]),
     "AllS.Units.N_AI.N_matrix_polynomials.N_bernstein_interval": ("317ff84cd21a420b3fa9760a7cc30fba7341f4169e1515f47bf6cb5d852c43d3", [
         ("""def bernsteinHullBound""".encode(), """private lemma control_le_hull {n : ℕ} (f : Fin (n+1) → ℝ) (i : Fin (n+1)) :
     f i ≤ Finset.univ.sup' Finset.univ_nonempty f :=
