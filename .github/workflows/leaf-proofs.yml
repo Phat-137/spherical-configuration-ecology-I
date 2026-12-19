@@ -1,0 +1,53 @@
+name: New interval exclusions from recovered leaves
+on:
+  push:
+    branches: [verify/leaf-map-01]
+    paths: [.github/workflows/leaf-proofs.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {task: M712, part: 0, total: 1}
+          - {task: M714, part: 0, total: 2}
+          - {task: M714, part: 1, total: 2}
+          - {task: M715, part: 0, total: 6}
+          - {task: M715, part: 1, total: 6}
+          - {task: M715, part: 2, total: 6}
+          - {task: M715, part: 3, total: 6}
+          - {task: M715, part: 4, total: 6}
+          - {task: M715, part: 5, total: 6}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50513805711
+          name: addresses-${{ matrix.task }}
+          path: formal
+      - name: Install Lean
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 8 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - working-directory: formal
+        run: |
+          python3 -B bootstrap.py
+          zstd -d ${{ matrix.task }}.jsonl.zst
+          python3 -B witnesses/replay/geometric.py ${{ matrix.task }} ${{ matrix.part }} ${{ matrix.total }}
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: geometry-${{ matrix.task }}-${{ matrix.part }}
+          path: formal/Geometry
+          if-no-files-found: error
