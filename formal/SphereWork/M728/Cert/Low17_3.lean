@@ -1,0 +1,58 @@
+import SphereWork.M728.LowParamsData
+
+namespace Sphere.Proofs.M728Work.Cert.Low17_3
+
+open FastCheckers SideCover ParamsData Sphere.Tasks Sphere.Work.M728
+
+def P (x : AngularPoint) : Prop := lowDomain x →
+  requiredSide (12 : LowRow) + (35 : ℝ) / 100 <
+    lowBase (12 : LowRow) x + sixResidueSum (12 : LowRow) x
+
+private theorem chk_sound (B : AngularBox) (dep : Nat) (h : flowLeafCheck pLow17 B dep = true)
+    (ref : ∀ n, normalizedJ n = referenceRadical n) :
+    ∀ x, inBox B x → P x :=
+  fun x hx hd => flowLeafCheck_sound (pLow17_sound ref) h hx hd
+
+private theorem leaf_0 (ref : ∀ n, normalizedJ n = referenceRadical n) : ∀ x, inBox ![⟨153931627888, 351843720888⟩, ⟨153931627888, 351843720888⟩, ⟨549755813888, 824633720832⟩, ⟨0, 549755813888⟩] x → P x := by
+  have h := checkSTree_sound (fun B d hh => chk_sound B d hh ref) ![⟨153931627888, 351843720888⟩, ⟨153931627888, 351843720888⟩, ⟨549755813888, 824633720832⟩, ⟨0, 549755813888⟩] ((.split 3 274877906944 (.split 0 252887674388 (.split 1 252887674388 (.leaf 8) (.leaf 8)) (.leaf 7)) (.split 0 252887674388 (.split 1 252887674388 (.split 2 687194767360 (.split 3 412316860416 (.split 0 203409651138 (.leaf 11) (.leaf 11)) (.split 0 203409651138 (.split 1 203409651138 (.split 2 618475290624 (.split 3 481036337152 (.leaf 14) (.leaf 14)) (.leaf 13)) (.split 2 618475290624 (.split 3 481036337152 (.leaf 14) (.leaf 14)) (.split 3 481036337152 (.leaf 14) (.leaf 14)))) (.split 1 203409651138 (.split 2 618475290624 (.split 3 481036337152 (.split 0 228148662763 (.leaf 15) (.leaf 15)) (.split 0 228148662763 (.split 1 178670639513 (.leaf 16) (.leaf 16)) (.split 1 178670639513 (.leaf 16) (.leaf 16)))) (.split 3 481036337152 (.leaf 14) (.leaf 14))) (.split 2 618475290624 (.split 3 481036337152 (.leaf 14) (.split 0 228148662763 (.split 1 228148662763 (.split 2 584115552256 (.split 3 515396075520 (.leaf 18) (.leaf 18)) (.leaf 17)) (.leaf 16)) (.leaf 15))) (.split 3 481036337152 (.leaf 14) (.leaf 14)))))) (.split 3 412316860416 (.split 0 203409651138 (.leaf 11) (.leaf 11)) (.split 0 203409651138 (.leaf 11) (.split 1 203409651138 (.leaf 12) (.leaf 12))))) (.split 2 687194767360 (.split 3 412316860416 (.leaf 10) (.split 0 203409651138 (.split 1 302365697638 (.split 2 618475290624 (.split 3 481036337152 (.leaf 14) (.leaf 14)) (.leaf 13)) (.leaf 12)) (.split 1 302365697638 (.split 2 618475290624 (.split 3 481036337152 (.leaf 14) (.leaf 14)) (.leaf 13)) (.leaf 12)))) (.split 3 412316860416 (.leaf 10) (.split 0 203409651138 (.leaf 11) (.leaf 11))))) (.split 1 252887674388 (.split 2 687194767360 (.split 3 412316860416 (.leaf 10) (.split 0 302365697638 (.split 1 203409651138 (.split 2 618475290624 (.split 3 481036337152 (.leaf 14) (.leaf 14)) (.split 3 481036337152 (.leaf 14) (.leaf 14))) (.split 2 618475290624 (.split 3 481036337152 (.leaf 14) (.leaf 14)) (.leaf 13))) (.split 1 203409651138 (.split 2 618475290624 (.split 3 481036337152 (.leaf 14) (.leaf 14)) (.leaf 13)) (.leaf 12)))) (.split 3 412316860416 (.leaf 10) (.split 0 302365697638 (.split 1 203409651138 (.leaf 12) (.leaf 12)) (.leaf 11)))) (.leaf 8))))) (by decide +kernel)
+  exact h
+
+private theorem leaf_1 (ref : ∀ n, normalizedJ n = referenceRadical n) : ∀ x, inBox ![⟨153931627888, 351843720888⟩, ⟨153931627888, 351843720888⟩, ⟨824633720832, 1099511627776⟩, ⟨0, 549755813888⟩] x → P x := by
+  have h := checkSTree_sound (fun B d hh => chk_sound B d hh ref) ![⟨153931627888, 351843720888⟩, ⟨153931627888, 351843720888⟩, ⟨824633720832, 1099511627776⟩, ⟨0, 549755813888⟩] ((.split 3 274877906944 (.split 0 252887674388 (.leaf 7) (.leaf 7)) (.split 0 252887674388 (.split 1 252887674388 (.split 2 962072674304 (.split 3 412316860416 (.leaf 10) (.leaf 10)) (.leaf 9)) (.split 2 962072674304 (.split 3 412316860416 (.leaf 10) (.leaf 10)) (.leaf 9))) (.split 1 252887674388 (.split 2 962072674304 (.split 3 412316860416 (.leaf 10) (.leaf 10)) (.leaf 9)) (.leaf 8))))) (by decide +kernel)
+  exact h
+
+private theorem mid_2 (ref : ∀ n, normalizedJ n = referenceRadical n) : ∀ x, inBox ![⟨153931627888, 351843720888⟩, ⟨153931627888, 351843720888⟩, ⟨549755813888, 1099511627776⟩, ⟨0, 549755813888⟩] x → P x := by
+  refine split_box (2 : Fin 4) (824633720832 : Int) ?_ ?_
+  · exact box_congr (fun i => by fin_cases i <;> rfl) (leaf_0 ref)
+  · exact box_congr (fun i => by fin_cases i <;> rfl) (leaf_1 ref)
+
+private theorem leaf_3 (ref : ∀ n, normalizedJ n = referenceRadical n) : ∀ x, inBox ![⟨153931627888, 351843720888⟩, ⟨351843720888, 549755813888⟩, ⟨549755813888, 1099511627776⟩, ⟨0, 549755813888⟩] x → P x := by
+  have h := checkSTree_sound (fun B d hh => chk_sound B d hh ref) ![⟨153931627888, 351843720888⟩, ⟨351843720888, 549755813888⟩, ⟨549755813888, 1099511627776⟩, ⟨0, 549755813888⟩] ((.split 2 824633720832 (.split 3 274877906944 (.split 0 252887674388 (.split 1 450799767388 (.leaf 8) (.split 2 687194767360 (.split 3 137438953472 (.split 0 203409651138 (.split 1 500277790638 (.leaf 12) (.split 2 618475290624 (.split 3 68719476736 (.split 0 178670639513 (.leaf 15) (.leaf 15)) (.split 0 178670639513 (.leaf 15) (.leaf 15))) (.split 3 68719476736 (.split 0 178670639513 (.leaf 15) (.leaf 15)) (.leaf 14)))) (.leaf 11)) (.split 0 203409651138 (.split 1 500277790638 (.leaf 12) (.split 2 618475290624 (.leaf 13) (.leaf 13))) (.leaf 11))) (.split 3 137438953472 (.split 0 203409651138 (.split 1 500277790638 (.leaf 12) (.split 2 755914244096 (.split 3 68719476736 (.split 0 178670639513 (.leaf 15) (.leaf 15)) (.leaf 14)) (.leaf 13))) (.leaf 11)) (.split 0 203409651138 (.leaf 11) (.leaf 11))))) (.leaf 7)) (.split 0 252887674388 (.split 1 450799767388 (.split 2 687194767360 (.split 3 412316860416 (.leaf 10) (.split 0 203409651138 (.leaf 11) (.leaf 11))) (.split 3 412316860416 (.leaf 10) (.leaf 10))) (.split 2 687194767360 (.split 3 412316860416 (.split 0 203409651138 (.leaf 11) (.leaf 11)) (.leaf 10)) (.leaf 9))) (.leaf 7))) (.split 3 274877906944 (.split 0 252887674388 (.split 1 450799767388 (.leaf 8) (.split 2 962072674304 (.split 3 137438953472 (.split 0 203409651138 (.leaf 11) (.leaf 11)) (.leaf 10)) (.leaf 9))) (.leaf 7)) (.leaf 6)))) (by decide +kernel)
+  exact h
+
+private theorem mid_4 (ref : ∀ n, normalizedJ n = referenceRadical n) : ∀ x, inBox ![⟨153931627888, 351843720888⟩, ⟨153931627888, 549755813888⟩, ⟨549755813888, 1099511627776⟩, ⟨0, 549755813888⟩] x → P x := by
+  refine split_box (1 : Fin 4) (351843720888 : Int) ?_ ?_
+  · exact box_congr (fun i => by fin_cases i <;> rfl) (mid_2 ref)
+  · exact box_congr (fun i => by fin_cases i <;> rfl) (leaf_3 ref)
+
+private theorem leaf_5 (ref : ∀ n, normalizedJ n = referenceRadical n) : ∀ x, inBox ![⟨351843720888, 549755813888⟩, ⟨153931627888, 549755813888⟩, ⟨549755813888, 1099511627776⟩, ⟨0, 549755813888⟩] x → P x := by
+  have h := checkSTree_sound (fun B d hh => chk_sound B d hh ref) ![⟨351843720888, 549755813888⟩, ⟨153931627888, 549755813888⟩, ⟨549755813888, 1099511627776⟩, ⟨0, 549755813888⟩] ((.split 1 351843720888 (.split 2 824633720832 (.split 3 274877906944 (.split 0 450799767388 (.leaf 7) (.split 1 252887674388 (.split 2 687194767360 (.split 3 137438953472 (.split 0 500277790638 (.leaf 11) (.split 1 203409651138 (.split 2 618475290624 (.split 3 68719476736 (.split 0 525016802263 (.leaf 15) (.split 1 178670639513 (.leaf 16) (.leaf 16))) (.split 0 525016802263 (.leaf 15) (.split 1 178670639513 (.leaf 16) (.leaf 16)))) (.split 3 68719476736 (.split 0 525016802263 (.leaf 15) (.split 1 178670639513 (.leaf 16) (.leaf 16))) (.leaf 14))) (.leaf 12))) (.split 0 500277790638 (.leaf 11) (.split 1 203409651138 (.leaf 12) (.leaf 12)))) (.split 3 137438953472 (.split 0 500277790638 (.leaf 11) (.split 1 203409651138 (.leaf 12) (.leaf 12))) (.leaf 10))) (.leaf 8))) (.split 0 450799767388 (.split 1 252887674388 (.split 2 687194767360 (.split 3 412316860416 (.leaf 10) (.leaf 10)) (.split 3 412316860416 (.leaf 10) (.leaf 10))) (.leaf 8)) (.leaf 7))) (.split 3 274877906944 (.split 0 450799767388 (.leaf 7) (.leaf 7)) (.leaf 6))) (.leaf 4))) (by decide +kernel)
+  exact h
+
+private theorem mid_6 (ref : ∀ n, normalizedJ n = referenceRadical n) : ∀ x, inBox ![⟨153931627888, 549755813888⟩, ⟨153931627888, 549755813888⟩, ⟨549755813888, 1099511627776⟩, ⟨0, 549755813888⟩] x → P x := by
+  refine split_box (0 : Fin 4) (351843720888 : Int) ?_ ?_
+  · exact box_congr (fun i => by fin_cases i <;> rfl) (mid_4 ref)
+  · exact box_congr (fun i => by fin_cases i <;> rfl) (leaf_5 ref)
+
+private theorem leaf_7 (ref : ∀ n, normalizedJ n = referenceRadical n) : ∀ x, inBox ![⟨153931627888, 549755813888⟩, ⟨153931627888, 549755813888⟩, ⟨549755813888, 1099511627776⟩, ⟨549755813888, 1099511627776⟩] x → P x := by
+  have h := checkSTree_sound (fun B d hh => chk_sound B d hh ref) ![⟨153931627888, 549755813888⟩, ⟨153931627888, 549755813888⟩, ⟨549755813888, 1099511627776⟩, ⟨549755813888, 1099511627776⟩] ((.split 0 351843720888 (.split 1 351843720888 (.split 2 824633720832 (.split 3 824633720832 (.split 0 252887674388 (.split 1 252887674388 (.split 2 687194767360 (.split 3 687194767360 (.split 0 203409651138 (.leaf 11) (.split 1 203409651138 (.leaf 12) (.leaf 12))) (.leaf 10)) (.leaf 9)) (.split 2 687194767360 (.split 3 687194767360 (.split 0 203409651138 (.leaf 11) (.split 1 302365697638 (.split 2 618475290624 (.leaf 13) (.leaf 13)) (.leaf 12))) (.leaf 10)) (.leaf 9))) (.split 1 252887674388 (.split 2 687194767360 (.split 3 687194767360 (.split 0 302365697638 (.split 1 203409651138 (.leaf 12) (.leaf 12)) (.leaf 11)) (.leaf 10)) (.leaf 9)) (.split 2 687194767360 (.leaf 9) (.leaf 9)))) (.leaf 6)) (.leaf 5)) (.split 2 824633720832 (.split 3 824633720832 (.split 0 252887674388 (.split 1 450799767388 (.split 2 687194767360 (.split 3 687194767360 (.leaf 10) (.leaf 10)) (.leaf 9)) (.leaf 8)) (.leaf 7)) (.leaf 6)) (.leaf 5))) (.split 1 351843720888 (.split 2 824633720832 (.split 3 824633720832 (.leaf 6) (.leaf 6)) (.leaf 5)) (.leaf 4)))) (by decide +kernel)
+  exact h
+
+private theorem mid_8 (ref : ∀ n, normalizedJ n = referenceRadical n) : ∀ x, inBox ![⟨153931627888, 549755813888⟩, ⟨153931627888, 549755813888⟩, ⟨549755813888, 1099511627776⟩, ⟨0, 1099511627776⟩] x → P x := by
+  refine split_box (3 : Fin 4) (549755813888 : Int) ?_ ?_
+  · exact box_congr (fun i => by fin_cases i <;> rfl) (mid_6 ref)
+  · exact box_congr (fun i => by fin_cases i <;> rfl) (leaf_7 ref)
+
+theorem cover (ref : ∀ n, normalizedJ n = referenceRadical n) : ∀ x, inBox ![⟨153931627888, 549755813888⟩, ⟨153931627888, 549755813888⟩, ⟨549755813888, 1099511627776⟩, ⟨0, 1099511627776⟩] x → lowDomain x → requiredSide (12 : LowRow) + (35 : ℝ) / 100 < lowBase (12 : LowRow) x + sixResidueSum (12 : LowRow) x := mid_8 ref
+
+end Sphere.Proofs.M728Work.Cert.Low17_3
