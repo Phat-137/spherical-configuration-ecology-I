@@ -95,6 +95,8 @@ def render(db,order,verify):
                 a.append(f'|`h{x} : {x}`|[{z["title"]}](../{path(z["module"])}#L{z["line"]})|')
             a+=['','每个输入均为该题的结论。证明中通过显式形参使用，不导入上游证明。','']
         a+=formalize(i)
+        if k=='M733':
+            a+=['[共享批量检查器](../SphereTasks/Batch733.lean) · [接入与独立验收](../witnesses/compact733/Batch.md)。可直接导入 `SphereTasks.Batch733`，用 `check_affine_iff` 一次取得同一速度对应的全部严格不等式。','']
         if k in ('M712','M714','M715'):
             a+=['[自适应二分见证与形式化指南](../witnesses/seven/README.md) · [下载本题压缩树](../witnesses/seven/'+k+'.tree.xz)'+(' · [沿用原判据版](../witnesses/seven/M715simple.tree.xz)' if k=='M715' else '')+'。按见证读取分裂轴和叶判据，旧版仍可用。','']
         elif k in witnesses:

@@ -4,7 +4,7 @@
   "edges": 1129,
   "files": {
     "audit/coding-outputs.json": "ae8a4e7aa710e04b24dcca96cb50e4eeb262d2dd38096e926b27865953326d66",
-    "formal/accept.py": "d63fbdb2043064f0d293b72fd37ba0af8daebfd68fafdd72e0924e23e4ac4622",
+    "formal/accept.py": "fb381002ede9f52bc1bb4f1aceb9618bfdf90574b63089c758b326c8f7e2e5d6",
     "formal/bootstrap.py": "93e7f57189a009eb5c8bf7c6d1d6e00fff191b7cbbcc317eae6e7da3bfa2e5c7",
     "formal/build_local.py": "7e216e0f52d7c9b9b1ac18863fc6ace0e72d36d4b112d091619256aa5de29907",
     "formal/coding_map.py": "a6fe367805d19b4e113340e61c80e3699069f2cbeed866a2bc51a18dae8f3a8e",
@@ -490,6 +490,7 @@
     "formal/SphereFinite.lean": "16f5b388ce54187691cf1be85ecb1059969dfaca7dcbf73e441286e153f6650d",
     "formal/SphereSpace.lean": "a20744c7e4c6166bd959fd6909b6a170c25e98cc2260d219eda468968ab7235e",
     "formal/SphereStatements.lean": "655cc2adce21aa46106db0618ce838d8267df0b63cc34d2a3afd7aed0f23abfb",
+    "formal/SphereTasks/Batch733.lean": "ad79dd4c4d0db250212b6996434219c9ba6c47b91a2fc17f57451f9d9de61e60",
     "formal/SphereTasks/Common.lean": "a5b1d38068910812648616de1fc80cd1a82f618fc2ad876b356baf24b741b80c",
     "formal/SphereTasks/Composition.lean": "a3772a4aa7c85c89aafac990579b7fff91943cb8d31517440eee2bbc16634db8",
     "formal/SphereTasks/CubeDeficit.lean": "5a81a541f870401e5a43e4a934a73a74edfcf540c5cba3abc7215580c10ba8e7",

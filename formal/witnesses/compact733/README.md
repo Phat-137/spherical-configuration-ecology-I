@@ -2,6 +2,8 @@
 
 [固定命题](../../任务卡/M733.md) · [见证下载](https://github.com/Phat-137/spherical-configuration-ecology-I/releases/download/m733-cone-v1/M733-cone.xz) · [分块索引](cone.json) · [消元引理](ConeFilter.lean) · [三角形下界](../TriangleMargin.lean)
 
+[批量核验速度约束](Batch.md)提供现成的 Lean 等价定理与调用示例。沿用本页的方向树和速度，无需重新搜索。
+
 在本目录执行以下命令即可取得见证并检查原树。认领者只需在 Lean 中证明覆盖、验证给定的排除条件和速度，再接到 M401。无需搜索速度，也无需尝试哪个方向可以排除。
 
 ```sh
