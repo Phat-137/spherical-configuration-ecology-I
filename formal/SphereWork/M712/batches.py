@@ -33,7 +33,7 @@ def boxstr(box):
     return '!'+str(list(map(tuple,box)))
 
 def header(imports):
-    return '\n'.join('import '+m for m in sorted({'SphereWork.M712.Centered',*imports}))+'''
+    return '\n'.join('import '+m for m in sorted({'SphereWork.M712.CosGrid',*imports}))+'''
 open Sphere.Tasks Sphere.M712Bridge Sphere.M712Bridge.Fx
 set_option maxRecDepth 16384
 set_option maxHeartbeats 0
@@ -100,7 +100,7 @@ def generate(args):
             assert c==8
             data,_,_=extract(load,i,p)
             w=as_lean(b,data)
-            src=header([])+f'def ws : Windows := {w}\ntheorem example{i} (ar : Arithmetic 2 ws) : Closed {boxstr(b)} := byJet {load.route(p)} ws ar (by decide +kernel)\nend Sphere.M712Bridge.Fx.Generated\n'
+            src=header([])+f'def ws : Windows := {w}\ntheorem example{i} (ar : Arithmetic 2 ws) : Closed {boxstr(b)} := Shared.bySharedJet {load.route(p)} ws ar (by decide +kernel)\nend Sphere.M712Bridge.Fx.Generated\n'
             (out/'Sample712.lean').write_text(src,encoding='utf8')
             return
         raise ValueError('sample not found')
@@ -189,7 +189,7 @@ def generate(args):
                     rows,imports,pr=extract(load,i,ptr)
                     assert list(map(int,[r[4] for r in rows[:-1]]))==payload
                     mods.update(imports)
-                    proof=f'byJet {load.route(ptr)} {as_lean(box,rows)} {pr} (by decide +kernel)'
+                    proof=f'Shared.bySharedJet {load.route(ptr)} {as_lean(box,rows)} {pr} (by decide +kernel)'
                 else:
                     assert c in (3,4,5)
                     proof=f'byTightTag {c} (by decide +kernel)'

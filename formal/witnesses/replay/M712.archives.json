@@ -446,7 +446,7 @@
   ]
  },
  "imports": [
-  "SphereWork.M712.Centered",
+  "SphereWork.M712.CosGrid",
   "SphereWork.Shard",
   "SphereProofs.M121",
   "SphereProofs.M122"
