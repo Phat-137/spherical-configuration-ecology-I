@@ -56,6 +56,24 @@ def plan(d):
 VEC3 = 'local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)'.encode()
 VEC3_SMUL = 'local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)\n\nset_option synthInstance.maxHeartbeats 100000 in\nlocal instance : ContinuousSMul ℝ ℝ³ := inferInstance'.encode()
 ADAPT = {
+    "AllS.Units.N_GI.N_trial_ceiling.N_scalar_log": ("edc38d5f18c5eeafea073c08c310002fb6aa97ad6516321bf3fde8a57339f435", [
+        ('      (((hasDerivAt_id t).pow 2).div\n        (((hasDerivAt_const t 1).sub (hasDerivAt_id t)).const_mul 2) (by positivity))).add'.encode(), '      (((hasDerivAt_id t).pow 2).div\n        (((hasDerivAt_const t 1).sub (hasDerivAt_id t)).const_mul 2) (mul_ne_zero (by norm_num : (2 : ℝ) ≠ 0) hne))).add'.encode()),
+    ]),
+    "AllS.Units.N_GI.N_contact_spectrum.N_gram_exact": ("e86767a962b39036fb4cc0310d06fcd6797e343b5f0ed7af3ad5f32814a6bd98", [
+        ('  norm_num [Fin.sum_univ_succ,Fin.succ,Fin.instOfNat,Fin.ofNat,contactGramEntry,contactBlockSum,contactBlockValue,contactGramDiagonal]\n  dsimp'.encode(), '  norm_num [Fin.sum_univ_succ,Fin.succ,Fin.instOfNat,Fin.ofNat,contactGramEntry,contactBlockSum,contactBlockValue,contactGramDiagonal]\n  try dsimp'.encode()),
+        ('  norm_num [Fin.sum_univ_succ,Fin.succ,Fin.instOfNat,Fin.ofNat,boundaryWeight,boundaryBasisIndex,contactRawNormSquare,hH]\n  dsimp'.encode(), '  norm_num [Fin.sum_univ_succ,Fin.succ,Fin.instOfNat,Fin.ofNat,boundaryWeight,boundaryBasisIndex,contactRawNormSquare,hH]\n  try dsimp'.encode()),
+    ]),
+    "AllS.Units.N_GI.N_full_hessian.N_negative_part": ("576feaa23f9bab5239372fc3d158ca838054dca9ebe4d5b327865f33e040de5c", [
+        ('  norm_num [unorderedPairs,Finset.sum_filter,Fintype.sum_prod_type,Fin.sum_univ_succ,Fin.succ,Fin.instOfNat,Fin.ofNat]\n  dsimp'.encode(), '  norm_num [unorderedPairs,Finset.sum_filter,Fintype.sum_prod_type,Fin.sum_univ_succ,Fin.succ,Fin.instOfNat,Fin.ofNat]\n  try dsimp'.encode()),
+    ]),
+    "ThomsonCompact.Floor.B.SoundRowT": ("d49b8fd75746981b1ee180134539433b4faa3f215558e0d1c143cec5eeeaa9be", [
+        ("    rw [hLV, List.map_map, list_sum_range', ← pval_eval, Finset.mul_sum]\n    congr 1".encode(), "    rw [hLV, List.map_map, list_sum_range', ← pval_eval, Finset.mul_sum]\n    refine congrArg (fun z : ℝ => z / 2 ^ Fp) ?_".encode()),
+        ('      rw [← zpow_natCast (2 : ℝ) Fp, ← zpow_add₀ (by norm_num), ← zpow_add₀ (by norm_num)]\n      congr 1; ring'.encode(), '      rw [← zpow_natCast (2 : ℝ) Fp, ← zpow_add₀ (by norm_num), ← zpow_add₀ (by norm_num)]\n      refine congrArg (fun z : ℤ => (2 : ℝ) ^ z) ?_\n      ring'.encode()),
+        ('      rw [hBd, hP, hK, ← zpow_natCast (2 : ℝ) FpDn, ← zpow_add₀ (by norm_num), ← zpow_add₀ (by norm_num)]\n      congr 1; rw [hFDz]; ring'.encode(), '      rw [hBd, hP, hK, ← zpow_natCast (2 : ℝ) FpDn, ← zpow_add₀ (by norm_num), ← zpow_add₀ (by norm_num)]\n      refine congrArg (fun z : ℤ => (2 : ℝ) ^ z) ?_\n      rw [hFDz]; ring'.encode()),
+    ]),
+    "ThomsonCompact.CoeffMap.GramSound": ("a32282092b392aa1bc9455d42a5e55a0e488ad8e18b82bf764c5775949daa305", [
+        ('          ← zpow_add₀ (by norm_num)]\n        congr 1'.encode(), '          ← zpow_add₀ (by norm_num)]\n        refine congrArg (fun z : ℤ => (2 : ℚ) ^ z) ?_'.encode()),
+    ]),
     "ThomsonCompact.CoeffMap.Deg.W0LinkD": ("10e365bbdcb7f36523ff55986979f5bb05187e88152b6e1409a284a1eede021d", [
         ('    simp only [sourceKernelL, momentCoordinateKernel, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul]\n    rfl'.encode(), '    simp only [sourceKernelL, momentCoordinateKernel, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul] <;> rfl'.encode()),
         ('    simp only [sourceKernelL, scalarCoordinateKernel, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul]\n    rfl'.encode(), '    simp only [sourceKernelL, scalarCoordinateKernel, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul] <;> rfl'.encode()),
@@ -343,7 +361,8 @@ def compile_set(d,labels,stage):
                 print("Adapt strong induction label",m,flush=True)
                 source(m).write_bytes(fixed)
         limit = 80000000 if m == "Lean_Code.PackingMaximum" else 10000000
-        b.run_lean([f"-DmaxHeartbeats={limit}","-o",str(out),str(source(m).relative_to(root))],env)
+        depth = ["-DmaxRecDepth=8192"] if m == "ThomsonCompact.Floor.B.SoundRowT" else []
+        b.run_lean([*depth,f"-DmaxHeartbeats={limit}","-o",str(out),str(source(m).relative_to(root))],env)
     sorter=TopologicalSorter({m:set(d[m])&targets for m in targets})
     sorter.prepare()
     with ThreadPoolExecutor(max_workers=1) as pool:

@@ -23,7 +23,7 @@ jobs:
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           github-token: ${{ github.token }}
-          run-id: 50493422635
+          run-id: 50498679581
           name: 0-${{ matrix.shard }}
           path: restored
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -43,7 +43,7 @@ jobs:
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           github-token: ${{ github.token }}
-          run-id: 50493422635
+          run-id: 50498679581
           name: 1-${{ matrix.shard }}
           path: restored
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -58,26 +58,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+        shard: [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
     steps:
-      - name: Reuse the running 2-2 build once its archive is ready
-        if: matrix.shard == 2
-        working-directory: .
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          while true; do
-            state=$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/155801552753" --jq '.conclusion // .status')
-            case "$state" in
-              success) break ;;
-              in_progress|queued|waiting) sleep 60 ;;
-              *) echo "2-2 ended with $state"; exit 1 ;;
-            esac
-          done
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           github-token: ${{ github.token }}
-          run-id: 50493422635
+          run-id: 50498679581
           name: 2-${{ matrix.shard }}
           path: restored
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -93,7 +79,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0]
+        shard: [0, 2]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
