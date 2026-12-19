@@ -100,7 +100,7 @@ def main():
     if x.publish:subprocess.run([sys.executable,'-X','utf8','-B','make_tasks.py'],cwd=R/'formal',check=True)
     rows=[]
     for k,t in tasks.items():
-        state=('已验收' if k in done else '已认领' if k in claims else '可认领' if k in issues else '待开放')
+        state=('已验收' if k in done else '已提交，等待上游验收' if claims.get(k,{}).get('waitingUpstream') else '已认领' if k in claims else '可认领' if k in issues else '待开放')
         rows.append(dict(id=k,title=t['title'],part=t['part'],core=t['main'],kind=t['tag'],coding='codingSections' in t,external=external_task(k,t),state=state,issue=issues.get(k,''),claim=claims.get(k,{}),inputs=t['inputs'],users=t['users'],review=done.get(k,{}),card='formal/任务卡/'+k+'.md'))
         if k in done:
             files={'formal/'+t['proof']}

@@ -68,7 +68,7 @@ nav .cta{background:transparent;border:1px solid #bbb9df;color:#fff;padding:6px 
 <input id="search" placeholder="搜索编号或数学主题" aria-label="搜索编号或数学主题">
 <select id="scope" aria-label="范围"><option>所有范围</option><option>主线</option><option>全文补充</option></select>
 <select id="part" aria-label="部分"><option>全部分组</option></select>
-<select id="state" aria-label="状态"><option>全部状态</option><option>可认领</option><option>待开放</option><option>已认领</option><option>已验收</option></select>
+<select id="state" aria-label="状态"><option>全部状态</option><option>可认领</option><option>待开放</option><option>已认领</option><option>已提交，等待上游验收</option><option>已验收</option></select>
 <select id="category" aria-label="类型"><option>全部类型</option><option>大数值证书</option><option>外部文献</option><option>无直接输入</option><option>球面编码</option></select><button id="reset">重置</button></div>
 <p>点击编号阅读任务卡，点击「可认领」进入对应 Issue。请先核对最新留言及未合并 PR，再登记认领范围、模型精确版本和思考强度。</p>
 <p id="counter" aria-live="polite"></p><div class="list"><table><thead><tr><th>编号</th><th>数学目标与依赖</th><th>范围</th><th>类别</th><th>认领与核验</th></tr></thead><tbody id="rows"></tbody></table></div></section>
@@ -268,7 +268,7 @@ function draw(){
  }
  make('td',t.core?'主线':'全文补充',tr);make('td',ext(t)?'文献 · '+t.kind:t.coding?'编码 · '+t.kind:t.kind,tr);
  let status=make('td','',tr);
- if(t.review.pr)link(t.state,t.review.pr,status);else if(t.issue)link(t.state,t.issue,status);else status.textContent=t.state;
+ if(t.review.pr)link(t.state,t.review.pr,status);else if(t.claim.pr)link(t.state,t.claim.pr,status);else if(t.issue)link(t.state,t.issue,status);else status.textContent=t.state;
  if(t.state==='已验收'){status.className='ok';link(' · 证明',root+'formal/SphereProofs/'+t.id+'.lean',status)}
  if(t.claim.owner)make('div',t.claim.owner,status)
  }

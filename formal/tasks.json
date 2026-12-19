@@ -27203,7 +27203,7 @@
         "antiprism": "SphereTasks/Common.lean#L68",
         "shape": "SphereSpace.lean#L53"
       },
-      "recognition": "文献结果待形式化",
+      "recognition": "已提交，等待上游验收",
       "signature": "theorem verifiedM593 : M593",
       "numeric": null
     },
@@ -27279,7 +27279,7 @@
         "rieszNormal": "SphereTasks/Part5.lean#L636",
         "antiprism": "SphereTasks/Common.lean#L68"
       },
-      "recognition": "文献结果待形式化",
+      "recognition": "已提交，等待上游验收",
       "signature": "theorem verifiedM594 : M594",
       "numeric": null
     },
@@ -27354,7 +27354,7 @@
         "antiprism": "SphereTasks/Common.lean#L68",
         "shape": "SphereSpace.lean#L53"
       },
-      "recognition": "文献结果待形式化",
+      "recognition": "已提交，等待上游验收",
       "signature": "theorem verifiedM595 (hM594 : M594) (hM101 : M101) : M595",
       "numeric": null
     },

@@ -10351,9 +10351,17 @@
       "kind": "普通",
       "coding": false,
       "external": true,
-      "state": "可认领",
+      "state": "已提交，等待上游验收",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/367",
-      "claim": {},
+      "claim": {
+        "owner": "ChouYuanjue",
+        "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/367#issuecomment-7832842194",
+        "scope": "全题",
+        "claimedAt": "2026-12-18T06:53:49Z",
+        "declaration": "认领 M593 全题（不分区），保持原 theorem 签名。Open Math OS：Kimi K3.1 Pro (moonshotai/kimi-k3.1-pro)，Ultramath；子代理 DeepSeek V4.1 Flash；Dot 负责接入与最终验收。当前无 PR。",
+        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/861",
+        "waitingUpstream": true
+      },
       "inputs": [],
       "users": [
         "M557"
@@ -10369,9 +10377,17 @@
       "kind": "普通",
       "coding": false,
       "external": true,
-      "state": "可认领",
+      "state": "已提交，等待上游验收",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/368",
-      "claim": {},
+      "claim": {
+        "owner": "ChouYuanjue",
+        "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/368#issuecomment-7832842878",
+        "scope": "全题",
+        "claimedAt": "2026-12-18T06:53:51Z",
+        "declaration": "认领 M594 全题（不分区），保持原 theorem 签名。Open Math OS：Kimi K3.1 Pro (moonshotai/kimi-k3.1-pro)，Ultramath；子代理 DeepSeek V4.1 Flash；Dot 负责接入与最终验收。当前无 PR。",
+        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/862",
+        "waitingUpstream": true
+      },
       "inputs": [],
       "users": [
         "M557",
@@ -10388,9 +10404,17 @@
       "kind": "普通",
       "coding": false,
       "external": true,
-      "state": "可认领",
+      "state": "已提交，等待上游验收",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/369",
-      "claim": {},
+      "claim": {
+        "owner": "ChouYuanjue",
+        "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/369#issuecomment-7832843631",
+        "scope": "全题",
+        "claimedAt": "2026-12-18T06:53:53Z",
+        "declaration": "认领 M595 全题（不分区），保持原 theorem 签名。Open Math OS：Kimi K3.1 Pro (moonshotai/kimi-k3.1-pro)，Ultramath；子代理 DeepSeek V4.1 Flash；Dot 负责接入与最终验收。当前无 PR。",
+        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/863",
+        "waitingUpstream": true
+      },
       "inputs": [
         "M594",
         "M101"

@@ -17,7 +17,7 @@ PARTS={
 EXTERNAL=set('M593 M594 M595 M636 M637 M638'.split())
 CLAIMS=json.loads(read(ROOT.parent/'registry/claims.json'))
 def status(k):
-    if k in CLAIMS and k not in ACCEPTED: return '已认领'
+    if k in CLAIMS and k not in ACCEPTED: return '已提交，等待上游验收' if CLAIMS[k].get('waitingUpstream') else '已认领'
     if k in ACCEPTED and k not in BUILT: return '已验收'
     return '已有条件证明' if k in ACCEPTED and k not in {'M187','M810','M884'} else ('已有直接证明' if k in ACCEPTED else ('文献结果待形式化' if k in EXTERNAL else '待交付'))
 def link(k,prefix=''): return f'[{k}]({prefix}{k}.md)'
@@ -76,6 +76,8 @@ def render(db,order,verify):
         else:
             entry='[认领 Issue]('+issue_urls[k]+')' if k in issue_urls else '待开放'
         proof='[证明]('+i['proof']+')' if k in ACCEPTED else '待登记'
+        if k not in ACCEPTED and claim.get('pr'):
+            proof='[草稿 PR]('+claim['pr']+')'
         if RECORDS.get(k,{}).get('pr'):
             proof+=' · [PR]('+RECORDS[k]['pr']+')'
         registry.append(f'|<a id="{issue(k)}"></a>{link(k,"任务卡/")}|{name}|{status(k)}|{entry}|{proof}|')

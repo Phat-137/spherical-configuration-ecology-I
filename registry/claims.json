@@ -20,6 +20,33 @@
     "claimedAt": "2026-12-19T07:43:49Z",
     "declaration": "接续释放留言，认领 M576「恢复十二条真实接触边」全题，不分区。保留原签名中的 M572、M575 两个显式前提。计划在立方体截面比较奇偶投影和同方向的接触构型，以三组缺额和投影偏差控制能量差，核对十二条接触边及其余边的可行性。\n\n贡献者 @inertia42，使用 GPT-6.3 Astra，Codex Persistent 模式，具体推理强度不可见。无其他协作者，已核对本题暂无开放 PR。另题 M734 的 #877 独立验收中，交付文件互不重叠。"
   },
+  "M593": {
+    "owner": "ChouYuanjue",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/367#issuecomment-7832842194",
+    "scope": "全题",
+    "claimedAt": "2026-12-18T06:53:49Z",
+    "declaration": "认领 M593 全题（不分区），保持原 theorem 签名。Open Math OS：Kimi K3.1 Pro (moonshotai/kimi-k3.1-pro)，Ultramath；子代理 DeepSeek V4.1 Flash；Dot 负责接入与最终验收。当前无 PR。",
+    "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/861",
+    "waitingUpstream": true
+  },
+  "M594": {
+    "owner": "ChouYuanjue",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/368#issuecomment-7832842878",
+    "scope": "全题",
+    "claimedAt": "2026-12-18T06:53:51Z",
+    "declaration": "认领 M594 全题（不分区），保持原 theorem 签名。Open Math OS：Kimi K3.1 Pro (moonshotai/kimi-k3.1-pro)，Ultramath；子代理 DeepSeek V4.1 Flash；Dot 负责接入与最终验收。当前无 PR。",
+    "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/862",
+    "waitingUpstream": true
+  },
+  "M595": {
+    "owner": "ChouYuanjue",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/369#issuecomment-7832843631",
+    "scope": "全题",
+    "claimedAt": "2026-12-18T06:53:53Z",
+    "declaration": "认领 M595 全题（不分区），保持原 theorem 签名。Open Math OS：Kimi K3.1 Pro (moonshotai/kimi-k3.1-pro)，Ultramath；子代理 DeepSeek V4.1 Flash；Dot 负责接入与最终验收。当前无 PR。",
+    "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/863",
+    "waitingUpstream": true
+  },
   "M617": {
     "owner": "into-the-vrains",
     "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/254#issuecomment-7863503502",
