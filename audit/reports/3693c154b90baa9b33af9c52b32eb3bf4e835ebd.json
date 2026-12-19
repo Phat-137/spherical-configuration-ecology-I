@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "incremental": false,
+  "interface": "f8ce42c86831b44abee0693f5d56cc02a50d804ab9849ea0c594b96677a5f699",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "sha256": {
+    "formal/SphereProofs/M593.lean": "eb0af8691e0bc97fc8e5e4d51303fcbc25a214b9d325706d19a7eda1ab5331e8",
+    "formal/SphereWork/M593/Core.lean": "4f443c7e41b220043587b04db2a5b5854c1e3b22086c24613c608dc8c3eb48bb",
+    "formal/SphereWork/M593/SignatureCheck.lean": "f72dce47b7baa9ccd2a40df269fca01cda53c7fb6bc38f892d54e87e9af489e3"
+  },
+  "tasks": [
+    "M593"
+  ],
+  "parts": [],
+  "axiomAllowlist": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "head": "3693c154b90baa9b33af9c52b32eb3bf4e835ebd",
+  "candidate": "3693c154b90baa9b33af9c52b32eb3bf4e835ebd",
+  "base": "7332da86fa5c0746ad774e0751fe37cf3533492d",
+  "testedTree": "bf8371449ed1726168cef52366c8d1aab898cb9b",
+  "upstreamRun": 50526814232,
+  "auditJob": 155950170392
+}

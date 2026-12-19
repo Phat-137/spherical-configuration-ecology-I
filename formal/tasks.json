@@ -27158,6 +27158,7 @@
         "SphereTasks.Part5C"
       ],
       "main": false,
+      "accepted": true,
       "paperNames": [],
       "notes": [],
       "sourceStep": "补充证明文献的对数端点全局能量比较和等号，将弦长归一化转成内积核。",
@@ -27206,7 +27207,7 @@
         "antiprism": "SphereTasks/Common.lean#L68",
         "shape": "SphereSpace.lean#L53"
       },
-      "recognition": "已提交，等待上游验收",
+      "recognition": "已验收",
       "signature": "theorem verifiedM593 : M593",
       "numeric": null
     },
@@ -27235,6 +27236,7 @@
         "SphereTasks.Part5C"
       ],
       "main": false,
+      "accepted": true,
       "paperNames": [],
       "notes": [],
       "sourceStep": "补充证明外部正幂律全局下界，按弦长指数为两倍参数换算能量。",
@@ -27282,7 +27284,7 @@
         "rieszNormal": "SphereTasks/Part5.lean#L636",
         "antiprism": "SphereTasks/Common.lean#L68"
       },
-      "recognition": "已提交，等待上游验收",
+      "recognition": "已验收",
       "signature": "theorem verifiedM594 : M594",
       "numeric": null
     },
@@ -27314,6 +27316,7 @@
         "SphereTasks.Part5C"
       ],
       "main": false,
+      "accepted": true,
       "paperNames": [],
       "notes": [],
       "sourceStep": "补充证明正幂律的全局取等要求全等，将同一个置换传回几何商。",
@@ -27357,7 +27360,7 @@
         "antiprism": "SphereTasks/Common.lean#L68",
         "shape": "SphereSpace.lean#L53"
       },
-      "recognition": "已提交，等待上游验收",
+      "recognition": "已验收",
       "signature": "theorem verifiedM595 (hM594 : M594) (hM101 : M101) : M595",
       "numeric": null
     },

@@ -10,6 +10,12 @@
 
 出处见[论文](论文全文/七点与八点球面完全单调能量的全局实现与几何分类.md)及[材料来源与许可](NOTICE.md)。编码专项只有 M517 由其他任务提供，五个原接口不再单独认领。以下安排适用于两组能量任务。各组保留三个独立的验收声明，同时避免三次移植同一上游证明。
 
+## 八点外部证明的验收记录
+
+M593、M594 和 M595 由 ChouYuanjue 提交，对应 [#861](https://github.com/Phat-137/spherical-configuration-ecology-I/pull/861)、[#862](https://github.com/Phat-137/spherical-configuration-ecology-I/pull/862) 和 [#863](https://github.com/Phat-137/spherical-configuration-ecology-I/pull/863)。三项共用 [固定版本](https://github.com/lukasliehr/Energy-Minimization-8-Points/tree/51c415bc78d4c3b164e4296d458a9d0e98c3f74d) 的 `ThomsonCompact.Statement.all_s_global_optimality`。[最终核验](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50526814232/job/155950170392) 检查了上游声明、三个任务的类型和传递公理。
+
+在 Linux 上使用已登录的 GitHub CLI，构建脚本按 [79 个归档的编号和摘要](formal/eight.json) 恢复 Lean 4.36.0 依赖。已下载的 zip 可保存在 `logs/archives/eight/` 下，按产物编号命名。Actions 归档有保留期限。独立重建时参见[本次适配源码](https://github.com/Phat-137/spherical-configuration-ecology-I/blob/76d704e10c3ceb4ef3b0531c53db9f612e994c84/formal/energy_ci.py) 中的版本适配和分组规则。
+
 ## 已完成的转换
 
 [转换证明](formal/external/Bridges.lean)已在本项目工具链上核验。上游定义和定理类型已从固定提交提取，作为局部形参检查了两份模板中的转换。详情见[定义及归一化推导](formal/external/Sources.md)。

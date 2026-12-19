@@ -10360,23 +10360,24 @@
       "kind": "普通",
       "coding": false,
       "external": true,
-      "state": "已提交，等待上游验收",
+      "state": "已验收",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/367",
-      "claim": {
-        "owner": "ChouYuanjue",
-        "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/367#issuecomment-7832842194",
-        "scope": "全题",
-        "claimedAt": "2026-12-18T06:53:49Z",
-        "declaration": "认领 M593 全题（不分区），保持原 theorem 签名。Open Math OS：Kimi K3.1 Pro (moonshotai/kimi-k3.1-pro)，Ultramath；子代理 DeepSeek V4.1 Flash；Dot 负责接入与最终验收。当前无 PR。",
-        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/861",
-        "waitingUpstream": true
-      },
+      "claim": {},
       "inputs": [],
       "users": [
         "M557"
       ],
-      "review": {},
-      "card": "formal/任务卡/M593.md"
+      "review": {
+        "scope": "merged",
+        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/861",
+        "reviewer": "Phat-137",
+        "commit": "3693c154b90baa9b33af9c52b32eb3bf4e835ebd",
+        "evidence": "audit/reports/3693c154b90baa9b33af9c52b32eb3bf4e835ebd.json",
+        "digest": "eb0af8691e0bc97fc8e5e4d51303fcbc25a214b9d325706d19a7eda1ab5331e8",
+        "author": "ChouYuanjue"
+      },
+      "card": "formal/任务卡/M593.md",
+      "lines": 259
     },
     {
       "id": "M594",
@@ -10386,24 +10387,25 @@
       "kind": "普通",
       "coding": false,
       "external": true,
-      "state": "已提交，等待上游验收",
+      "state": "已验收",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/368",
-      "claim": {
-        "owner": "ChouYuanjue",
-        "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/368#issuecomment-7832842878",
-        "scope": "全题",
-        "claimedAt": "2026-12-18T06:53:51Z",
-        "declaration": "认领 M594 全题（不分区），保持原 theorem 签名。Open Math OS：Kimi K3.1 Pro (moonshotai/kimi-k3.1-pro)，Ultramath；子代理 DeepSeek V4.1 Flash；Dot 负责接入与最终验收。当前无 PR。",
-        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/862",
-        "waitingUpstream": true
-      },
+      "claim": {},
       "inputs": [],
       "users": [
         "M557",
         "M595"
       ],
-      "review": {},
-      "card": "formal/任务卡/M594.md"
+      "review": {
+        "scope": "merged",
+        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/862",
+        "reviewer": "Phat-137",
+        "commit": "1acf7fa0d6131c5e5bd67888196088b812fb9f9f",
+        "evidence": "audit/reports/1acf7fa0d6131c5e5bd67888196088b812fb9f9f.json",
+        "digest": "e14228a5d249fd7ae73c0953352b155de419b0d903351e2ba2b96df742e116f8",
+        "author": "ChouYuanjue"
+      },
+      "card": "formal/任务卡/M594.md",
+      "lines": 287
     },
     {
       "id": "M595",
@@ -10413,17 +10415,9 @@
       "kind": "普通",
       "coding": false,
       "external": true,
-      "state": "已提交，等待上游验收",
+      "state": "已验收",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/369",
-      "claim": {
-        "owner": "ChouYuanjue",
-        "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/369#issuecomment-7832843631",
-        "scope": "全题",
-        "claimedAt": "2026-12-18T06:53:53Z",
-        "declaration": "认领 M595 全题（不分区），保持原 theorem 签名。Open Math OS：Kimi K3.1 Pro (moonshotai/kimi-k3.1-pro)，Ultramath；子代理 DeepSeek V4.1 Flash；Dot 负责接入与最终验收。当前无 PR。",
-        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/863",
-        "waitingUpstream": true
-      },
+      "claim": {},
       "inputs": [
         "M594",
         "M101"
@@ -10431,8 +10425,17 @@
       "users": [
         "M557"
       ],
-      "review": {},
-      "card": "formal/任务卡/M595.md"
+      "review": {
+        "scope": "merged",
+        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/863",
+        "reviewer": "Phat-137",
+        "commit": "c25a67c663abaa91c787e99f350f441bc5b4fd35",
+        "evidence": "audit/reports/c25a67c663abaa91c787e99f350f441bc5b4fd35.json",
+        "digest": "05870ee832fdb33f0bb200d6489e9ea341c222c8d57792bd2f2b99f12775dd02",
+        "author": "ChouYuanjue"
+      },
+      "card": "formal/任务卡/M595.md",
+      "lines": 275
     },
     {
       "id": "M601",

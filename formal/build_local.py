@@ -38,6 +38,9 @@ def compile_modules(names, env=None, force=False):
     if {'SphereProofs.M637','SphereProofs.M638'} & graph.keys():
         import seven
         seven.install(CACHE,env,REQUIRED)
+    if {'SphereProofs.M593','SphereProofs.M594','SphereProofs.M595'} & graph.keys():
+        import eight
+        eight.install(CACHE)
     order=TopologicalSorter(graph)
     order.prepare()
     def build(mod):

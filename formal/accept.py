@@ -43,6 +43,8 @@ def inspect_proof(i,partition=None):
     ok.update('SphereTasks.'+s.stem for s in SOURCES)
     if i['id'] in ('M576','M581'):
         ok.add('SphereTasks.CubeDeficit')
+    if i['id'] in ('M593','M594','M595'):
+        ok.add('ThomsonCompact.Main.Final')
     if i['id'] == 'M733':
         ok.add('SphereTasks.Batch733')
     if i['id'] in ('M637','M638'):
