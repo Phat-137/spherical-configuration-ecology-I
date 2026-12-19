@@ -56,6 +56,7 @@ def plan(d):
 VEC3 = 'local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)'.encode()
 VEC3_SMUL = 'local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)\n\nset_option synthInstance.maxHeartbeats 100000 in\nlocal instance : ContinuousSMul ℝ ℝ³ := inferInstance'.encode()
 ADAPT = {
+    "Lean_Code.CycleEdgeSeparation": ("fbad40f652e81a1989dcd6c599637c8ee4c2e3d1b25d739c8c0051dc851fb1e5", [('cycleSeparationValue_joinedIn σ v c hv hc hcontact'.encode(), 'cycleSeparationValue_joinedIn σ v c hv hc hcontact (D := {z : ℝ³ | ‖z‖ = 1 ∧ z ∉ cycleArcTrace σ v})'.encode())]),
     "Lean_Code.SolidAngleDerivative": ("a71b94e75f4e4848215b2a47b7a02fe6f3042e17d7ab1090bf551873193568d7", [(VEC3, VEC3_SMUL)]),
     "Lean_Code.CycleSeparationValue": ("4b8274d8596e81a3907a0e964b52df22be2982d752b63a05cd5de0c01cee385f", [(VEC3, VEC3_SMUL)]),
     "Lean_Code.LocalChart": ("72331d74ccb0cba7ee1890ed9592398ec81404168448e095cad5a450e3a4c2fb", [(VEC3, VEC3_SMUL)]),
