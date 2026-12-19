@@ -35,6 +35,8 @@ def record(report,pr,reviewer,db,done,author):
     save(path,dump(r))
     save('registry/accepted.json',dump(dict(sorted(done.items()))))
     subprocess.run([sys.executable,'-X','utf8','-B','make_tasks.py'],cwd=R/'formal',check=True)
+def external_task(k,t):
+    return '文献' in t['recognition'] or k in {'M593','M594','M595','M636','M637','M638'}
 def draft(k,t):
     u='https://github.com/Phat-137/spherical-configuration-ecology-I/blob/main'
     role='主线' if t['main'] else '全文补充'
@@ -56,7 +58,7 @@ def draft(k,t):
 请核对留言和未合并 PR，回复认领范围、分区边界、模型精确版本、思考强度及协作者。人工完成可注明人工。仅交分区时请用 Refs 引用本 Issue。"""
     if t['numeric']:body+='\n\n[数值指南]('+u+'/formal/07-大数值证书任务.md)要求分别记录数据复算、Lean 证明和全域覆盖。'
     if 'codingSections' in t:body+='\n\n[专项分工和记号]('+u+'/formal/13-球面编码证明与分工.md) · [本题数学推导]('+u+'/formal/'+t['codingURL']+')。'
-    if '文献' in t['recognition']:body+='\n\n请与同组协调[外部结果的接入]('+u+'/EXTERNAL.md)。'
+    if external_task(k,t):body+='\n\n请与同组协调[外部结果的接入]('+u+'/EXTERNAL.md)。'
     return dict(id=k,title='['+k+'] '+t['title'],body=body)
 
 def main():
@@ -99,7 +101,7 @@ def main():
     rows=[]
     for k,t in tasks.items():
         state=('已验收' if k in done else '已认领' if k in claims else '可认领' if k in issues else '待开放')
-        rows.append(dict(id=k,title=t['title'],part=t['part'],core=t['main'],kind=t['tag'],coding='codingSections' in t,external='文献' in t['recognition'] or k in {'M593','M594','M595','M636','M637','M638'},state=state,issue=issues.get(k,''),claim=claims.get(k,{}),inputs=t['inputs'],users=t['users'],review=done.get(k,{}),card='formal/任务卡/'+k+'.md'))
+        rows.append(dict(id=k,title=t['title'],part=t['part'],core=t['main'],kind=t['tag'],coding='codingSections' in t,external=external_task(k,t),state=state,issue=issues.get(k,''),claim=claims.get(k,{}),inputs=t['inputs'],users=t['users'],review=done.get(k,{}),card='formal/任务卡/'+k+'.md'))
         if k in done:
             files={'formal/'+t['proof']}
             if done[k]['scope']=='merged':

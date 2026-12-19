@@ -12941,7 +12941,7 @@
         "capped8": "SphereTasks/Part3.lean#L304",
         "bestHeight": "SphereTasks/Part3.lean#L302"
       },
-      "recognition": "待交付",
+      "recognition": "已认领",
       "signature": "theorem verifiedM341 (hM336 : M336) (hM337 : M337) (hM338 : M338) (hM339 : M339) (hM340 : M340) : M341",
       "numeric": {
         "group": "mirror",
@@ -21783,7 +21783,7 @@
         "C3v": "SphereStatements.lean#L76",
         "Cs": "SphereStatements.lean#L72"
       },
-      "recognition": "待交付",
+      "recognition": "已认领",
       "signature": "theorem verifiedM528 (hM507 : M507) (hM509 : M509) (hM512 : M512) (hM518 : M518) (hM520 : M520) (hM521 : M521) (hM523 : M523) (hM524 : M524) (hM525 : M525) (hM526 : M526) (hM527 : M527) : M528",
       "numeric": null
     },
@@ -25599,7 +25599,7 @@
         "cubeA": "SphereTasks/Part5.lean#L783",
         "parityProjection": "SphereTasks/Part5.lean#L785"
       },
-      "recognition": "待交付",
+      "recognition": "已认领",
       "signature": "theorem verifiedM573 (hM122 : M122) (hM569 : M569) (hM570 : M570) (hM571 : M571) (hM572 : M572) : M573",
       "numeric": null
     },
@@ -25832,7 +25832,7 @@
         "allCubeContacts": "SphereTasks/Part5.lean#L813",
         "cubeD": "SphereTasks/Part5.lean#L784"
       },
-      "recognition": "待交付",
+      "recognition": "已认领",
       "signature": "theorem verifiedM576 (hM572 : M572) (hM575 : M575) : M576",
       "numeric": null
     },
@@ -27202,7 +27202,7 @@
         "antiprism": "SphereTasks/Common.lean#L68",
         "shape": "SphereSpace.lean#L53"
       },
-      "recognition": "文献结果待形式化",
+      "recognition": "已认领",
       "signature": "theorem verifiedM593 : M593",
       "numeric": null
     },
@@ -27278,7 +27278,7 @@
         "rieszNormal": "SphereTasks/Part5.lean#L636",
         "antiprism": "SphereTasks/Common.lean#L68"
       },
-      "recognition": "文献结果待形式化",
+      "recognition": "已认领",
       "signature": "theorem verifiedM594 : M594",
       "numeric": null
     },
@@ -27353,7 +27353,7 @@
         "antiprism": "SphereTasks/Common.lean#L68",
         "shape": "SphereSpace.lean#L53"
       },
-      "recognition": "文献结果待形式化",
+      "recognition": "已认领",
       "signature": "theorem verifiedM595 (hM594 : M594) (hM101 : M101) : M595",
       "numeric": null
     },
@@ -28799,7 +28799,7 @@
         "HasType": "SphereStatements.lean#L87",
         "C2": "SphereStatements.lean#L73"
       },
-      "recognition": "待交付",
+      "recognition": "已认领",
       "signature": "theorem verifiedM617 (hM606 : M606) (hM611 : M611) (hM612 : M612) (hM613 : M613) (hM614 : M614) (hM616 : M616) : M617",
       "numeric": null
     },
@@ -31544,7 +31544,7 @@
         "reference7": "SphereStatements.lean#L244",
         "sevenRegion": "SphereTasks/Part7.lean#L123"
       },
-      "recognition": "待交付",
+      "recognition": "已认领",
       "signature": "theorem verifiedM712 (hM320 : M320) (hM711 : M711) (hM430 : M430) (hM432 : M432) : M712",
       "numeric": {
         "group": "mirror",
@@ -31732,7 +31732,7 @@
         "pairedCritical": "SphereTasks/Part7.lean#L109",
         "oneFixed": "SphereTasks/Part7.lean#L104"
       },
-      "recognition": "待交付",
+      "recognition": "已认领",
       "signature": "theorem verifiedM714 (hM711 : M711) : M714",
       "numeric": {
         "group": "mirror",
@@ -31827,7 +31827,7 @@
         "Energy": "SphereStatements.lean#L26",
         "dot": "SphereStatements.lean#L33"
       },
-      "recognition": "待交付",
+      "recognition": "已认领",
       "signature": "theorem verifiedM715 : M715",
       "numeric": {
         "group": "mirror",
@@ -32369,7 +32369,7 @@
         "fourFixed": "SphereTasks/Part7.lean#L221",
         "mirrorCritical8": "SphereTasks/Part7.lean#L189"
       },
-      "recognition": "待交付",
+      "recognition": "已认领",
       "signature": "theorem verifiedM721 (hM202 : M202) (hM401 : M401) (hM201 : M201) : M721",
       "numeric": {
         "group": "mirror",
@@ -33506,7 +33506,7 @@
         "twoMid": "SphereTasks/Part7.lean#L345",
         "mirrorCritical8": "SphereTasks/Part7.lean#L189"
       },
-      "recognition": "待交付",
+      "recognition": "已认领",
       "signature": "theorem verifiedM733 (hM202 : M202) (hM401 : M401) (hM201 : M201) : M733",
       "numeric": {
         "group": "mirror",
@@ -33614,7 +33614,7 @@
         "shiftSum": "SphereTasks/Common.lean#L26",
         "antiprism": "SphereTasks/Common.lean#L68"
       },
-      "recognition": "待交付",
+      "recognition": "已认领",
       "signature": "theorem verifiedM734 (hM416 : M416) (hM423 : M423) (hM426 : M426) (hM428 : M428) : M734",
       "numeric": null
     },

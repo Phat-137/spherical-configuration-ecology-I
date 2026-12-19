@@ -1,1 +1,100 @@
-{}
+{
+  "M341": {
+    "owner": "rofmulc18k",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/104#issuecomment-7820160590",
+    "scope": "全题",
+    "claimedAt": "2026-12-17T20:36:17Z",
+    "declaration": "认领 M341 全部任务，非分区交付。按原任务卡保留 `verifiedM341` 的完整签名和全部显式输入；不改动题面、依赖、验收脚本或公共接口。\n\n模型：Kimi K3.1 Pro（Open Math OS）；Ultramath 子代理：Deepseek V4.1 Flash（deepseek/deepseek-v4.1-flash）\n思考强度：主代理推理强度不可见；子代理 max\n协作者：Ultramath 独立子代理；当前无本题相关 PR。\n\n认领前已核对主线基线 492736033d4b7b66463a9b2956902e02038f170f、最新进度数据、本 Issue 完整评论以及开放、关闭和已合并 PR：本题未验收且无现存冲突交付，原认领已明确全题释放。"
+  },
+  "M528": {
+    "owner": "Fytc",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/350#issuecomment-7835335562",
+    "scope": "全题",
+    "claimedAt": "2026-12-18T08:45:32Z",
+    "declaration": "- 编号和认领范围：M528 全题；原签名完整交付，不分区。\n- 模型精确版本及思考强度：主代理模型版本不可见；Ultramath 子代理使用 deepseek/deepseek-v4.1-flash，reasoning effort max。\n- 贡献者：@Fytc（GitHub 账号 Fytc）；AI 协作如上。目前本题无我方已提交 PR，正在准备完整证明。\n- 按原题卡和正式验收流程提交；若有尚未合并的上游，保留题卡的既定依赖，不把条件证明写成上游已验收。"
+  },
+  "M573": {
+    "owner": "rofmulc18k",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/229#issuecomment-7820164999",
+    "scope": "全题",
+    "claimedAt": "2026-12-17T20:36:25Z",
+    "declaration": "认领 M573 全部任务，非分区交付。按原任务卡保留 `verifiedM573` 的完整签名和全部显式输入；不改动题面、依赖、验收脚本或公共接口。\n\n模型：Kimi K3.1 Pro（Open Math OS）；Ultramath 子代理：Deepseek V4.1 Flash（deepseek/deepseek-v4.1-flash）\n思考强度：主代理推理强度不可见；子代理 max\n协作者：Ultramath 独立子代理；当前无本题相关 PR。\n\n认领前已核对主线基线 492736033d4b7b66463a9b2956902e02038f170f、最新进度数据、本 Issue 完整评论以及开放、关闭和已合并 PR：本题未验收且无现存冲突交付，原认领已明确全题释放。"
+  },
+  "M576": {
+    "owner": "rofmulc18k",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/232#issuecomment-7820167022",
+    "scope": "全题",
+    "claimedAt": "2026-12-17T20:36:29Z",
+    "declaration": "认领 M576 全部任务，非分区交付。按原任务卡保留 `verifiedM576` 的完整签名和全部显式输入；不改动题面、依赖、验收脚本或公共接口。\n\n模型：Kimi K3.1 Pro（Open Math OS）；Ultramath 子代理：Deepseek V4.1 Flash（deepseek/deepseek-v4.1-flash）\n思考强度：主代理推理强度不可见；子代理 max\n协作者：Ultramath 独立子代理；当前无本题相关 PR。\n\n认领前已核对主线基线 492736033d4b7b66463a9b2956902e02038f170f、最新进度数据、本 Issue 完整评论以及开放、关闭和已合并 PR：本题未验收且无现存冲突交付，原认领已明确全题释放。"
+  },
+  "M593": {
+    "owner": "ChouYuanjue",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/367#issuecomment-7832842194",
+    "scope": "全题",
+    "claimedAt": "2026-12-18T06:53:49Z",
+    "declaration": "认领 M593 全题（不分区），保持原 theorem 签名。Open Math OS：Kimi K3.1 Pro (moonshotai/kimi-k3.1-pro)，Ultramath；子代理 DeepSeek V4.1 Flash；Dot 负责接入与最终验收。当前无 PR。"
+  },
+  "M594": {
+    "owner": "ChouYuanjue",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/368#issuecomment-7832842878",
+    "scope": "全题",
+    "claimedAt": "2026-12-18T06:53:51Z",
+    "declaration": "认领 M594 全题（不分区），保持原 theorem 签名。Open Math OS：Kimi K3.1 Pro (moonshotai/kimi-k3.1-pro)，Ultramath；子代理 DeepSeek V4.1 Flash；Dot 负责接入与最终验收。当前无 PR。"
+  },
+  "M595": {
+    "owner": "ChouYuanjue",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/369#issuecomment-7832843631",
+    "scope": "全题",
+    "claimedAt": "2026-12-18T06:53:53Z",
+    "declaration": "认领 M595 全题（不分区），保持原 theorem 签名。Open Math OS：Kimi K3.1 Pro (moonshotai/kimi-k3.1-pro)，Ultramath；子代理 DeepSeek V4.1 Flash；Dot 负责接入与最终验收。当前无 PR。"
+  },
+  "M617": {
+    "owner": "rofmulc18k",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/254#issuecomment-7820169191",
+    "scope": "全题",
+    "claimedAt": "2026-12-17T20:36:33Z",
+    "declaration": "认领 M617 全部任务，非分区交付。按原任务卡保留 `verifiedM617` 的完整签名和全部显式输入；不改动题面、依赖、验收脚本或公共接口。\n\n模型：Kimi K3.1 Pro（Open Math OS）；Ultramath 子代理：Deepseek V4.1 Flash（deepseek/deepseek-v4.1-flash）\n思考强度：主代理推理强度不可见；子代理 max\n协作者：Ultramath 独立子代理；当前无本题相关 PR。\n\n认领前已核对主线基线 492736033d4b7b66463a9b2956902e02038f170f、最新进度数据、本 Issue 完整评论以及开放、关闭和已合并 PR：本题未验收且无现存冲突交付，原认领已明确全题释放。"
+  },
+  "M712": {
+    "owner": "Fytc",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/274#issuecomment-7839208624",
+    "scope": "全题",
+    "claimedAt": "2026-12-18T11:37:01Z",
+    "declaration": "- 编号和认领范围：M712 全题；原签名完整交付，不分区。\n- 模型精确版本及思考强度：主代理模型版本不可见；Ultramath 子代理使用 deepseek/deepseek-v4.1-flash，reasoning effort max。\n- 贡献者：@Fytc（GitHub 账号 Fytc）；AI 协作如上。目前本题无我方已提交 PR，正在准备完整证明。\n- 按原题卡和正式验收流程提交；若有尚未合并的上游，保留题卡的既定依赖，不把条件证明写成上游已验收。"
+  },
+  "M714": {
+    "owner": "Fytc",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/276#issuecomment-7838426317",
+    "scope": "全题",
+    "claimedAt": "2026-12-18T11:01:57Z",
+    "declaration": "- 编号和认领范围：M714 全题；原签名完整交付，不分区。\n- 模型精确版本及思考强度：主代理模型版本不可见；Ultramath 子代理使用 deepseek/deepseek-v4.1-flash，reasoning effort max。\n- 贡献者：@Fytc（GitHub 账号 Fytc）；AI 协作如上。目前本题无我方已提交 PR，正在准备完整证明。\n- 按原题卡和正式验收流程提交；若有尚未合并的上游，保留题卡的既定依赖，不把条件证明写成上游已验收。"
+  },
+  "M715": {
+    "owner": "Fytc",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/277#issuecomment-7838888811",
+    "scope": "全题",
+    "claimedAt": "2026-12-18T11:22:26Z",
+    "declaration": "- 编号和认领范围：M715 全题；原签名完整交付，不分区。\n- 模型精确版本及思考强度：主代理模型版本不可见；Ultramath 子代理使用 deepseek/deepseek-v4.1-flash，reasoning effort max。\n- 贡献者：@Fytc（GitHub 账号 Fytc）；AI 协作如上。目前本题无我方已提交 PR，正在准备完整证明。\n- 按原题卡和正式验收流程提交；若有尚未合并的上游，保留题卡的既定依赖，不把条件证明写成上游已验收。"
+  },
+  "M721": {
+    "owner": "qq290637843",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/282#issuecomment-7837927876",
+    "scope": "全题",
+    "claimedAt": "2026-12-18T10:39:35Z",
+    "declaration": "认领 M721 全题（不分区）。保留原签名 `verifiedM721 (hM202 : M202) (hM401 : M401) (hM201 : M201) : M721`。范围是验证原附件的三个区域：近退化的 20 个闭区间、中段 12 个入口闭区间、外段 6 个入口闭区间，含整数舍入、严格正定、正测度合成以及五十次起的尾项。外部重放只作复核，不代替 Lean 证明。\n\n模型：GPT-6.2 Astra（gpt-6.2-astra）；思考强度：ultra。协作者：当前无。本题旧认领已释放，检查时无重叠 PR。"
+  },
+  "M733": {
+    "owner": "Fytc",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/293#issuecomment-7839727915",
+    "scope": "全题",
+    "claimedAt": "2026-12-18T12:00:22Z",
+    "declaration": "- 编号和认领范围：M733 全题；原签名完整交付，不分区。\n- 模型精确版本及思考强度：主代理模型版本不可见；Ultramath 子代理使用 deepseek/deepseek-v4.1-flash，reasoning effort max。\n- 贡献者：@Fytc（GitHub 账号 Fytc）；AI 协作如上。目前本题无我方已提交 PR，正在准备完整证明。\n- 按原题卡和正式验收流程提交；若有尚未合并的上游，保留题卡的既定依赖，不把条件证明写成上游已验收。"
+  },
+  "M734": {
+    "owner": "rofmulc18k",
+    "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/294#issuecomment-7820170282",
+    "scope": "全题",
+    "claimedAt": "2026-12-17T20:36:35Z",
+    "declaration": "认领 M734 全部任务，非分区交付。按原任务卡保留 `verifiedM734` 的完整签名和全部显式输入；不改动题面、依赖、验收脚本或公共接口。\n\n模型：Kimi K3.1 Pro（Open Math OS）；Ultramath 子代理：Deepseek V4.1 Flash（deepseek/deepseek-v4.1-flash）\n思考强度：主代理推理强度不可见；子代理 max\n协作者：Ultramath 独立子代理；当前无本题相关 PR。\n\n认领前已核对主线基线 492736033d4b7b66463a9b2956902e02038f170f、最新进度数据、本 Issue 完整评论以及开放、关闭和已合并 PR：本题未验收且无现存冲突交付，原认领已明确全题释放。"
+  }
+}
