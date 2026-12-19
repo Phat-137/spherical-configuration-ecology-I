@@ -21734,6 +21734,7 @@
         "SphereTasks.Part5"
       ],
       "main": false,
+      "accepted": true,
       "paperNames": [
         "定理 8.1"
       ],
@@ -21783,7 +21784,7 @@
         "C3v": "SphereStatements.lean#L76",
         "Cs": "SphereStatements.lean#L72"
       },
-      "recognition": "已认领",
+      "recognition": "已验收",
       "signature": "theorem verifiedM528 (hM507 : M507) (hM509 : M509) (hM512 : M512) (hM518 : M518) (hM520 : M520) (hM521 : M521) (hM523 : M523) (hM524 : M524) (hM525 : M525) (hM526 : M526) (hM527 : M527) : M528",
       "numeric": null
     },
@@ -25791,6 +25792,7 @@
         "SphereTasks.CubeDeficit"
       ],
       "main": true,
+      "accepted": true,
       "paperNames": [],
       "notes": [],
       "sourceStep": "用三个缩放缺额作坐标，比较投影代价与缺额归零收益，恢复十二条接触。",
@@ -25833,7 +25835,7 @@
         "allCubeContacts": "SphereTasks/Part5.lean#L813",
         "cubeD": "SphereTasks/Part5.lean#L784"
       },
-      "recognition": "已认领",
+      "recognition": "已验收",
       "signature": "theorem verifiedM576 (hM572 : M572) (hM575 : M575) : M576",
       "numeric": null
     },

@@ -8265,15 +8265,9 @@
       "kind": "普通",
       "coding": false,
       "external": false,
-      "state": "已认领",
+      "state": "已验收",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/350",
-      "claim": {
-        "owner": "Fytc",
-        "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/350#issuecomment-7835335562",
-        "scope": "全题",
-        "claimedAt": "2026-12-18T08:45:32Z",
-        "declaration": "- 编号和认领范围：M528 全题；原签名完整交付，不分区。\n- 模型精确版本及思考强度：主代理模型版本不可见；Ultramath 子代理使用 deepseek/deepseek-v4.1-flash，reasoning effort max。\n- 贡献者：@Fytc（GitHub 账号 Fytc）；AI 协作如上。目前本题无我方已提交 PR，正在准备完整证明。\n- 按原题卡和正式验收流程提交；若有尚未合并的上游，保留题卡的既定依赖，不把条件证明写成上游已验收。"
-      },
+      "claim": {},
       "inputs": [
         "M507",
         "M509",
@@ -8288,8 +8282,17 @@
         "M527"
       ],
       "users": [],
-      "review": {},
-      "card": "formal/任务卡/M528.md"
+      "review": {
+        "scope": "merged",
+        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/879",
+        "reviewer": "Phat-137",
+        "commit": "33ce276341c0aa60b44869874be8b8a0cd164a90",
+        "evidence": "audit/reports/33ce276341c0aa60b44869874be8b8a0cd164a90.json",
+        "digest": "f51e2180a68297092d3dd23809eaad52a90406a32efc157a436334262abd0f59",
+        "author": "Fytc"
+      },
+      "card": "formal/任务卡/M528.md",
+      "lines": 73765
     },
     {
       "id": "M529",
@@ -9843,15 +9846,9 @@
       "kind": "普通",
       "coding": false,
       "external": false,
-      "state": "已认领",
+      "state": "已验收",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/232",
-      "claim": {
-        "owner": "inertia42",
-        "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/232#issuecomment-7863320922",
-        "scope": "全题",
-        "claimedAt": "2026-12-19T07:43:49Z",
-        "declaration": "接续释放留言，认领 M576「恢复十二条真实接触边」全题，不分区。保留原签名中的 M572、M575 两个显式前提。计划在立方体截面比较奇偶投影和同方向的接触构型，以三组缺额和投影偏差控制能量差，核对十二条接触边及其余边的可行性。\n\n贡献者 @inertia42，使用 GPT-6.3 Astra，Codex Persistent 模式，具体推理强度不可见。无其他协作者，已核对本题暂无开放 PR。另题 M734 的 #877 独立验收中，交付文件互不重叠。"
-      },
+      "claim": {},
       "inputs": [
         "M572",
         "M575"
@@ -9862,8 +9859,17 @@
         "M580",
         "M581"
       ],
-      "review": {},
-      "card": "formal/任务卡/M576.md"
+      "review": {
+        "scope": "merged",
+        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/880",
+        "reviewer": "Phat-137",
+        "commit": "ca26ca29355a73cabea679391ac7919ee2f36d32",
+        "evidence": "audit/reports/ca26ca29355a73cabea679391ac7919ee2f36d32.json",
+        "digest": "e3f2d7e6cae7f67a41937fdbc4b714c7be24d5f6d304507851f2a7695350f87f",
+        "author": "inertia42"
+      },
+      "card": "formal/任务卡/M576.md",
+      "lines": 1745
     },
     {
       "id": "M577",
