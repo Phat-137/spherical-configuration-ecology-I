@@ -56,6 +56,20 @@ def plan(d):
 VEC3 = 'local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)'.encode()
 VEC3_SMUL = 'local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)\n\nset_option synthInstance.maxHeartbeats 100000 in\nlocal instance : ContinuousSMul ℝ ℝ³ := inferInstance'.encode()
 ADAPT = {
+    "AllS.Units.N_GI.N_minimizer_exists.N_continuous_energy": ("fede4ec678d3e1db843ed9572885c6afa89329bc1ceed36f898d63cfcafda224", [
+        ('  apply continuousOn_finset_sum\n  intro i _\n  apply continuousOn_finset_sum\n  intro j hj'.encode(), '  refine continuousOn_finsetSum _ (fun i _ => ?_)\n  refine continuousOn_finsetSum _ (fun j hj => ?_)'.encode()),
+    ]),
+    "AllS.Units.N_GI.N_continuous_annulus.N_cubic_exponential": ("9ca3a0eaec4ee734d7246cff7bd47b2357eef6d91eb74d96e496b14abea7f399", [
+        ('          have h := hm2 ht.le\n          rwa [hz2] at h)\n      have h := hm (by simp) hx hx'.encode(), '          exact hz2.ge.trans (hm2 (show (0 : ℝ) < t from ht).le))\n      have h := hm (by simp) hx hx'.encode()),
+        ('          have h := hm2 ht.le\n          rwa [hz2] at h)'.encode(), '          exact (hm2 (show t < (0 : ℝ) from ht).le).trans hz2.le)'.encode()),
+    ]),
+    "AllS.Units.N_AI.N_scalar_models.N_log_integrated_defect": ("2fed6745628f5dfef681b54328beac5dbb3581c31c5f7564584ee9a00097ecc5", [
+        ("    apply ContinuousOn.div (by fun_prop) (by fun_prop)\n    exact fun u hu => (hpos u hu).ne'".encode(), "    have hn : Continuous (fun u : ℝ => (finitePolynomial r).eval u) :=\n      fun u => ((finitePolynomial r).hasDerivAt u).continuousAt\n    have hdP : Continuous (fun u : ℝ => P.eval u) :=\n      fun u => (P.hasDerivAt u).continuousAt\n    exact hn.continuousOn.div hdP.continuousOn (fun u hu => (hpos u hu).ne')".encode()),
+    ]),
+    "ThomsonCompact.Floor.SoundMetric": ("963f558bd561478f32b4ac87b021f2e9388baed46e21a05ab7219980f43f3e4c", [
+        ('  obtain ⟨-, h2, h3⟩ := checkTotal_parts h'.encode(), '  have hparts := (checkTotal_parts (f := f) (n := n) h).2\n  have h2 := hparts.1\n  have h3 := hparts.2'.encode()),
+        ('/-- **Gap.**'.encode(), 'set_option maxRecDepth 4096 in\n/-- **Gap.**'.encode()),
+    ]),
     "Lean_Code.CycleEdgeSeparation": ("fbad40f652e81a1989dcd6c599637c8ee4c2e3d1b25d739c8c0051dc851fb1e5", [('cycleSeparationValue_joinedIn σ v c hv hc hcontact'.encode(), 'cycleSeparationValue_joinedIn σ v c hv hc hcontact (D := {z : ℝ³ | ‖z‖ = 1 ∧ z ∉ cycleArcTrace σ v})'.encode())]),
     "Lean_Code.SolidAngleDerivative": ("a71b94e75f4e4848215b2a47b7a02fe6f3042e17d7ab1090bf551873193568d7", [(VEC3, VEC3_SMUL)]),
     "Lean_Code.CycleSeparationValue": ("4b8274d8596e81a3907a0e964b52df22be2982d752b63a05cd5de0c01cee385f", [(VEC3, VEC3_SMUL)]),
