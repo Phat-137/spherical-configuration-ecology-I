@@ -88,5 +88,16 @@ with ThreadPoolExecutor(2) as pool:
 b.compile_modules(['SphereTasks.Composition']+['SphereProofs.'+k for k in db])
 src=accept.finish(db,False)
 assert src==P('formal/SphereChecks/FinishFull.lean.in').read_text()
+from link470 import link
+def compile_link(name,source):
+    rel=P(name.replace('.','/'))
+    path=rel.with_suffix('.lean')
+    out=cache/rel.with_suffix('.olean')
+    out.parent.mkdir(exist_ok=True,parents=True)
+    (b.HERE/path).parent.mkdir(exist_ok=True,parents=True)
+    (b.HERE/path).write_text(source)
+    print('Link',name)
+    b.run_lean(['-o',str(out),str(path)],b.environment())
+src=link(src,compile_link)
 accept.run(src,b.environment(),['Sphere.Delivered.finalMain','Sphere.Delivered.finalFull'])
 print('Verified finalMain and finalFull')
