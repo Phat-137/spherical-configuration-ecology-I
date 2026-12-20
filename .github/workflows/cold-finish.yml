@@ -42,6 +42,7 @@ jobs:
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
           python3 -B bootstrap.py
+      - run: python3 -B build_local.py SphereAudit SphereTasks.Composition SphereTasks.CubeDeficit SphereTasks.Batch733
       - run: python3 -Bu scripts/cold_finish.py
         working-directory: .
       - if: always()
