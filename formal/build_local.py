@@ -36,11 +36,17 @@ def compile_modules(names, env=None, force=False):
         for m in graph[mod]:visit(m)
     for mod in names:visit(mod)
     if {'SphereProofs.M637','SphereProofs.M638'} & graph.keys():
-        import seven
-        seven.install(CACHE,env,REQUIRED)
+        if os.getenv('COLD_REPLAY')=='1':
+            assert (CACHE/'ThomsonN7/Solution.olean').exists()
+        else:
+            import seven
+            seven.install(CACHE,env,REQUIRED)
     if {'SphereProofs.M593','SphereProofs.M594','SphereProofs.M595'} & graph.keys():
-        import eight
-        eight.install(CACHE)
+        if os.getenv('COLD_REPLAY')=='1':
+            assert (CACHE/'ThomsonCompact/Main/Final.olean').exists()
+        else:
+            import eight
+            eight.install(CACHE)
     order=TopologicalSorter(graph)
     order.prepare()
     def build(mod):
