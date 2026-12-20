@@ -1,0 +1,1131 @@
+{
+  "run": "50626779094",
+  "sha": "5a7c3d0cf54485609b3b57425a5830fe6bccb209",
+  "jobs": [
+    {
+      "id": 156216386932,
+      "name": "roots",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T12:44:22Z",
+      "completed_at": "2026-12-20T12:44:37Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216386932"
+    },
+    {
+      "id": 156216387203,
+      "name": "analytic_part (10)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T12:44:22Z",
+      "completed_at": "2026-12-20T12:44:39Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216387203"
+    },
+    {
+      "id": 156216387237,
+      "name": "analytic_part (17)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T12:44:33Z",
+      "completed_at": "2026-12-20T12:45:02Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216387237"
+    },
+    {
+      "id": 156216387245,
+      "name": "analytic_part (11)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T12:44:33Z",
+      "completed_at": "2026-12-20T12:45:01Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216387245"
+    },
+    {
+      "id": 156216387246,
+      "name": "analytic_part (14)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T12:44:23Z",
+      "completed_at": "2026-12-20T12:44:46Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216387246"
+    },
+    {
+      "id": 156216387273,
+      "name": "analytic_part (12)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T12:44:21Z",
+      "completed_at": "2026-12-20T12:44:36Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216387273"
+    },
+    {
+      "id": 156216387278,
+      "name": "analytic_part (2)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T12:44:22Z",
+      "completed_at": "2026-12-20T12:44:37Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216387278"
+    },
+    {
+      "id": 156216387287,
+      "name": "analytic_part (15)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T12:44:23Z",
+      "completed_at": "2026-12-20T12:44:42Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216387287"
+    },
+    {
+      "id": 156216387299,
+      "name": "analytic_part (16)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T12:44:23Z",
+      "completed_at": "2026-12-20T12:44:42Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216387299"
+    },
+    {
+      "id": 156216387318,
+      "name": "analytic_part (13)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T12:44:23Z",
+      "completed_at": "2026-12-20T12:44:46Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216387318"
+    },
+    {
+      "id": 156216387472,
+      "name": "analytic_part (7)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T12:44:22Z",
+      "completed_at": "2026-12-20T12:44:38Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216387472"
+    },
+    {
+      "id": 156216387477,
+      "name": "analytic_part (9)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T12:44:22Z",
+      "completed_at": "2026-12-20T12:44:44Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216387477"
+    },
+    {
+      "id": 156216387487,
+      "name": "analytic_part (4)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T12:44:22Z",
+      "completed_at": "2026-12-20T12:44:41Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216387487"
+    },
+    {
+      "id": 156216387499,
+      "name": "analytic_part (8)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T12:44:22Z",
+      "completed_at": "2026-12-20T12:44:48Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216387499"
+    },
+    {
+      "id": 156216387503,
+      "name": "analytic_part (6)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T12:44:21Z",
+      "completed_at": "2026-12-20T12:44:36Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216387503"
+    },
+    {
+      "id": 156216387541,
+      "name": "analytic_part (3)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T12:44:22Z",
+      "completed_at": "2026-12-20T12:44:38Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216387541"
+    },
+    {
+      "id": 156216387584,
+      "name": "analytic_part (5)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T12:44:22Z",
+      "completed_at": "2026-12-20T12:44:42Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216387584"
+    },
+    {
+      "id": 156216387655,
+      "name": "analytic_part (0)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T12:44:29Z",
+      "completed_at": "2026-12-20T12:44:45Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216387655"
+    },
+    {
+      "id": 156216387699,
+      "name": "analytic_part (1)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T12:44:21Z",
+      "completed_at": "2026-12-20T12:44:40Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216387699"
+    },
+    {
+      "id": 156216623294,
+      "name": "analysis",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-20T12:45:07Z",
+      "completed_at": "2026-12-20T12:48:49Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156216623294"
+    },
+    {
+      "id": 156217824057,
+      "name": "plan",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-20T12:48:50Z",
+      "completed_at": "2026-12-20T12:48:50Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156217824057"
+    },
+    {
+      "id": 156217824484,
+      "name": "wave0",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-20T12:48:50Z",
+      "completed_at": "2026-12-20T12:48:50Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156217824484"
+    },
+    {
+      "id": 156217824537,
+      "name": "export",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-20T12:48:50Z",
+      "completed_at": "2026-12-20T12:48:50Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156217824537"
+    },
+    {
+      "id": 156217824696,
+      "name": "seven",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-20T12:48:50Z",
+      "completed_at": "2026-12-20T12:48:50Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156217824696"
+    },
+    {
+      "id": 156217825037,
+      "name": "prerequisite",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-20T12:48:50Z",
+      "completed_at": "2026-12-20T12:48:50Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156217825037"
+    },
+    {
+      "id": 156217825148,
+      "name": "ordinary",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-20T12:48:50Z",
+      "completed_at": "2026-12-20T12:48:50Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156217825148"
+    },
+    {
+      "id": 156217825347,
+      "name": "fresh",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-20T12:48:50Z",
+      "completed_at": "2026-12-20T12:48:50Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156217825347"
+    },
+    {
+      "id": 156217825378,
+      "name": "wave1",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-20T12:48:50Z",
+      "completed_at": "2026-12-20T12:48:50Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156217825378"
+    },
+    {
+      "id": 156217826008,
+      "name": "wave2",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-20T12:48:50Z",
+      "completed_at": "2026-12-20T12:48:50Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156217826008"
+    },
+    {
+      "id": 156217826115,
+      "name": "wave3",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-20T12:48:50Z",
+      "completed_at": "2026-12-20T12:48:50Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156217826115"
+    },
+    {
+      "id": 156217826125,
+      "name": "merge",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-20T12:48:50Z",
+      "completed_at": "2026-12-20T12:48:50Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156217826125"
+    },
+    {
+      "id": 156217826440,
+      "name": "wave4",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-20T12:48:50Z",
+      "completed_at": "2026-12-20T12:48:50Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156217826440"
+    },
+    {
+      "id": 156217826543,
+      "name": "prepare",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-20T12:48:50Z",
+      "completed_at": "2026-12-20T12:48:50Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156217826543"
+    },
+    {
+      "id": 156217826740,
+      "name": "wave5",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-20T12:48:50Z",
+      "completed_at": "2026-12-20T12:48:50Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156217826740"
+    },
+    {
+      "id": 156217826751,
+      "name": "replay",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-20T12:48:50Z",
+      "completed_at": "2026-12-20T12:48:50Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156217826751"
+    },
+    {
+      "id": 156217827063,
+      "name": "summary",
+      "status": "in_progress",
+      "conclusion": null,
+      "started_at": "2026-12-20T12:48:56Z",
+      "completed_at": null,
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156217827063"
+    },
+    {
+      "id": 156217827194,
+      "name": "join",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-20T12:48:51Z",
+      "completed_at": "2026-12-20T12:48:50Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156217827194"
+    },
+    {
+      "id": 156217827391,
+      "name": "wave6",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-20T12:48:51Z",
+      "completed_at": "2026-12-20T12:48:50Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156217827391"
+    },
+    {
+      "id": 156217828634,
+      "name": "eight",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-20T12:48:51Z",
+      "completed_at": "2026-12-20T12:48:50Z",
+      "html_url": "https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50626779094/job/156217828634"
+    }
+  ],
+  "samples": {
+    "metrics-analytic_part-11-1": {
+      "start": 1797770684.9348984,
+      "first": {
+        "host_used": 1611395072,
+        "cgroup_current": 2397466624,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 59780141056,
+        "disk_free": 95196753920
+      },
+      "peak": {
+        "host_used": 1676853248,
+        "cgroup_current": 2611003392,
+        "disk_used": 59862593536
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 7,
+      "last": {
+        "host_used": 1544925184,
+        "cgroup_current": 2522853376,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 59852369920,
+        "disk_free": 95124525056
+      },
+      "end": 1797770696.9403553,
+      "minimum_free": 95114301440,
+      "peak_disk_growth": 82452480
+    },
+    "metrics-analytic_part-15-1": {
+      "start": 1797770670.9102948,
+      "first": {
+        "host_used": 1729826816,
+        "cgroup_current": 2389356544,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63454310400,
+        "disk_free": 91522584576
+      },
+      "peak": {
+        "host_used": 1729826816,
+        "cgroup_current": 2530881536,
+        "disk_used": 63490830336
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 4,
+      "last": {
+        "host_used": 1698631680,
+        "cgroup_current": 2465406976,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63490830336,
+        "disk_free": 91486064640
+      },
+      "end": 1797770676.9138682,
+      "minimum_free": 91486064640,
+      "peak_disk_growth": 36519936
+    },
+    "metrics-analysis-0-1": {
+      "start": 1797770714.7847586,
+      "first": {
+        "host_used": 1745911808,
+        "cgroup_current": 2393681920,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63443959808,
+        "disk_free": 91532935168
+      },
+      "peak": {
+        "host_used": 2210562048,
+        "cgroup_current": 15705911296,
+        "disk_used": 63443959808
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 106,
+      "last": {
+        "host_used": 1554419712,
+        "cgroup_current": 14955925504,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 58756198400,
+        "disk_free": 96220696576
+      },
+      "end": 1797770925.7091706,
+      "minimum_free": 91532935168,
+      "peak_disk_growth": 0
+    },
+    "metrics-analytic_part-5-1": {
+      "start": 1797770671.11294,
+      "first": {
+        "host_used": 1796050944,
+        "cgroup_current": 2385813504,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63437185024,
+        "disk_free": 91539709952
+      },
+      "peak": {
+        "host_used": 1796050944,
+        "cgroup_current": 2534916096,
+        "disk_used": 63470043136
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 4,
+      "last": {
+        "host_used": 1730699264,
+        "cgroup_current": 2460708864,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63470043136,
+        "disk_free": 91506851840
+      },
+      "end": 1797770677.1161008,
+      "minimum_free": 91506851840,
+      "peak_disk_growth": 32858112
+    },
+    "metrics-analytic_part-0-1": {
+      "start": 1797770675.636781,
+      "first": {
+        "host_used": 1791385600,
+        "cgroup_current": 2383872000,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63442358272,
+        "disk_free": 91534536704
+      },
+      "peak": {
+        "host_used": 1802559488,
+        "cgroup_current": 2547544064,
+        "disk_used": 63477370880
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 4,
+      "last": {
+        "host_used": 1741545472,
+        "cgroup_current": 2456911872,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63477370880,
+        "disk_free": 91499524096
+      },
+      "end": 1797770681.6704555,
+      "minimum_free": 91499524096,
+      "peak_disk_growth": 35012608
+    },
+    "metrics-analytic_part-6-1": {
+      "start": 1797770669.0116484,
+      "first": {
+        "host_used": 1716666368,
+        "cgroup_current": 2382127104,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63437193216,
+        "disk_free": 91539701760
+      },
+      "peak": {
+        "host_used": 1723736064,
+        "cgroup_current": 2513915904,
+        "disk_used": 63473664000
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 3,
+      "last": {
+        "host_used": 1722314752,
+        "cgroup_current": 2471317504,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63473664000,
+        "disk_free": 91503230976
+      },
+      "end": 1797770673.0133166,
+      "minimum_free": 91503230976,
+      "peak_disk_growth": 36470784
+    },
+    "metrics-analytic_part-14-1": {
+      "start": 1797770672.1802933,
+      "first": {
+        "host_used": 1673814016,
+        "cgroup_current": 2384003072,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63454294016,
+        "disk_free": 91522600960
+      },
+      "peak": {
+        "host_used": 1750597632,
+        "cgroup_current": 2612613120,
+        "disk_used": 63577628672
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 6,
+      "last": {
+        "host_used": 1614610432,
+        "cgroup_current": 2503147520,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63534788608,
+        "disk_free": 91442106368
+      },
+      "end": 1797770682.1860511,
+      "minimum_free": 91399266304,
+      "peak_disk_growth": 123334656
+    },
+    "metrics-analytic_part-4-1": {
+      "start": 1797770672.3654027,
+      "first": {
+        "host_used": 1759514624,
+        "cgroup_current": 2385993728,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63437119488,
+        "disk_free": 91539775488
+      },
+      "peak": {
+        "host_used": 1759514624,
+        "cgroup_current": 2554220544,
+        "disk_used": 63494844416
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 4,
+      "last": {
+        "host_used": 1628557312,
+        "cgroup_current": 2469818368,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63476076544,
+        "disk_free": 91500818432
+      },
+      "end": 1797770678.3686562,
+      "minimum_free": 91482050560,
+      "peak_disk_growth": 57724928
+    },
+    "metrics-analytic_part-1-1": {
+      "start": 1797770671.1868024,
+      "first": {
+        "host_used": 1767198720,
+        "cgroup_current": 2385510400,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63437180928,
+        "disk_free": 91539714048
+      },
+      "peak": {
+        "host_used": 1784115200,
+        "cgroup_current": 2557710336,
+        "disk_used": 63476736000
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 4,
+      "last": {
+        "host_used": 1740681216,
+        "cgroup_current": 2465611776,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63476736000,
+        "disk_free": 91500158976
+      },
+      "end": 1797770677.1896021,
+      "minimum_free": 91500158976,
+      "peak_disk_growth": 39555072
+    },
+    "metrics-analytic_part-10-1": {
+      "start": 1797770671.337271,
+      "first": {
+        "host_used": 1666658304,
+        "cgroup_current": 2392702976,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63437082624,
+        "disk_free": 91539812352
+      },
+      "peak": {
+        "host_used": 1713692672,
+        "cgroup_current": 2522988544,
+        "disk_used": 63473111040
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 3,
+      "last": {
+        "host_used": 1713692672,
+        "cgroup_current": 2479243264,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63473111040,
+        "disk_free": 91503783936
+      },
+      "end": 1797770675.3394985,
+      "minimum_free": 91503783936,
+      "peak_disk_growth": 36028416
+    },
+    "metrics-analytic_part-2-1": {
+      "start": 1797770670.0378256,
+      "first": {
+        "host_used": 1708859392,
+        "cgroup_current": 2380787712,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63437082624,
+        "disk_free": 91539812352
+      },
+      "peak": {
+        "host_used": 1820897280,
+        "cgroup_current": 2508345344,
+        "disk_used": 63478628352
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 3,
+      "last": {
+        "host_used": 1790689280,
+        "cgroup_current": 2463129600,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63478628352,
+        "disk_free": 91498266624
+      },
+      "end": 1797770674.0402412,
+      "minimum_free": 91498266624,
+      "peak_disk_growth": 41545728
+    },
+    "metrics-analytic_part-7-1": {
+      "start": 1797770670.943872,
+      "first": {
+        "host_used": 1623597056,
+        "cgroup_current": 2379304960,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63437189120,
+        "disk_free": 91539705856
+      },
+      "peak": {
+        "host_used": 1717460992,
+        "cgroup_current": 2518626304,
+        "disk_used": 63480311808
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 3,
+      "last": {
+        "host_used": 1716559872,
+        "cgroup_current": 2461163520,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63480311808,
+        "disk_free": 91496583168
+      },
+      "end": 1797770674.9463668,
+      "minimum_free": 91496583168,
+      "peak_disk_growth": 43122688
+    },
+    "metrics-analytic_part-13-1": {
+      "start": 1797770672.3639076,
+      "first": {
+        "host_used": 1658638336,
+        "cgroup_current": 2389913600,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63437168640,
+        "disk_free": 91539726336
+      },
+      "peak": {
+        "host_used": 1703014400,
+        "cgroup_current": 2571542528,
+        "disk_used": 63478681600
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 6,
+      "last": {
+        "host_used": 1599438848,
+        "cgroup_current": 2476429312,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63478681600,
+        "disk_free": 91498213376
+      },
+      "end": 1797770682.3689597,
+      "minimum_free": 91498213376,
+      "peak_disk_growth": 41512960
+    },
+    "metrics-analytic_part-16-1": {
+      "start": 1797770670.9639204,
+      "first": {
+        "host_used": 1652248576,
+        "cgroup_current": 2397298688,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63443681280,
+        "disk_free": 91533213696
+      },
+      "peak": {
+        "host_used": 1729822720,
+        "cgroup_current": 2544644096,
+        "disk_used": 63475355648
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 4,
+      "last": {
+        "host_used": 1709645824,
+        "cgroup_current": 2453610496,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63475355648,
+        "disk_free": 91501539328
+      },
+      "end": 1797770676.9673595,
+      "minimum_free": 91501539328,
+      "peak_disk_growth": 31674368
+    },
+    "metrics-analytic_part-3-1": {
+      "start": 1797770669.874322,
+      "first": {
+        "host_used": 1718894592,
+        "cgroup_current": 2380247040,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63437189120,
+        "disk_free": 91539705856
+      },
+      "peak": {
+        "host_used": 1784852480,
+        "cgroup_current": 2520776704,
+        "disk_used": 63477641216
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 3,
+      "last": {
+        "host_used": 1784852480,
+        "cgroup_current": 2476404736,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63477641216,
+        "disk_free": 91499253760
+      },
+      "end": 1797770673.8766868,
+      "minimum_free": 91499253760,
+      "peak_disk_growth": 40452096
+    },
+    "metrics-analytic_part-17-1": {
+      "start": 1797770684.1752708,
+      "first": {
+        "host_used": 1655803904,
+        "cgroup_current": 2395688960,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 59780128768,
+        "disk_free": 95196766208
+      },
+      "peak": {
+        "host_used": 1655803904,
+        "cgroup_current": 2598576128,
+        "disk_used": 59825569792
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 8,
+      "last": {
+        "host_used": 1475788800,
+        "cgroup_current": 2496155648,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 59825569792,
+        "disk_free": 95151325184
+      },
+      "end": 1797770698.1814542,
+      "minimum_free": 95151325184,
+      "peak_disk_growth": 45441024
+    },
+    "metrics-analytic_part-9-1": {
+      "start": 1797770673.1847186,
+      "first": {
+        "host_used": 1642987520,
+        "cgroup_current": 2387722240,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63437176832,
+        "disk_free": 91539718144
+      },
+      "peak": {
+        "host_used": 1687699456,
+        "cgroup_current": 2530308096,
+        "disk_used": 63467085824
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 4,
+      "last": {
+        "host_used": 1681989632,
+        "cgroup_current": 2459295744,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63467085824,
+        "disk_free": 91509809152
+      },
+      "end": 1797770679.1877608,
+      "minimum_free": 91509809152,
+      "peak_disk_growth": 29908992
+    },
+    "metrics-roots-0-1": {
+      "start": 1797770670.9552963,
+      "first": {
+        "host_used": 1686577152,
+        "cgroup_current": 2418741248,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63437107200,
+        "disk_free": 91539787776
+      },
+      "peak": {
+        "host_used": 1686577152,
+        "cgroup_current": 2516668416,
+        "disk_used": 63443120128
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 3,
+      "last": {
+        "host_used": 1662550016,
+        "cgroup_current": 2472259584,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63443120128,
+        "disk_free": 91533774848
+      },
+      "end": 1797770674.9571779,
+      "minimum_free": 91533774848,
+      "peak_disk_growth": 6012928
+    },
+    "metrics-analytic_part-8-1": {
+      "start": 1797770670.9317605,
+      "first": {
+        "host_used": 1783279616,
+        "cgroup_current": 2384642048,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63442374656,
+        "disk_free": 91534520320
+      },
+      "peak": {
+        "host_used": 1853202432,
+        "cgroup_current": 2733625344,
+        "disk_used": 63658909696
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 8,
+      "last": {
+        "host_used": 1730244608,
+        "cgroup_current": 2647883776,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63658909696,
+        "disk_free": 91317985280
+      },
+      "end": 1797770685.0062313,
+      "minimum_free": 91317985280,
+      "peak_disk_growth": 216535040
+    },
+    "metrics-analytic_part-12-1": {
+      "start": 1797770668.9029152,
+      "first": {
+        "host_used": 1672990720,
+        "cgroup_current": 2384822272,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63437094912,
+        "disk_free": 91539800064
+      },
+      "peak": {
+        "host_used": 1783914496,
+        "cgroup_current": 2552467456,
+        "disk_used": 63469551616
+      },
+      "delta": {
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0
+      },
+      "samples": 3,
+      "last": {
+        "host_used": 1783914496,
+        "cgroup_current": 2483531776,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "host_oom_kill": 0,
+        "disk_used": 63469551616,
+        "disk_free": 91507343360
+      },
+      "end": 1797770672.9047937,
+      "minimum_free": 91507343360,
+      "peak_disk_growth": 32456704
+    }
+  },
+  "peak_bytes": {
+    "host_used": 2210562048,
+    "cgroup_current": 15705911296,
+    "disk_used": 63658909696,
+    "disk_growth": 216535040
+  },
+  "events": {
+    "oom": 0,
+    "oom_group_kill": 0,
+    "host_oom_kill": 0,
+    "oom_kill": 0
+  }
+}
