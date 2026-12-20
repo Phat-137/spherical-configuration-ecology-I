@@ -82,7 +82,7 @@ const make=(tag,text,parent)=>{let n=document.createElement(tag);n.textContent=t
 const link=(label,url,parent)=>{let a=make('a',label,parent);a.href=url;return a};
 const repo='https://github.com/Phat-137/spherical-configuration-ecology-I',root=repo+'/blob/main/';
 const nav=$('links');
-link('最终验收','https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/'+sys.argv[2],nav).className='cta';
+link('最终验收','https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50613080224',nav).className='cta';
 link('论文全文',root+'论文全文/七点与八点球面完全单调能量的全局实现与几何分类.md',nav);
 link('GitHub 仓库',repo,nav);
 link('超理论坛','https://chaoli.club/',nav);
