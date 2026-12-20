@@ -27,15 +27,6 @@ jobs:
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
           python3 -B bootstrap.py
-      - name: Use transparent compression for the combined Lean cache
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y btrfs-progs
-          truncate -s 200G "$RUNNER_TEMP/cache.btrfs"
-          mkfs.btrfs -q "$RUNNER_TEMP/cache.btrfs"
-          mkdir -p .crowd-cache
-          sudo mount -o loop,compress-force=zstd:3 "$RUNNER_TEMP/cache.btrfs" .crowd-cache
-          sudo chown "$USER" .crowd-cache
       - run: python3 -Bu scripts/finish470.py
         working-directory: .
         env:

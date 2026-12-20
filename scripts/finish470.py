@@ -29,7 +29,10 @@ def regular():
     required=ci.sources([ci.proof(k) for k in db])
     missing={f for f in required if f.startswith(ci.PROOFS) and f not in idx}
     print('Uncached:',sorted(missing))
-    assert all(f.split('/')[2].split('.')[0] in (accept.BUILT|{'M593','M594','M595'}|{'M'+k for k in locks}) for f in missing)
+    light={'M146','M347','M632','M881','M882','M883'}
+    for k in light:
+        assert ci.digest(P(ci.proof(k)))==ci.load(P('registry/accepted.json'))[k]['digest']
+    assert all(f.split('/')[2].split('.')[0] in (accept.BUILT|light|{'M593','M594','M595'}|{'M'+k for k in locks}) for f in missing)
     groups={}
     for f in required & idx.keys():
         name,entry=idx[f]
