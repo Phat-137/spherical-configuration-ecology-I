@@ -23,8 +23,16 @@ def restore(k,which):
                 assert proc.wait()==0
     print(k,which,'free GiB',shutil.disk_usage('.').free>>30)
 
+import sys
+from verification_modes import boundary, groups, conditional
+mode=sys.argv[1] if len(sys.argv)>1 else 'full'
+assert mode in ('full','analytic',*groups)
+all_db=accept.parse()[0]
+selected=set(all_db) if mode=='full' else set(all_db)-boundary if mode=='analytic' else set(groups[mode])
+print(mode,len(selected),'tasks')
+
 def regular():
-    db=accept.parse()[0]
+    db={k:v for k,v in all_db.items() if k in selected}
     idx=ci.receipt_index()
     required=ci.sources([ci.proof(k) for k in db])
     missing={f for f in required if f.startswith(ci.PROOFS) and f not in idx}
@@ -70,7 +78,7 @@ def regular():
         for i,_ in enumerate(pool.map(group,groups.items())):
             if i%30==0:print('Reviewed archives',i+1,len(groups))
     b.REQUIRED.update(f[7:-5].replace('/','.') for f in required & idx.keys())
-    seven.fetch()
+    if selected & {'M637','M638'}:seven.fetch()
     return db
 
 def four(k):
@@ -83,10 +91,19 @@ def four(k):
 
 with ThreadPoolExecutor(2) as pool:
     job=pool.submit(regular)
-    for n in ['714','712','733','715']:four(n)
+    for n in ['714','712','733','715']:
+        if 'M'+n in selected:four(n)
     db=job.result()
+if mode in groups:
+    for k in sorted(selected):
+        if k[1:] in locks:continue  # four() already checked this gate
+        b.compile_modules(['SphereProofs.'+k])
+        accept.run(P('formal/SphereChecks/'+k+'.lean').read_text(),b.environment(),['Sphere.Proofs.verified'+k])
+        print('Accepted',k)
+    print('Verified numerical group',mode,sorted(selected))
+    sys.exit(0)
 b.compile_modules(['SphereTasks.Composition']+['SphereProofs.'+k for k in db])
-src=accept.finish(db,False)
+src=accept.finish(all_db,False)
 assert src==P('formal/SphereChecks/FinishFull.lean.in').read_text()
 from link470 import link
 def compile_link(name,source):
@@ -98,6 +115,13 @@ def compile_link(name,source):
     (b.HERE/path).write_text(source)
     print('Link',name)
     b.run_lean(['-o',str(out),str(path)],b.environment())
+if mode=='analytic':
+    src=conditional(src)
+    assert src==P('formal/SphereChecks/Analytic.lean.in').read_text()
+    src=link(src,compile_link,analytic=True)
+    accept.run(src,b.environment(),['Sphere.Conditional.finalMain','Sphere.Conditional.finalFull'])
+    print('Verified conditional results only')
+    sys.exit(0)
 src=link(src,compile_link)
 accept.run(src,b.environment(),['Sphere.Delivered.finalMain','Sphere.Delivered.finalFull'])
 print('Verified finalMain and finalFull')

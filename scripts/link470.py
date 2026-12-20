@@ -1,7 +1,7 @@
 from pathlib import Path
 import re
 
-def link(src, build):
+def link(src, build, analytic=False):
     root = Path('formal')
     pattern = r'(?m)^import (Sphere(?:Work|Proofs)\.[\w.]+)'
     def read(m):
@@ -12,10 +12,12 @@ def link(src, build):
             shared.add(m)
             for dep in re.findall(pattern,read(m)):
                 collect(dep)
-    collect('SphereProofs.M528')
+    if not analytic:collect('SphereProofs.M528')
     copies = {f'SphereProofs.M{k}' for k in (101,102,110,129,130,501,517,531)}
+    if analytic:copies.clear()
     memo = {}
     def route(m):
+        if analytic and not m.startswith(('SphereWork.M452.', 'SphereProofs.M452')):return m
         if m in memo:return memo[m]
         if m in copies:return 'SphereProofs.M528'
         if m=='SphereWork.M452.SmoothSeries':return 'Mathlib.Analysis.Calculus.SmoothSeries'
