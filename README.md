@@ -26,6 +26,8 @@
 
 ## 构建与验收
 
+[从源码重放全部项目证明](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/workflows/cold.yml) 先验解析推导，再自动启动数值证书。七点与八点证明的[原始仓库和兼容性说明](formal/internal/README.md)随源码收录。此流程耗时较长，资源报告见运行摘要。
+
 需要 Git、Python 3.10 以上和可使用 `lean`、`lake` 的 [Lean 安装环境](https://lean-lang.org/install/)。本地与 GitHub Actions 统一使用 **Lean 4.36.0**，版本由 [lean-toolchain](formal/lean-toolchain) 固定。Mathlib 依赖由 [lake-manifest.json](formal/lake-manifest.json) 锁定。首次准备需要联网，正常使用不要求特定盘符、不更新锁文件。
 
 ```sh

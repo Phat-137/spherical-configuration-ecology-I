@@ -63,10 +63,14 @@ python scripts/plan_batches.py --runners 20 --minutes 300 > lanes.json
 [排程脚本](scripts/plan_batches.py) 读取[各批秒数](scripts/batch_seconds.json)，数组下标就是原批号。输出中的 `batches` 列出任务号和批号。命令只生成计划，不触发计算。按原耗时，20 台可分 40 组，最重一组约 265 分钟。两轮按每轮最慢一组估算约 8 小时 40 分，实测原批次窗口为 9 小时 41 分。18 台约 9 小时 39 分，16 台约 10 小时 54 分。估计不含公共输入、汇总及其他项目占用的队列时间。上述方案供重新生成证书时使用，日常归档复核无须安排这 227 批。
 
 
-## 数值证明从源码重放
+## 全部项目证明从源码重放
 
-先单独通过上面的 `analytic`，再手动启动 [Cold numerical replay](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/workflows/cold.yml)。选择同一提交。此操作会消耗大量 Runner 机时。它与归档复核中的 `numeric` 分开。
+在 [Cold numerical replay](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/workflows/cold.yml) 选择 main，点击 **Run workflow**。此流程只手动启动，和复用旧归档的三种模式分开。它仍会安装锁定的 Lean 4.36、Mathlib 及构建工具，不需要从其他证明仓库取得代码或已编译定理。
 
-- M712、M714 重新导出固定树中的比较，分 54 片验证算术、8 片验证几何。M715、M733 直接从当前见证生成证明。四项的 227 批按历史秒数排入 40 组，每台串行处理组内批次，最后分别核验四条定理。
-- 另 47 项按 Lean 导入关系分配，19 个较大的任务先验证独立分支。各任务使用原验收文件核对声明及公理。七点外部解从固定源码构建，八点外部库沿用固定摘要的上游产物，重编本仓库的三条接入证明。
-- 只统计这次运行中新生成的项目证明。工具链、Mathlib 和固定见证作为输入。上表历史估计仅适用于四项的 227 批，不包含前置验证、另 47 项和作业排队。该工作流核验数值接口，不自动触发旧归档的全文组装。
+七点证明取自 [huwngtran/thomson-n7-lean](https://github.com/huwngtran/thomson-n7-lean)，八点证明取自 [lukasliehr/Energy-Minimization-8-Points](https://github.com/lukasliehr/Energy-Minimization-8-Points)。两项工作均为学术研究收录，以便本项目独立验证时无需外部证明。针对 Lean 4.36 做了兼容性修改，并对部分证明进行了优化。[原始提交、作者归属、源码包与适配说明](formal/internal/README.md)。
+
+1. 解析证明分 18 组从源码编译。八点的根和区间覆盖同时编译，原有 M593–M595 三个前提换成 30 个有限区间的共同命题和指数不小于 97 的尾区间命题。检查条件主定理、全文定理和传递公理。
+2. 解析通过后，七点库仑势从单文件重建。八点全指数证明按导入关系经过 7 轮、79 组，重新核验全局最优性及接入定理。数值任务先验证各自的独立分支，再汇总。M712、M714 另有 54 片算术和 8 片几何前置证明。M715、M733 从固定见证生成。四项 227 批的估时只覆盖上述任务中的一个阶段。
+3. 运行结束后看 Summary 和 performance 附件。每个作业在检出代码后约每两秒记录主机使用内存、当前 cgroup 内存、工作盘用量和可用空间，并比较 OOM 与 OOM kill 计数。主机数值含系统进程，磁盘增量以检出后的第一次采样为起点。异常关机可能没有报告。汇总保留作业起止时间、结论和原始计数，并写入独立的 `benchmarks/运行号-尝试号` 分支。不要将各机峰值求和作为单机内存需求。
+
+4. 全部成功后由 [Link fresh proofs](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/workflows/cold-finish.yml) 读取该次重放的产物，核对无条件主定理、全文类型及传递公理。连接阶段的资源记录保存在该次连接作业的附件中。
