@@ -1,5 +1,11 @@
 name: Cold numerical replay
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      resume:
+        description: Restore the 19 cold source jobs from 50624676233 after the path fix
+        type: boolean
+        default: false
 permissions:
   actions: read
   contents: read
@@ -438,8 +444,16 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 ../scripts/monitor.py start
-      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
-      - name: Install pinned Lean
+      - if: inputs.resume
+        run: |
+          git fetch --no-tags --depth=1 https://github.com/Phat-137/spherical-configuration-ecology-I.git f0f6f892a58959d8dc50749b0b6927a08aef6da6
+          git diff --exit-code FETCH_HEAD HEAD -- .
+          gh run download 50624676233 -n 'roots' -D .
+          test -s 'roots.tar'
+      - if: ${{ !inputs.resume }}
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - if: ${{ !inputs.resume }}
+        name: Install pinned Lean
         run: |
           mkdir -p "$RUNNER_TEMP/lean"
           curl -fsSL --retry 8 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
@@ -449,7 +463,8 @@ jobs:
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
           python3 -B bootstrap.py
-      - run: python3 -Bu internal_build.py roots
+      - if: ${{ !inputs.resume }}
+        run: python3 -Bu internal_build.py roots
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: roots
@@ -477,8 +492,16 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 ../scripts/monitor.py start
-      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
-      - name: Install pinned Lean
+      - if: inputs.resume
+        run: |
+          git fetch --no-tags --depth=1 https://github.com/Phat-137/spherical-configuration-ecology-I.git f0f6f892a58959d8dc50749b0b6927a08aef6da6
+          git diff --exit-code FETCH_HEAD HEAD -- .
+          gh run download 50624676233 -n 'part-${{ matrix.id }}' -D .
+          test -s 'part-${{ matrix.id }}.tar.gz'
+      - if: ${{ !inputs.resume }}
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - if: ${{ !inputs.resume }}
+        name: Install pinned Lean
         run: |
           mkdir -p "$RUNNER_TEMP/lean"
           curl -fsSL --retry 8 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
@@ -488,7 +511,8 @@ jobs:
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
           python3 -B bootstrap.py
-      - run: python3 -Bu replay_internal.py part ${{ matrix.id }}
+      - if: ${{ !inputs.resume }}
+        run: python3 -Bu replay_internal.py part ${{ matrix.id }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: part-${{ matrix.id }}

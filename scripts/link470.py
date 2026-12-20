@@ -2,7 +2,7 @@ from pathlib import Path
 import re
 
 def link(src, build, analytic=False):
-    root = Path('formal')
+    root = Path(__file__).resolve().parents[1]/'formal'
     pattern = r'(?m)^import (Sphere(?:Work|Proofs)\.[\w.]+)'
     def read(m):
         return (root/(m.replace('.', '/')+'.lean')).read_text(encoding='utf-8-sig')
