@@ -1,0 +1,51 @@
+# 独立验证七点与八点分类
+
+在 [Independent Lean verification](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/workflows/finish470.yml) 点击 **Run workflow**，选择 main 和下表中的一个模式。工作流只接受手动触发。使用 Lean 4.36.0 和仓库锁定的 Mathlib。
+
+| 目的 | mode | 查看日志 |
+|---|---|---|
+| 暂时接受数值结论，检查论文推理 | `analytic` | `Sphere.Conditional.finalMain`、`finalFull` 都以 `Certificates` 为前提 |
+| 独立检查各项数值及外部结果的接口 | `numeric` | 12 个并行组，逐项检查 51 条 `verifiedM…` 的类型和传递公理 |
+| 检查无条件结论 | `full` | `Sphere.Delivered.finalMain` 和 `finalFull` 均无证书前提 |
+
+任选一项即可。维护时可选 `all` 并行检查三个入口，最多 14 台 Runner。各入口直接读取同一批已验收归档，彼此不必等待。只想核对最终结论时选 `full` 即可。矩阵中一组失败不会取消其余组，修复网络等临时问题后可用 **Re-run failed jobs**。
+
+## 先看数学接口
+
+[接口表](NUMERICAL.md) 列出每条命题、直接前提、程序位置和 Lean 原式。[解析模板](formal/SphereChecks/Analytic.lean.in) 把这些证明作为一个命题结构传入，余下 419 项按原来的依赖关系组装。比如 M714 的字段是 `M711 → M714`。只有得到 M711 后才能使用这个排除结论。解析验证不导入四项大型证书的 Final 模块，也不装载七点和八点外部证明库。
+
+51 项中有 46 项登记为大数值任务。M528、M529 的辅助文件内嵌了临界指数等数值论证。M593–M595 依赖八点外部库。这五项也作为整体传入，读者采用解析入口时要一并接受它们。题内区间包围、变分和几何推导仍由原定理负责。解析入口不要求读者接受整个主定理，也没有引入新的 Lean 公理。
+
+[完整模板](formal/SphereChecks/FinishFull.lean.in) 在相同位置直接填入已证明的定理。组装脚本共用同名辅助引理，并从 Mathlib 导入光滑级数定理。最后核对
+
+```lean
+Sphere.Delivered.finalMain : Theorem11 ∧ Theorem12 ∧ Theorem13 ∧ dimH R8nontrivial = 7
+Sphere.Delivered.finalFull : Results
+```
+
+两次 `#print axioms` 只允许 `propext`、`Classical.choice` 和 `Quot.sound`。条件入口中的假设属于参数，单看公理列表不能判断是否无条件，须同时看类型。
+
+## 归档复核的范围
+
+本轮复核信任已验收的 Lean 编译产物。工作流按源码、工具链、接口和归档摘要恢复模块，四项大证书使用[固定归档](formal/four-lock.json)，再由 Lean 检查连接证明。缺少大证书归档会停止，不会自动改为重算。普通组按辅助模块数量分配，四项大证书各占一台，七点和八点外部库分别归组。单机 Lean 使用 `-j4`。
+
+在原仓库运行需要 Actions 读取权限。fork 不继承原仓库的 Actions 归档。第三方可直接查看公开运行记录，或在取得对应归档后复核。归档过期或无权访问时需要另行取得可信副本。即使 `full` 成功，也不代表从源码重新执行了每一批算术。简单抽查可先打开接口表中的程序，核对参数域、端点和目标不等式，再对照逐题 Lean 验收文件。
+
+## 从头复算时怎样排队
+
+以下数据来自四次成功运行。计时从每个 batch 作业启动到完成，包含环境准备和产物上传。最后一列包含 prepare、排队和 join，四项同时运行，不能相加。
+
+| 任务 | 批次 | 单批中位数 | 最慢一批 | 合计 Runner 分钟 | 首尾跨度 |
+|---|---:|---:|---:|---:|---:|
+| [M712](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50549673878) |72|101.5 分|137.1 分|7399|9 小时 49 分|
+| [M714](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50549673857) |18|15.4 分|20.8 分|286|3 小时 04 分|
+| [M715](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50549826824) |54|25.9 分|35.8 分|1427|6 小时 27 分|
+| [M733](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50549826837) |83|14.2 分|22.5 分|1240|7 小时 57 分|
+
+M712 占总机时约 71%。同样的 20 台 Runner，按任务平均分配会使 M712 最后独自占用队列。应先准备四份公共输入，把耗时最长的批次依次分给当前负载最轻的一组，用短批补足空档。同机逐批运行，每批独立保存，某项的全部批次到齐后即可汇总。
+
+```sh
+python scripts/plan_batches.py --runners 20 --minutes 300 > lanes.json
+```
+
+[排程脚本](scripts/plan_batches.py) 读取[各批秒数](scripts/batch_seconds.json)，数组下标就是原批号。输出中的 `batches` 列出任务号和批号。命令只生成计划，不触发计算。按原耗时，20 台可分 40 组，最重一组约 265 分钟。两轮按每轮最慢一组估算约 8 小时 40 分，实测原批次窗口为 9 小时 41 分。18 台约 9 小时 39 分，16 台约 10 小时 54 分。估计不含公共输入、汇总及其他项目占用的队列时间。上述方案供重新生成证书时使用，日常归档复核无须安排这 227 批。

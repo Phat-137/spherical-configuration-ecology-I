@@ -61,9 +61,17 @@ Linux 下可用 `python3`。M885 是已有的独立验收示例。日常开发�
 | 更新说明、认领登记或进度页 | 检查题面、任务卡、登记与页面数据的一致性，跳过 Lean。 |
 | 修改公共 Lean 接口 | 按实际导入关系复核受影响的证明。工具链或依赖锁变更可能影响全部任务。 |
 
-需要从源码独立复核时，打开 [Verify Lean submissions](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/workflows/verify.yml)，选择 **Run workflow → main → full**。该模式从空的工程缓存验收所有已有证明，检查条件组合和专项结果，可能耗时较长。本地可在仓库根目录运行 `python -X utf8 -B scripts/check_submission.py --regress` 检查已有证明和条件组合。
+打开 [独立验证工作流](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/workflows/finish470.yml)，选择 **Run workflow → main**。三个入口共用已验收的编译归档，均只手动触发。
 
-最终组装另选 `finish-main` 或 `finish-all`。它们只在所需任务齐全时恢复已核对的编译产物，再核验组合定理和传递公理。缺件时停止并列出缺失项。维护者可按[归档与组装说明](MAINTAINERS.md#归档与组装)处理。全量复核通过本身不等于最终定理已闭合。
+| 模式 | 核验内容 |
+|---|---|
+| `analytic` | 将 51 条接口作为前提，核验其余 419 项如何推出主定理与全文 |
+| `numeric` | 分 12 组核对 46 项大数值定理、2 项混合证明及 3 项外部结果 |
+| `full` | 导入实际证明，核对无条件主定理、全文及传递公理 |
+
+[独立验证指南与并行耗时](VERIFICATION.md) · [数值命题、程序与 Lean 对照](NUMERICAL.md)
+
+这些入口不重新计算大型证书。需要核对浮点程序时，可先读数值命题对照，再用 `analytic` 检查其余推理。
 
 ### 大数值任务并行验收
 
