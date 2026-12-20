@@ -4,6 +4,6 @@ import SphereWork.M636.ReplayMaterialize
 namespace Sphere.Work.M636.Batched
 set_option maxRecDepth 20000
 set_option maxHeartbeats 0
-m636_materialize "0111001011011"
-m636_materialize "011100001100"
+m636_materialize "0111001011011" "bbbbbttbttbbttbttbbbttbttbbttbttbbbbttbttbbttbttbbbttbttbbttbtt"
+m636_materialize "011100001100" "bbbtbbttbttbtbbttbttbbtbbttbttbtbbttbtt"
 end Sphere.Work.M636.Batched

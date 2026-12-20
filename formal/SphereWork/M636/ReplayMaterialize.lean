@@ -100,12 +100,12 @@ private def emitTable (name : Name) (tab : V8) : TermElabM Expr := do
     safety := DefinitionSafety.safe }
   return mkConst name
 
-private def leafProof (ns : Name) (path : String) (bv : QBox) (dv : T8) (b a d : Expr) :
+private def leafProof (ns : Name) (path : String) (bv : QBox) (tag : Char) (b a d : Expr) :
     TermElabM Expr := do
-  if sortedCut bv then
+  if tag == 's' then
     let h ← Meta.mkDecideProof (boolTrue (mkApp (mkConst ``sortedCut) b))
     return mkAppN (mkConst ``fastDirect_sorted) #[b,a,d,h]
-  if determinantCut dv then
+  if tag == 'd' then
     let h ← Meta.mkDecideProof (boolTrue (mkApp (mkConst ``determinantCut) d))
     return mkAppN (mkConst ``fastDirect_det) #[b,a,d,h]
   let tx ← emitTable (ns ++ (sym "tx" path).getId) (intTangentTable bv.x)
@@ -125,13 +125,13 @@ private def leafProof (ns : Name) (path : String) (bv : QBox) (dv : T8) (b a d :
   let comp ← Meta.mkDecideProof (boolTrue (mkAppN (mkConst ``intTangentCompare) #[tx,ty,tz,a]))
   return mkAppN (mkConst ``fastDirect_tables) #[b,a,d,tx,ty,tz,hx,hy,hz,ex,ey,ez,comp]
 
-private def emitLeaf (fuel depth : ℕ) (path : String) (bv : QBox) (dv : T8) : CommandElabM Unit := do
+private def emitLeaf (fuel depth : ℕ) (path : String) (bv : QBox) (tag : Char) : CommandElabM Unit := do
   let ns ← getCurrNamespace
   let b := staticConst ns "b" path
   let a := staticConst ns "a" path
   let d := staticConst ns "d" path
   liftTermElabM do
-    let cut ← leafProof ns path bv dv b a d
+    let cut ← leafProof ns path bv tag b a d
     let proof := mkAppN (mkConst ``checkFast_leaf) #[mkNatLit fuel,mkNatLit depth,b,a,d,cut]
     checkedDecl (ns ++ (sym "p" path).getId) (replayProp fuel depth b a d) proof
 
@@ -188,19 +188,32 @@ private def emitData (path : String) (b : QBox) (a d : T8) : CommandElabM Unit :
   emitTensor aa a
   emitTensor dd d
 
-private def emit : (fuel depth : ℕ) → String → QBox → T8 → T8 → CommandElabM Unit
-  | 0, depth, path, b, a, d => do
+/-- Prefix code from scripts/m636_fixed.py. The kernel checks exactly the
+specified leaf reason. A fork must supply proofs for both children. -/
+private def emit : (fuel depth : ℕ) → String → QBox → T8 → T8 → List Char →
+    CommandElabM (List Char)
+  | _, _, _, _, _, _, [] => throwError "Truncated M636 certificate"
+  | 0, depth, path, b, a, d, tag :: rest => do
+    unless tag == 's' || tag == 'd' || tag == 't' do
+      throwError "Expected leaf at maximum depth"
     emitData path b a d
-    emitLeaf 0 depth path b d
-  | fuel+1, depth, path, b, a, d => do
+    emitLeaf 0 depth path b tag
+    return rest
+  | fuel+1, depth, path, b, a, d, tag :: rest => do
     emitData path b a d
-    if fastDirect b a d then
-      emitLeaf (fuel+1) depth path b d
-    else
+    if tag == 'b' then
       let k := depth%3
-      emit fuel (depth+1) (path ++ "0") (halfBox k false b) (halfTensor7 k false a) (halfTensor7 k false d)
-      emit fuel (depth+1) (path ++ "1") (halfBox k true b) (halfTensor7 k true a) (halfTensor7 k true d)
+      let more ← emit fuel (depth+1) (path ++ "0") (halfBox k false b)
+        (halfTensor7 k false a) (halfTensor7 k false d) rest
+      let tail ← emit fuel (depth+1) (path ++ "1") (halfBox k true b)
+        (halfTensor7 k true a) (halfTensor7 k true d) more
       emitJoin fuel depth path
+      return tail
+    else
+      unless tag == 's' || tag == 'd' || tag == 't' do
+        throwError "Unknown M636 leaf reason"
+      emitLeaf (fuel+1) depth path b tag
+      return rest
 
 private def fromPath (path : String) : Nat × QBox × T8 × T8 :=
   path.toList.foldl (fun (n,b,a,d) c =>
@@ -209,12 +222,14 @@ private def fromPath (path : String) : Nat × QBox × T8 × T8 :=
     (n+1, halfBox k r b, halfTensor7 k r a, halfTensor7 k r d)) (0,initialBox,initialA,initialD)
 
 /-- The supplied path selects a depth in the finite certificate tree. -/
-elab "m636_materialize " path:str : command => do
+elab "m636_materialize " path:str code:str : command => do
   let s := path.getString
   unless s.toList.all (fun c => c == '0' || c == '1') do
     throwError "Subdivision path must be binary"
   let (n,b,a,d) := fromPath s
-  emit (48-n) n ("r" ++ s) b a d
+  unless n ≤ 48 do throwError "M636 path too long"
+  let tail ← emit (48-n) n ("r" ++ s) b a d code.getString.toList
+  unless tail.isEmpty do throwError "Trailing M636 certificate data"
 
 
 /-- Join two already checked child declarations; never replay child trees. -/
