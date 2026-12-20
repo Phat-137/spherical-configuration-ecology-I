@@ -11974,15 +11974,9 @@
       "kind": "Lean 大数值证书",
       "coding": false,
       "external": false,
-      "state": "已认领",
+      "state": "已验收",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/274",
-      "claim": {
-        "owner": "Phat-137",
-        "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/274#issuecomment-7870393327",
-        "scope": "全题",
-        "claimedAt": "2026-12-19T16:16:29Z",
-        "declaration": "认领 M712 全题。Fytc 已释放，由维护者 Phat-137 接手，负责最终汇总。感谢 Fytc 前期核查。\n\n沿用已发布的自适应二分见证，完成叶判据、子树覆盖和整题组合。本地做开发与轻量核对，大规模认证交给 GitHub Actions 分片并行执行。按原题卡签名交付。\n\n协作工具为 Codex（GPT-6，具体构建版本和思考强度不可见）。目前没有本题 PR。"
-      },
+      "claim": {},
       "inputs": [
         "M320",
         "M711",
@@ -11992,8 +11986,17 @@
       "users": [
         "M716"
       ],
-      "review": {},
-      "card": "formal/任务卡/M712.md"
+      "review": {
+        "scope": "merged",
+        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/884",
+        "reviewer": "Phat-137",
+        "commit": "2b6be28406e671e850812b19850184d9926f2e80",
+        "evidence": "audit/reports/2b6be28406e671e850812b19850184d9926f2e80.json",
+        "digest": "3c46f527ec0eae70ddbb43a03c1f1fa80cec47c51fed7ff31e8c690d690b92f4",
+        "author": "Phat-137"
+      },
+      "card": "formal/任务卡/M712.md",
+      "lines": 3330
     },
     {
       "id": "M713",
@@ -12032,23 +12035,26 @@
       "kind": "Lean 大数值证书",
       "coding": false,
       "external": false,
-      "state": "已认领",
+      "state": "已验收",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/276",
-      "claim": {
-        "owner": "Phat-137",
-        "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/276#issuecomment-7870393328",
-        "scope": "全题",
-        "claimedAt": "2026-12-19T16:16:29Z",
-        "declaration": "认领 M714 全题。Fytc 已释放，由维护者 Phat-137 接手，负责最终汇总。感谢 Fytc 前期核查。\n\n沿用已发布的自适应二分见证，完成叶判据、子树覆盖和整题组合。本地做开发与轻量核对，大规模认证交给 GitHub Actions 分片并行执行。按原题卡签名交付。\n\n协作工具为 Codex（GPT-6，具体构建版本和思考强度不可见）。目前没有本题 PR。"
-      },
+      "claim": {},
       "inputs": [
         "M711"
       ],
       "users": [
         "M716"
       ],
-      "review": {},
-      "card": "formal/任务卡/M714.md"
+      "review": {
+        "scope": "merged",
+        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/884",
+        "reviewer": "Phat-137",
+        "commit": "2b6be28406e671e850812b19850184d9926f2e80",
+        "evidence": "audit/reports/2b6be28406e671e850812b19850184d9926f2e80.json",
+        "digest": "38fb111aab172e5279bd9d0d269acf4b65f7a8513a7e35e7f7ca88bb346bede9",
+        "author": "Phat-137"
+      },
+      "card": "formal/任务卡/M714.md",
+      "lines": 5007
     },
     {
       "id": "M715",
@@ -12058,21 +12064,24 @@
       "kind": "Lean 大数值证书",
       "coding": false,
       "external": false,
-      "state": "已认领",
+      "state": "已验收",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/277",
-      "claim": {
-        "owner": "Phat-137",
-        "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/277#issuecomment-7870393324",
-        "scope": "全题",
-        "claimedAt": "2026-12-19T16:16:29Z",
-        "declaration": "认领 M715 全题。Fytc 已释放，由维护者 Phat-137 接手，负责最终汇总。感谢 Fytc 前期核查。\n\n沿用已发布的自适应二分见证，完成叶判据、子树覆盖和整题组合。本地做开发与轻量核对，大规模认证交给 GitHub Actions 分片并行执行。按原题卡签名交付。\n\n协作工具为 Codex（GPT-6，具体构建版本和思考强度不可见）。目前没有本题 PR。"
-      },
+      "claim": {},
       "inputs": [],
       "users": [
         "M716"
       ],
-      "review": {},
-      "card": "formal/任务卡/M715.md"
+      "review": {
+        "scope": "merged",
+        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/884",
+        "reviewer": "Phat-137",
+        "commit": "2b6be28406e671e850812b19850184d9926f2e80",
+        "evidence": "audit/reports/2b6be28406e671e850812b19850184d9926f2e80.json",
+        "digest": "5951b1737313858983903ed0be4c6c8ad116aa77640bf552a94160d60d8decfe",
+        "author": "Phat-137"
+      },
+      "card": "formal/任务卡/M715.md",
+      "lines": 5593
     },
     {
       "id": "M716",
@@ -12594,15 +12603,9 @@
       "kind": "Lean 大数值证书",
       "coding": false,
       "external": false,
-      "state": "已认领",
+      "state": "已验收",
       "issue": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/293",
-      "claim": {
-        "owner": "Phat-137",
-        "comment": "https://github.com/Phat-137/spherical-configuration-ecology-I/issues/293#issuecomment-7870393329",
-        "scope": "全题",
-        "claimedAt": "2026-12-19T16:16:29Z",
-        "declaration": "认领 M733 全题。Fytc 已释放，由维护者 Phat-137 接手，负责最终汇总。感谢 Fytc 前期核查。\n\n沿用方向消元见证和已验收的 Batch733 共享检查器，补齐几何系数、方向覆盖与驻点推导。本地做开发与轻量核对，大规模认证交给 GitHub Actions 分片并行执行。按原题卡签名交付。\n\n协作工具为 Codex（GPT-6，具体构建版本和思考强度不可见）。目前没有本题 PR。"
-      },
+      "claim": {},
       "inputs": [
         "M202",
         "M401",
@@ -12611,8 +12614,17 @@
       "users": [
         "M735"
       ],
-      "review": {},
-      "card": "formal/任务卡/M733.md"
+      "review": {
+        "scope": "merged",
+        "pr": "https://github.com/Phat-137/spherical-configuration-ecology-I/pull/884",
+        "reviewer": "Phat-137",
+        "commit": "2b6be28406e671e850812b19850184d9926f2e80",
+        "evidence": "audit/reports/2b6be28406e671e850812b19850184d9926f2e80.json",
+        "digest": "cc700de1621ad83e0a3514ebca1fbc67499b73a7d25897dee922be59f1b0754c",
+        "author": "Phat-137"
+      },
+      "card": "formal/任务卡/M733.md",
+      "lines": 5112
     },
     {
       "id": "M734",

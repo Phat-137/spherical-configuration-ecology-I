@@ -31491,6 +31491,7 @@
         "SphereTasks.Part7"
       ],
       "main": true,
+      "accepted": true,
       "paperNames": [
         "引理 10.5"
       ],
@@ -31552,7 +31553,7 @@
         "reference7": "SphereStatements.lean#L244",
         "sevenRegion": "SphereTasks/Part7.lean#L123"
       },
-      "recognition": "已认领",
+      "recognition": "已验收",
       "signature": "theorem verifiedM712 (hM320 : M320) (hM711 : M711) (hM430 : M430) (hM432 : M432) : M712",
       "numeric": {
         "group": "mirror",
@@ -31675,6 +31676,7 @@
         "SphereTasks.Part7"
       ],
       "main": true,
+      "accepted": true,
       "paperNames": [
         "引理 10.7"
       ],
@@ -31740,7 +31742,7 @@
         "pairedCritical": "SphereTasks/Part7.lean#L109",
         "oneFixed": "SphereTasks/Part7.lean#L104"
       },
-      "recognition": "已认领",
+      "recognition": "已验收",
       "signature": "theorem verifiedM714 (hM711 : M711) : M714",
       "numeric": {
         "group": "mirror",
@@ -31773,6 +31775,7 @@
         "SphereTasks.Part7"
       ],
       "main": true,
+      "accepted": true,
       "paperNames": [
         "引理 10.8"
       ],
@@ -31835,7 +31838,7 @@
         "Energy": "SphereStatements.lean#L26",
         "dot": "SphereStatements.lean#L33"
       },
-      "recognition": "已认领",
+      "recognition": "已验收",
       "signature": "theorem verifiedM715 : M715",
       "numeric": {
         "group": "mirror",
@@ -33445,6 +33448,7 @@
         "SphereTasks.Part7"
       ],
       "main": true,
+      "accepted": true,
       "paperNames": [
         "引理 10.16"
       ],
@@ -33515,7 +33519,7 @@
         "twoMid": "SphereTasks/Part7.lean#L345",
         "mirrorCritical8": "SphereTasks/Part7.lean#L189"
       },
-      "recognition": "已认领",
+      "recognition": "已验收",
       "signature": "theorem verifiedM733 (hM202 : M202) (hM401 : M401) (hM201 : M201) : M733",
       "numeric": {
         "group": "mirror",

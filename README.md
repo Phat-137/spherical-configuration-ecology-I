@@ -2,19 +2,19 @@
 
 [论文全文](https://github.com/Phat-137/spherical-configuration-ecology-I/blob/main/论文全文/七点与八点球面完全单调能量的全局实现与几何分类.md) · [构型全分类](https://phat-137.github.io/spherical-configuration-ecology-I/atlas.html) · [众包进度](https://phat-137.github.io/spherical-configuration-ecology-I/) · [参与证明](CONTRIBUTING.md)
 
-[论文](论文全文/七点与八点球面完全单调能量的全局实现与几何分类.md#L57)研究单位二球面上，哪些构型能使某个非恒定完全单调的平方弦长势达到全局最小。以下是拟验证的数学结论。Lean 全文证明仍在进行。
+[论文](论文全文/七点与八点球面完全单调能量的全局实现与几何分类.md#L57)研究单位二球面上，哪些构型能使某个非恒定完全单调的平方弦长势达到全局最小。以下结论已通过 Lean 核验。
 
 - [定理 1.1](论文全文/七点与八点球面完全单调能量的全局实现与几何分类.md#L63) 给出七点六种、八点五种完整点群及轨道类型的实现与维数。证明依赖见 [M901](formal/任务卡/M901.md)。
 - [定理 1.2](论文全文/七点与八点球面完全单调能量的全局实现与几何分类.md#L79) 确定三种指定镜面下必然出现的垂直镜面及固定点关系。第 10 章的三个结果由 [M902](formal/任务卡/M902.md) 汇合。
 - [定理 1.3](论文全文/七点与八点球面完全单调能量的全局实现与几何分类.md#L87) 完成七点分类和八点非平凡群分类。七点实现集维数为 11，八点为 7 至 13，非平凡群部分恰为 7。八点平凡群能否出现仍开放。见[第 11 章](论文全文/七点与八点球面完全单调能量的全局实现与几何分类.md#L8824)、[M903](formal/任务卡/M903.md) 和 [M904](formal/任务卡/M904.md)。
 
-## 给参与者和协助证明的模型
+## 验收结果
 
-**众包认领已开放。** 本轮为 296 项主线任务和 144 项全文补充任务各开一个 [Issue](https://github.com/Phat-137/spherical-configuration-ecology-I/issues)。从[进度页](https://phat-137.github.io/spherical-configuration-ecology-I/#tasks)筛选任务，点击「可认领」进入对应 Issue。也可以按[研究方向](formal/06-八部分任务与组合.md)或[论文段落](formal/08-原文与任务对照.md#bytask)选题，再查[认领登记](formal/认领登记.md)。
+本轮众包已结束。主线 320 项、全文 470 项均已验收。[进度和贡献人员](https://phat-137.github.io/spherical-configuration-ecology-I/) · [任务登记](registry/accepted.json) · [最终验收日志](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50613080224)
 
-1. 先读[贡献指南](CONTRIBUTING.md)，核对原 Issue 的最新留言和未合并 PR。认领以第一条仍有效、范围不重叠的留言为准。
-2. 在原 Issue 留言写明任务编号、认领范围、**模型精确版本和思考强度**及协作者。纯人工请注明，模型信息不可见的字段如实标注。确认范围没有冲突，登记后即可开工，无须等上游 PR 合并。模型代为公开留言或提交前须获得使用者授权。
-3. 对照任务卡的原文行号和固定 Lean 签名，保留全部输入形参。涉及外部结果时先读[接入办法](EXTERNAL.md)，数值任务先读[计算范围](formal/07-大数值证书任务.md)。提交 PR 前在本地通过本题验收，提交后查看 GitHub Actions 的自动检查结果。新注册账号首次贡献时，工作流可能需要维护者批准。
+[最终组装源码](formal/SphereChecks/FinishFull.lean.in) 中的 `Sphere.Delivered.finalMain` 给出定理 1.1、1.2、1.3 和非平凡对称八点实现集的维数。`Sphere.Delivered.finalFull` 给出全文的 `Results`。两条声明均检查了传递公理，仅使用 `propext`、`Classical.choice` 和 `Quot.sound`。[导入处理](scripts/link470.py) 让第 5 章共用 M528 已验收的辅助引理，保留模板中的组合项和目标类型。
+
+四项大型数值证明按分组独立验证。[M712](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50549673878) · [M714](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50549673857) · [M715](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50549826824) · [M733](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50549826837)。[组装脚本](scripts/finish470.py) 读取[归档编号及摘要](formal/four-lock.json)，只编译连接证明和缺少产物的小型解析模块。GitHub Actions 归档有保留期限。
 
 ## 七点、八点最优球面编码
 
@@ -42,7 +42,7 @@ Linux 下可用 `python3`。M885 是已有的独立验收示例。日常开发�
 
 ## 核验范围
 
-[进度数据](docs/progress.json)来自[验收登记](registry/accepted.json)。发布基线共有 470 个独立题目，其中主线 320 个。基线提供 30 个证明。最新验收数量和待交付范围见[进度页](https://phat-137.github.io/spherical-configuration-ecology-I/)。M451 等数值任务必须证明相应实数结论。证明文件存在、Python 复算成功或条件组合编译成功，均不能单独证明全文已经完成。
+[进度数据](docs/progress.json)来自[验收登记](registry/accepted.json)。发布基线共有 470 个独立题目，其中主线 320 个。基线提供 30 个证明。逐项记录见[进度页](https://phat-137.github.io/spherical-configuration-ecology-I/)。M451 等数值任务必须证明相应实数结论。证明文件存在、Python 复算成功或条件组合编译成功，均不能单独证明全文已经完成。
 
 - [主定理逐句对照](formal/02-主定理逐句对照.md) · [数学接口审计](audit/MathReview.md) · [基线与复核记录](audit/Release.md)
 - [形式化说明](formal/11-形式化说明与题面复核.md) · [推荐声明类型](formal/12-Lean声明索引.md) · [原文及数值附件](论文全文/cert/)
