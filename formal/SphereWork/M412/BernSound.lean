@@ -1,6 +1,5 @@
 import SphereTasks.Part1B
 import SphereTasks.Part4
-import Mathlib.Tactic
 
 noncomputable section
 open scoped BigOperators
@@ -386,11 +385,14 @@ def allNonnegZ : List Int → Bool
   | [] => true
   | x :: xs => decide (0 ≤ x) && allNonnegZ xs
 
-def check1Z : Nat → List Int → Bool
-  | 0, a => allNonnegZ a
-  | fuel+1, a =>
-      if allNonnegZ a then true
-      else check1Z fuel (splitLZ a.length a) && check1Z fuel (splitRZ a)
+/-- The tree fixes every bisection before kernel reduction. -/
+inductive Plan1 where
+  | leaf
+  | fork (l r : Plan1)
+
+def check1Z : Plan1 → List Int → Bool
+  | .leaf, a => allNonnegZ a
+  | .fork l r, a => check1Z l (splitLZ a.length a) && check1Z r (splitRZ a)
 
 lemma map_pascalZ (a : List Int) :
     (pascalZ a).map (fun x : Int => (x : ℝ)) = pascal (a.map (fun x : Int => (x : ℝ))) := by
@@ -485,54 +487,51 @@ lemma length_splitOfZ (a : List Int) : (splitOfZ a).length = a.length := by
 lemma length_splitRZ (a : List Int) : (splitRZ a).length = a.length := by
   simp [splitRZ, splitOfZ, length_splitLZ]
 
-lemma check1Z_sound (fuel : ℕ) :
-    ∀ (a : List Int) (n : ℕ), a.length = n+1 → check1Z fuel a = true →
+lemma check1Z_sound (plan : Plan1) :
+    ∀ (a : List Int) (n : ℕ), a.length = n+1 → check1Z plan a = true →
       ∀ u : ℝ, 0 ≤ u → u ≤ 1 → 0 ≤ bernEval n (a.map (fun x : Int => (x : ℝ))) u := by
-  induction fuel with
-  | zero =>
+  induction plan with
+  | leaf =>
       intro a n ha hcheck u hu0 hu1
       simp only [check1Z] at hcheck
       exact bernEval_nonneg_list hcheck hu0 hu1
-  | succ fuel ih =>
+  | fork pl pr ihl ihr =>
       intro a n ha hcheck u hu0 hu1
-      simp only [check1Z] at hcheck
-      by_cases hnn : allNonnegZ a = true
-      · exact bernEval_nonneg_list hnn hu0 hu1
-      · simp only [hnn, Bool.false_eq_true, if_false, Bool.and_eq_true] at hcheck
-        set l : List Int := splitLZ a.length a
-        set r : List Int := splitRZ a
-        have hl_len : l.length = n+1 := by
-          simp [l, length_splitLZ, ha]
-        have hr_len : r.length = n+1 := by
-          simp [r, length_splitRZ, ha]
-        have hl_check : check1Z fuel l = true := hcheck.1
-        have hr_check : check1Z fuel r = true := hcheck.2
-        set aR : List ℝ := a.map (fun x : Int => (x : ℝ))
-        have haR : aR.length = n+1 := by simp [aR, ha]
-        have hlR : l.map (fun x : Int => (x : ℝ)) = splitOf aR := by
-          simp only [l, aR]
-          rw [map_splitLZ]
-          unfold splitOf
-          simp [aR]
-        have hrR : r.map (fun x : Int => (x : ℝ)) = splitR aR := by
-          simp only [r, aR]
-          rw [map_splitRZ]
-        by_cases hu : u ≤ 1/2
-        · have h2u0 : 0 ≤ 2*u := by linarith
-          have h2u1 : 2*u ≤ 1 := by linarith
-          have hL := ih l n hl_len hl_check (2*u) h2u0 h2u1
-          rw [hlR] at hL
-          have hsplit := evalBern_splitL n aR haR u
-          have hpos : (0:ℝ) < (2:ℝ)^n := by positivity
-          nlinarith
-        · have hu' : 1/2 ≤ u := le_of_not_ge hu
-          have h2u0 : 0 ≤ 2*u - 1 := by linarith
-          have h2u1 : 2*u - 1 ≤ 1 := by linarith
-          have hR := ih r n hr_len hr_check (2*u-1) h2u0 h2u1
-          rw [hrR] at hR
-          have hsplit := evalBern_splitR n aR haR u
-          have hpos : (0:ℝ) < (2:ℝ)^n := by positivity
-          nlinarith
+      simp only [check1Z, Bool.and_eq_true] at hcheck
+      set l : List Int := splitLZ a.length a
+      set r : List Int := splitRZ a
+      have hl_len : l.length = n+1 := by
+        simp [l, length_splitLZ, ha]
+      have hr_len : r.length = n+1 := by
+        simp [r, length_splitRZ, ha]
+      have hl_check : check1Z pl l = true := hcheck.1
+      have hr_check : check1Z pr r = true := hcheck.2
+      set aR : List ℝ := a.map (fun x : Int => (x : ℝ))
+      have haR : aR.length = n+1 := by simp [aR, ha]
+      have hlR : l.map (fun x : Int => (x : ℝ)) = splitOf aR := by
+        simp only [l, aR]
+        rw [map_splitLZ]
+        unfold splitOf
+        simp [aR]
+      have hrR : r.map (fun x : Int => (x : ℝ)) = splitR aR := by
+        simp only [r, aR]
+        rw [map_splitRZ]
+      by_cases hu : u ≤ 1/2
+      · have h2u0 : 0 ≤ 2*u := by linarith
+        have h2u1 : 2*u ≤ 1 := by linarith
+        have hL := ihl l n hl_len hl_check (2*u) h2u0 h2u1
+        rw [hlR] at hL
+        have hsplit := evalBern_splitL n aR haR u
+        have hpos : (0:ℝ) < (2:ℝ)^n := by positivity
+        nlinarith
+      · have hu' : 1/2 ≤ u := le_of_not_ge hu
+        have h2u0 : 0 ≤ 2*u - 1 := by linarith
+        have h2u1 : 2*u - 1 ≤ 1 := by linarith
+        have hR := ihr r n hr_len hr_check (2*u-1) h2u0 h2u1
+        rw [hrR] at hR
+        have hsplit := evalBern_splitR n aR haR u
+        have hpos : (0:ℝ) < (2:ℝ)^n := by positivity
+        nlinarith
 
 
 def transposeZ : List (List Int) → List (List Int)
@@ -543,14 +542,19 @@ def allNonneg2Z : List (List Int) → Bool
   | [] => true
   | r :: rs => allNonnegZ r && allNonneg2Z rs
 
-def check2Z : Nat → List (List Int) → Bool
-  | 0, M => allNonneg2Z M
-  | fuel+1, M =>
-      if allNonneg2Z M then true
-      else
-        let L := M.map splitOfZ
-        let R := M.map splitRZ
-        check2Z fuel (transposeZ L) && check2Z fuel (transposeZ R)
+/-- A fork halves the second coordinate and exchanges the axes.
+A swap selects the other axis without subdividing. -/
+inductive Plan2 where
+  | leaf
+  | swap (t : Plan2)
+  | fork (l r : Plan2)
+
+def check2Z : Plan2 → List (List Int) → Bool
+  | .leaf, M => allNonneg2Z M
+  | .swap t, M => check2Z t (transposeZ M)
+  | .fork l r, M =>
+      check2Z l (transposeZ (M.map splitOfZ)) &&
+      check2Z r (transposeZ (M.map splitRZ))
 
 lemma length_map_splitOfZ (M : List (List Int)) :
     (M.map splitOfZ).length = M.length := by simp
@@ -823,52 +827,54 @@ lemma bernEval2_nonneg_allNonneg {n : ℕ} {M : List (List Int)}
   rw [hrowEq]
   positivity
 
-lemma check2Z_sound (fuel : ℕ) :
-    ∀ (M : List (List Int)) (n : ℕ), Square n M → check2Z fuel M = true →
+lemma check2Z_sound (plan : Plan2) :
+    ∀ (M : List (List Int)) (n : ℕ), Square n M → check2Z plan M = true →
       ∀ u v : ℝ, 0 ≤ u → u ≤ 1 → 0 ≤ v → v ≤ 1 →
         0 ≤ bernEval2 n (castMat M) u v := by
-  induction fuel with
-  | zero =>
+  induction plan with
+  | leaf =>
       intro M n hM hcheck u v hu0 hu1 hv0 hv1
       simp only [check2Z] at hcheck
       exact bernEval2_nonneg_allNonneg hcheck hu0 hu1 hv0 hv1
-  | succ fuel ih =>
+  | swap t ih =>
       intro M n hM hcheck u v hu0 hu1 hv0 hv1
       simp only [check2Z] at hcheck
-      by_cases hn : allNonneg2Z M = true
-      · exact bernEval2_nonneg_allNonneg hn hu0 hu1 hv0 hv1
-      · simp only [hn, Bool.false_eq_true, ite_false, Bool.and_eq_true] at hcheck
-        set L := M.map splitOfZ
-        set R := M.map splitRZ
-        have hLsq : Square n L := square_map_splitOfZ hM
-        have hRsq : Square n R := square_map_splitRZ hM
-        have hLt : Square n (transposeZ L) := square_transposeZ hLsq
-        have hRt : Square n (transposeZ R) := square_transposeZ hRsq
-        have hLcheck : check2Z fuel (transposeZ L) = true := hcheck.1
-        have hRcheck : check2Z fuel (transposeZ R) = true := hcheck.2
-        by_cases hv : v ≤ 1/2
-        · have h2v0 : 0 ≤ 2*v := by linarith
-          have h2v1 : 2*v ≤ 1 := by linarith
-          have htrans := ih (transposeZ L) n hLt hLcheck (2*v) u h2v0 h2v1 hu0 hu1
-          have hsym := bernEval2_transpose hLsq (2*v) u
-          have hsplit := bernEval2_splitRowsL n hM u v
-          have hpos : (0:ℝ) < (2:ℝ)^n := by positivity
-          -- htrans : 0 ≤ bernEval2 n (castMat (transposeZ L)) (2*v) u
-          rw [hsym] at htrans
-          -- hsplit: bernEval2 n (castMat L) u (2*v) = 2^n * bernEval2 n (castMat M) u v
-          have : 0 ≤ (2:ℝ)^n * bernEval2 n (castMat M) u v := by
-            rw [← hsplit]; exact htrans
-          nlinarith
-        · have hv' : 1/2 ≤ v := le_of_not_ge hv
-          have h2v0 : 0 ≤ 2*v - 1 := by linarith
-          have h2v1 : 2*v - 1 ≤ 1 := by linarith
-          have htrans := ih (transposeZ R) n hRt hRcheck (2*v-1) u h2v0 h2v1 hu0 hu1
-          have hsym := bernEval2_transpose hRsq (2*v-1) u
-          have hsplit := bernEval2_splitRowsR n hM u v
-          have hpos : (0:ℝ) < (2:ℝ)^n := by positivity
-          rw [hsym] at htrans
-          have : 0 ≤ (2:ℝ)^n * bernEval2 n (castMat M) u v := by
-            rw [← hsplit]; exact htrans
-          nlinarith
+      rw [← bernEval2_transpose hM v u]
+      exact ih _ n (square_transposeZ hM) hcheck v u hv0 hv1 hu0 hu1
+  | fork pl pr ihl ihr =>
+      intro M n hM hcheck u v hu0 hu1 hv0 hv1
+      simp only [check2Z, Bool.and_eq_true] at hcheck
+      set L := M.map splitOfZ
+      set R := M.map splitRZ
+      have hLsq : Square n L := square_map_splitOfZ hM
+      have hRsq : Square n R := square_map_splitRZ hM
+      have hLt : Square n (transposeZ L) := square_transposeZ hLsq
+      have hRt : Square n (transposeZ R) := square_transposeZ hRsq
+      have hLcheck : check2Z pl (transposeZ L) = true := hcheck.1
+      have hRcheck : check2Z pr (transposeZ R) = true := hcheck.2
+      by_cases hv : v ≤ 1/2
+      · have h2v0 : 0 ≤ 2*v := by linarith
+        have h2v1 : 2*v ≤ 1 := by linarith
+        have htrans := ihl (transposeZ L) n hLt hLcheck (2*v) u h2v0 h2v1 hu0 hu1
+        have hsym := bernEval2_transpose hLsq (2*v) u
+        have hsplit := bernEval2_splitRowsL n hM u v
+        have hpos : (0:ℝ) < (2:ℝ)^n := by positivity
+        -- htrans : 0 ≤ bernEval2 n (castMat (transposeZ L)) (2*v) u
+        rw [hsym] at htrans
+        -- hsplit: bernEval2 n (castMat L) u (2*v) = 2^n * bernEval2 n (castMat M) u v
+        have : 0 ≤ (2:ℝ)^n * bernEval2 n (castMat M) u v := by
+          rw [← hsplit]; exact htrans
+        nlinarith
+      · have hv' : 1/2 ≤ v := le_of_not_ge hv
+        have h2v0 : 0 ≤ 2*v - 1 := by linarith
+        have h2v1 : 2*v - 1 ≤ 1 := by linarith
+        have htrans := ihr (transposeZ R) n hRt hRcheck (2*v-1) u h2v0 h2v1 hu0 hu1
+        have hsym := bernEval2_transpose hRsq (2*v-1) u
+        have hsplit := bernEval2_splitRowsR n hM u v
+        have hpos : (0:ℝ) < (2:ℝ)^n := by positivity
+        rw [hsym] at htrans
+        have : 0 ≤ (2:ℝ)^n * bernEval2 n (castMat M) u v := by
+          rw [← hsplit]; exact htrans
+        nlinarith
 
 end Sphere.Work.M412

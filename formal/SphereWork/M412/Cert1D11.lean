@@ -8,6 +8,12 @@ noncomputable section
 open scoped BigOperators
 namespace Sphere.Proofs.M412Cert
 open Sphere.Work.M412
+private def plan_R11c : Plan1 := (.fork (.fork (.fork (.fork .leaf (.fork .leaf (.fork .leaf .leaf))) .leaf) .leaf) (.fork (.fork (.fork .leaf (.fork .leaf (.fork (.fork .leaf (.fork .leaf .leaf)) .leaf))) .leaf) .leaf))
+private def plan_RL11_2c : Plan1 := (.fork .leaf (.fork (.fork .leaf .leaf) .leaf))
+private def plan_RL11_3c : Plan1 := (.fork .leaf (.fork (.fork .leaf (.fork .leaf .leaf)) .leaf))
+private def plan_Z11_1c : Plan1 := .leaf
+private def plan_Z11_2c : Plan1 := .leaf
+private def plan_Z11_3c : Plan1 := .leaf
 
 def R11c : List Int := [404462156929408974452259643281, -7299643200676870721743602269154, 38712795079508694725564147647356, -49547441812192515238347234486864, 0, 0, 0, 0, 0, 0, 0, 204800000000000000000000000000000]
 def RL11_2c : List Int := [28845071589116051153231920863183, -44704441093006956583523008115577, 19356397539754347362782073823678, -24773720906096257619173617243432, 0, 0, 0, 0, 0, 0, 0, 102400000000000000000000000000000]
@@ -21,8 +27,8 @@ theorem R_11_nonneg (u : ℝ) (hu0 : 0 ≤ u) (hu1 : u ≤ 1) :
   have hlen : (bern1Z 11 R11c).length = 11+1 := by
     unfold bern1Z
     simp [List.length_map, List.length_range]
-  have hchk : check1Z 23 (bern1Z 11 R11c) = true := by decide +kernel
-  have h := check1Z_sound 23 (bern1Z 11 R11c) 11 hlen hchk u hu0 hu1
+  have hchk : check1Z plan_R11c (bern1Z 11 R11c) = true := by decide +kernel
+  have h := check1Z_sound plan_R11c (bern1Z 11 R11c) 11 hlen hchk u hu0 hu1
   rw [bernEval_bern1Z 11 (by norm_num) (by norm_num)] at h
   have hfac : (0:ℝ) < (Lbin 11 : ℝ) := by norm_num [Lbin]
   exact nonneg_of_mul_nonneg_right h hfac
@@ -32,8 +38,8 @@ theorem RL2_11_nonneg (u : ℝ) (hu0 : 0 ≤ u) (hu1 : u ≤ 1) :
   have hlen : (bern1Z 11 RL11_2c).length = 11+1 := by
     unfold bern1Z
     simp [List.length_map, List.length_range]
-  have hchk : check1Z 23 (bern1Z 11 RL11_2c) = true := by decide +kernel
-  have h := check1Z_sound 23 (bern1Z 11 RL11_2c) 11 hlen hchk u hu0 hu1
+  have hchk : check1Z plan_RL11_2c (bern1Z 11 RL11_2c) = true := by decide +kernel
+  have h := check1Z_sound plan_RL11_2c (bern1Z 11 RL11_2c) 11 hlen hchk u hu0 hu1
   rw [bernEval_bern1Z 11 (by norm_num) (by norm_num)] at h
   have hfac : (0:ℝ) < (Lbin 11 : ℝ) := by norm_num [Lbin]
   exact nonneg_of_mul_nonneg_right h hfac
@@ -43,8 +49,8 @@ theorem RL3_11_nonneg (u : ℝ) (hu0 : 0 ≤ u) (hu1 : u ≤ 1) :
   have hlen : (bern1Z 11 RL11_3c).length = 11+1 := by
     unfold bern1Z
     simp [List.length_map, List.length_range]
-  have hchk : check1Z 23 (bern1Z 11 RL11_3c) = true := by decide +kernel
-  have h := check1Z_sound 23 (bern1Z 11 RL11_3c) 11 hlen hchk u hu0 hu1
+  have hchk : check1Z plan_RL11_3c (bern1Z 11 RL11_3c) = true := by decide +kernel
+  have h := check1Z_sound plan_RL11_3c (bern1Z 11 RL11_3c) 11 hlen hchk u hu0 hu1
   rw [bernEval_bern1Z 11 (by norm_num) (by norm_num)] at h
   have hfac : (0:ℝ) < (Lbin 11 : ℝ) := by norm_num [Lbin]
   exact nonneg_of_mul_nonneg_right h hfac
@@ -54,8 +60,8 @@ theorem Z1_11_nonneg (u : ℝ) (hu0 : 0 ≤ u) (hu1 : u ≤ 1) :
   have hlen : (bern1Z 11 Z11_1c).length = 11+1 := by
     unfold bern1Z
     simp [List.length_map, List.length_range]
-  have hchk : check1Z 23 (bern1Z 11 Z11_1c) = true := by decide +kernel
-  have h := check1Z_sound 23 (bern1Z 11 Z11_1c) 11 hlen hchk u hu0 hu1
+  have hchk : check1Z plan_Z11_1c (bern1Z 11 Z11_1c) = true := by decide +kernel
+  have h := check1Z_sound plan_Z11_1c (bern1Z 11 Z11_1c) 11 hlen hchk u hu0 hu1
   rw [bernEval_bern1Z 11 (by norm_num) (by norm_num)] at h
   have hfac : (0:ℝ) < (Lbin 11 : ℝ) := by norm_num [Lbin]
   exact nonneg_of_mul_nonneg_right h hfac
@@ -65,8 +71,8 @@ theorem Z2_11_nonneg (u : ℝ) (hu0 : 0 ≤ u) (hu1 : u ≤ 1) :
   have hlen : (bern1Z 11 Z11_2c).length = 11+1 := by
     unfold bern1Z
     simp [List.length_map, List.length_range]
-  have hchk : check1Z 23 (bern1Z 11 Z11_2c) = true := by decide +kernel
-  have h := check1Z_sound 23 (bern1Z 11 Z11_2c) 11 hlen hchk u hu0 hu1
+  have hchk : check1Z plan_Z11_2c (bern1Z 11 Z11_2c) = true := by decide +kernel
+  have h := check1Z_sound plan_Z11_2c (bern1Z 11 Z11_2c) 11 hlen hchk u hu0 hu1
   rw [bernEval_bern1Z 11 (by norm_num) (by norm_num)] at h
   have hfac : (0:ℝ) < (Lbin 11 : ℝ) := by norm_num [Lbin]
   exact nonneg_of_mul_nonneg_right h hfac
@@ -76,8 +82,8 @@ theorem Z3_11_nonneg (u : ℝ) (hu0 : 0 ≤ u) (hu1 : u ≤ 1) :
   have hlen : (bern1Z 11 Z11_3c).length = 11+1 := by
     unfold bern1Z
     simp [List.length_map, List.length_range]
-  have hchk : check1Z 23 (bern1Z 11 Z11_3c) = true := by decide +kernel
-  have h := check1Z_sound 23 (bern1Z 11 Z11_3c) 11 hlen hchk u hu0 hu1
+  have hchk : check1Z plan_Z11_3c (bern1Z 11 Z11_3c) = true := by decide +kernel
+  have h := check1Z_sound plan_Z11_3c (bern1Z 11 Z11_3c) 11 hlen hchk u hu0 hu1
   rw [bernEval_bern1Z 11 (by norm_num) (by norm_num)] at h
   have hfac : (0:ℝ) < (Lbin 11 : ℝ) := by norm_num [Lbin]
   exact nonneg_of_mul_nonneg_right h hfac

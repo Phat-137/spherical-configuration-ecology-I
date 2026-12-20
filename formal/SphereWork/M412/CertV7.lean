@@ -8,6 +8,7 @@ noncomputable section
 open scoped BigOperators
 namespace Sphere.Proofs.M412Cert
 open Sphere.Work.M412
+private def plan_V7c : Plan2 := (.fork (.fork (.fork (.fork (.fork (.fork (.fork .leaf (.fork .leaf (.fork (.fork .leaf (.swap (.fork .leaf .leaf))) (.fork (.fork .leaf .leaf) (.fork (.fork (.fork (.fork (.fork (.fork .leaf .leaf) (.fork .leaf .leaf)) .leaf) .leaf) .leaf) .leaf))))) .leaf) (.fork .leaf .leaf)) .leaf) .leaf) (.swap (.fork (.fork (.fork (.fork .leaf (.fork .leaf (.swap (.fork .leaf (.fork (.fork .leaf .leaf) (.swap (.fork (.fork (.fork .leaf .leaf) (.fork (.fork (.swap (.fork (.fork (.fork .leaf .leaf) (.fork .leaf (.fork (.fork .leaf .leaf) .leaf))) (.fork .leaf .leaf))) .leaf) .leaf)) .leaf))))))) (.fork .leaf (.swap (.fork .leaf .leaf)))) (.fork .leaf .leaf)) .leaf))) (.fork (.fork (.fork (.fork (.fork .leaf (.fork .leaf (.swap (.fork .leaf (.fork (.fork .leaf .leaf) (.swap (.fork (.fork (.fork .leaf .leaf) (.fork (.fork (.swap (.fork (.fork (.fork .leaf .leaf) (.fork .leaf (.fork (.fork .leaf .leaf) .leaf))) (.fork .leaf .leaf))) .leaf) .leaf)) .leaf))))))) (.fork .leaf (.swap (.fork .leaf .leaf)))) (.fork .leaf .leaf)) .leaf) (.fork (.fork (.fork (.fork (.fork (.fork .leaf (.swap (.fork .leaf .leaf))) (.fork (.fork .leaf .leaf) (.fork (.fork (.fork (.fork (.fork .leaf (.fork .leaf (.fork (.fork .leaf .leaf) (.fork .leaf .leaf)))) .leaf) (.fork .leaf .leaf)) .leaf) .leaf))) .leaf) .leaf) .leaf) .leaf)))
 
 def V7c : List (List Int) := [[789559113248950814415, -8976338869500359644707, 82835833010496306595704, -123810641000559229842792, 0, 0, 0, 128000000000000000000000], [-8976338869500359644707, -46559798178784026861960, 31316749068292687475568, 0, 0, 0, 0, 0], [82835833010496306595704, 31316749068292687475568, 0, 0, 0, 0, 0, 0], [-123810641000559229842792, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [128000000000000000000000, 0, 0, 0, 0, 0, 0, 0]]
 
@@ -17,8 +18,8 @@ theorem V_7_nonneg (u v : ℝ) (hu0 : 0 ≤ u) (hu1 : u ≤ 1) (hv0 : 0 ≤ v) (
     unfold Square; constructor
     · rfl
     · intro i hi; interval_cases i <;> rfl
-  have hchk : check2Z 43 (bern2Z 7 V7c) = true := by decide +kernel
-  have h := check2Z_sound 43 (bern2Z 7 V7c) 7 (square_bern2Z hsquare) hchk u v hu0 hu1 hv0 hv1
+  have hchk : check2Z plan_V7c (bern2Z 7 V7c) = true := by decide +kernel
+  have h := check2Z_sound plan_V7c (bern2Z 7 V7c) 7 (square_bern2Z hsquare) hchk u v hu0 hu1 hv0 hv1
   rw [bernEval2_bern2Z 7 (by norm_num) (by norm_num) hsquare u v] at h
   have hfac : (0:ℝ) < (Lbin 7 : ℝ) * (Lbin 7 : ℝ) := by norm_num [Lbin]
   exact nonneg_of_mul_nonneg_right h hfac

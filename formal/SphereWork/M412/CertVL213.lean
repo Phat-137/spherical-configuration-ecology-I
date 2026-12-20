@@ -8,6 +8,7 @@ noncomputable section
 open scoped BigOperators
 namespace Sphere.Proofs.M412Cert
 open Sphere.Work.M412
+private def plan_VL13_2c : Plan2 := (.swap (.fork .leaf (.fork (.fork (.swap (.fork .leaf (.swap (.fork .leaf (.fork (.fork .leaf (.fork .leaf (.fork .leaf (.fork (.fork .leaf (.fork .leaf .leaf)) (.fork .leaf .leaf))))) .leaf))))) (.fork .leaf .leaf)) (.fork .leaf .leaf))))
 
 def VL13_2c : List (List Int) := [[851392619374083343158566663392559859, -41470362769216242313704001926267603, 346780501193903314581434027755263870, -463937723255588148726397898562283554, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4096000000000000000000000000000000000], [-1251333430243544510293555712829555603, -193513136436102199775989940770201740, 128702381168354293938062099502274932, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [346780501193903314581434027755263870, 128702381168354293938062099502274932, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [-463937723255588148726397898562283554, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [4096000000000000000000000000000000000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
 
@@ -17,8 +18,8 @@ theorem VL2_13_nonneg (u v : ℝ) (hu0 : 0 ≤ u) (hu1 : u ≤ 1) (hv0 : 0 ≤ v
     unfold Square; constructor
     · rfl
     · intro i hi; interval_cases i <;> rfl
-  have hchk : check2Z 43 (bern2Z 13 VL13_2c) = true := by decide +kernel
-  have h := check2Z_sound 43 (bern2Z 13 VL13_2c) 13 (square_bern2Z hsquare) hchk u v hu0 hu1 hv0 hv1
+  have hchk : check2Z plan_VL13_2c (bern2Z 13 VL13_2c) = true := by decide +kernel
+  have h := check2Z_sound plan_VL13_2c (bern2Z 13 VL13_2c) 13 (square_bern2Z hsquare) hchk u v hu0 hu1 hv0 hv1
   rw [bernEval2_bern2Z 13 (by norm_num) (by norm_num) hsquare u v] at h
   have hfac : (0:ℝ) < (Lbin 13 : ℝ) * (Lbin 13 : ℝ) := by norm_num [Lbin]
   exact nonneg_of_mul_nonneg_right h hfac
