@@ -75,7 +75,13 @@ def adaptive_plan(k):
 
 def setup():
     if task in ("M715","M733"):return fresh()
-    with ThreadPoolExecutor(6) as pool:list(pool.map(fetch,config['archives']))
+    if os.environ.get('COLD_REPLAY')=='1':
+        call('tar','--zstd','-xf','raw.tar.zst')
+        P(task+'.jsonl').unlink()
+        for i in [*range(config['old']),*['g'+str(n) for n in range(4)]]:
+            call('tar','--zstd','-xf',f'piece-{i}.tar.zst')
+    else:
+        with ThreadPoolExecutor(6) as pool:list(pool.map(fetch,config['archives']))
     os.environ.pop('GH_TOKEN',None)
     for i in range(config['old']):
         rec=json.loads(P(f'reports/{i}.json').read_text())
@@ -99,7 +105,9 @@ def setup():
     call('tar','--zstd','-cf','base.tar.zst','core','out','inputs',task+'.jsonl.zst',prep,'.crowd-cache',
          *(['Geometry'] if P('Geometry').exists() else []))
 def compile_batch(k):
-    call('tar','--zstd','-xf','base.tar.zst')
+    if not (os.environ.get('COLD_REPLAY')=='1' and P('.base-ready').exists()):
+        call('tar','--zstd','-xf','base.tar.zst')
+        P('.base-ready').touch()
     generated.mkdir(exist_ok=True)
     if k=='join':
         for i in range(parts):call('tar','--zstd','-xf',f'links-{i}.tar.zst')
