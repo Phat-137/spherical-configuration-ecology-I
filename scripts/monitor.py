@@ -48,3 +48,59 @@ elif sys.argv[1]=='stop':
         try:os.kill(int(pid.read_text()),signal.SIGTERM)
         except ProcessLookupError:pass
     print(file.read_text() if file.exists() else (base/'monitor-error.txt').read_text())
+elif sys.argv[1]=='run':
+    def report():
+        try:
+            row=json.loads(file.read_text())
+            def mib(values):
+                return {k:v//1048576 for k,v in values.items()
+                        if v is not None and k in ('host_used','cgroup_current','disk_free')}
+            print('[resources] MiB',mib(row['last']),'peak MiB',mib(row['peak']),
+                  'OOM delta',row['delta'],'sample age (s)',round(time.time()-row['end']),flush=True)
+        except (OSError,ValueError,KeyError) as exc:
+            print('::warning::Telemetry unavailable:',exc,flush=True)
+    def evidence():
+        s=sample()
+        baseline=json.loads(file.read_text())['first']
+        return {k:s[k]-baseline[k] if s[k] is not None and baseline.get(k) is not None else None
+                for k in ('oom','oom_kill','oom_group_kill','host_oom_kill')}
+    def emit(events):
+        if events.get('oom_kill') or events.get('oom_group_kill'):
+            state='job cgroup OOM kill recorded'
+        elif events.get('oom'):
+            state='job cgroup OOM recorded'
+        elif events.get('host_oom_kill'):
+            state='host OOM kill recorded; victim unknown'
+        elif None in events.values():
+            state='incomplete counters'
+        else:
+            state='no OOM observed so far'
+        print('[OOM]',state,events,'UTC',time.strftime('%FT%TZ',time.gmtime()),flush=True)
+    previous=evidence()
+    emit(previous)
+    report()
+    child=subprocess.Popen(sys.argv[2:])
+    def forward(sig,frame):
+        child.send_signal(sig)
+        print('[resources] received signal',sig,flush=True)
+        emit(evidence())
+        report()
+    for sig in (signal.SIGTERM,signal.SIGINT):
+        signal.signal(sig,forward)
+    deadline=time.monotonic()+15
+    while True:
+        try:
+            code=child.wait(timeout=.5)
+        except subprocess.TimeoutExpired:
+            code=None
+        events=evidence()
+        if events!=previous or code is not None:
+            emit(events)
+            previous=events
+            report()
+        if code is not None:
+            break
+        if time.monotonic()>=deadline:
+            report()
+            deadline=time.monotonic()+15
+    sys.exit(code if code>=0 else 128-code)

@@ -63,9 +63,9 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
       - run: |
-          python3 -Bu witnesses/replay/cold.py export ${{ matrix.task }}
+          python3 ../scripts/monitor.py run python3 -Bu witnesses/replay/cold.py export ${{ matrix.task }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: raw-${{ matrix.task }}
@@ -106,14 +106,14 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           pattern: 'raw-${{ matrix.task }}'
           path: formal
           merge-multiple: true
       - run: |
-          python3 -Bu witnesses/replay/cold.py shard ${{ matrix.task }} ${{ matrix.i }}
+          python3 ../scripts/monitor.py run python3 -Bu witnesses/replay/cold.py shard ${{ matrix.task }} ${{ matrix.i }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: piece-${{ matrix.task }}-${{ matrix.i }}
@@ -154,9 +154,9 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
       - run: |
-          python3 -Bu witnesses/replay/assemble.py ${{ matrix.task }} prepare
+          python3 ../scripts/monitor.py run python3 -Bu witnesses/replay/assemble.py ${{ matrix.task }} prepare
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: base-${{ matrix.task }}
@@ -197,7 +197,7 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           pattern: 'raw-${{ matrix.task }}'
@@ -209,7 +209,7 @@ jobs:
           path: formal
           merge-multiple: true
       - run: |
-          python3 -Bu witnesses/replay/assemble.py ${{ matrix.task }} prepare
+          python3 ../scripts/monitor.py run python3 -Bu witnesses/replay/assemble.py ${{ matrix.task }} prepare
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: base-${{ matrix.task }}
@@ -250,9 +250,9 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
       - run: |
-          python3 -Bu witnesses/replay/cold.py lane ${{ matrix.i }}
+          python3 ../scripts/monitor.py run python3 -Bu witnesses/replay/cold.py lane ${{ matrix.i }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: links-M712-${{ matrix.i }}
@@ -314,7 +314,7 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           pattern: 'base-${{ matrix.task }}'
@@ -327,8 +327,8 @@ jobs:
           merge-multiple: true
       - run: |
           for f in ${{ matrix.task }}-links-*.tar.zst; do mv "$f" "${f#*-}"; done
-          python3 -Bu witnesses/replay/assemble.py ${{ matrix.task }} join
-          python3 -Bu witnesses/replay/cold.py gate ${{ matrix.task }}
+          python3 ../scripts/monitor.py run python3 -Bu witnesses/replay/assemble.py ${{ matrix.task }} join
+          python3 ../scripts/monitor.py run python3 -Bu witnesses/replay/cold.py gate ${{ matrix.task }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: result-${{ matrix.task }}
@@ -369,9 +369,10 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
       - run: |
-          python3 -Bu witnesses/replay/cold.py regular ${{ matrix.task }} ${{ matrix.i }} ${{ matrix.n }}
+          if [[ "${{ matrix.task }}" == M412 ]]; then export SPHERE_JOBS=1; fi
+          python3 ../scripts/monitor.py run python3 -Bu witnesses/replay/cold.py regular ${{ matrix.task }} ${{ matrix.i }} ${{ matrix.n }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: proof-${{ matrix.task }}-${{ matrix.i }}
@@ -412,14 +413,15 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           pattern: 'proof-${{ matrix.task }}-*'
           path: formal
           merge-multiple: true
       - run: |
-          python3 -Bu witnesses/replay/cold.py regular ${{ matrix.task }} join ${{ matrix.n }}
+          if [[ "${{ matrix.task }}" == M412 ]]; then export SPHERE_JOBS=1; fi
+          python3 ../scripts/monitor.py run python3 -Bu witnesses/replay/cold.py regular ${{ matrix.task }} join ${{ matrix.n }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: result-${{ matrix.task }}
@@ -462,9 +464,9 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
       - if: ${{ !inputs.resume }}
-        run: python3 -Bu internal_build.py roots
+        run: python3 ../scripts/monitor.py run python3 -Bu internal_build.py roots
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: roots
@@ -510,9 +512,9 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
       - if: ${{ !inputs.resume }}
-        run: python3 -Bu replay_internal.py part ${{ matrix.id }}
+        run: python3 ../scripts/monitor.py run python3 -Bu replay_internal.py part ${{ matrix.id }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: part-${{ matrix.id }}
@@ -547,7 +549,7 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           pattern: 'roots'
@@ -558,8 +560,8 @@ jobs:
           pattern: 'part-*'
           path: formal
           merge-multiple: true
-      - run: python3 -B build_local.py SphereAudit SphereTasks.Composition SphereTasks.CubeDeficit SphereTasks.Batch733
-      - run: python3 -Bu replay_internal.py analysis
+      - run: python3 ../scripts/monitor.py run python3 -B build_local.py SphereAudit SphereTasks.Composition SphereTasks.CubeDeficit SphereTasks.Batch733
+      - run: python3 ../scripts/monitor.py run python3 -Bu replay_internal.py analysis
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: conditional
@@ -594,9 +596,9 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
-      - run: python3 -Bu internal_build.py seven
-      - run: python3 -Bu replay_internal.py seven
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
+      - run: python3 ../scripts/monitor.py run python3 -Bu internal_build.py seven
+      - run: python3 ../scripts/monitor.py run python3 -Bu replay_internal.py seven
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: seven
@@ -641,16 +643,16 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
       - id: deps
-        run: python3 -Bu internal_build.py 0-${{ matrix.id }} plan
+        run: python3 ../scripts/monitor.py run python3 -Bu internal_build.py 0-${{ matrix.id }} plan
       - if: steps.deps.outputs.deps != ''
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           pattern: ${{ contains(steps.deps.outputs.deps, ',') && format('{{{0}}}', steps.deps.outputs.deps) || steps.deps.outputs.deps }}
           path: formal
           merge-multiple: true
-      - run: python3 -Bu internal_build.py 0-${{ matrix.id }} build
+      - run: python3 ../scripts/monitor.py run python3 -Bu internal_build.py 0-${{ matrix.id }} build
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: wave-0-${{ matrix.id }}
@@ -689,16 +691,16 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
       - id: deps
-        run: python3 -Bu internal_build.py 1-${{ matrix.id }} plan
+        run: python3 ../scripts/monitor.py run python3 -Bu internal_build.py 1-${{ matrix.id }} plan
       - if: steps.deps.outputs.deps != ''
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           pattern: ${{ contains(steps.deps.outputs.deps, ',') && format('{{{0}}}', steps.deps.outputs.deps) || steps.deps.outputs.deps }}
           path: formal
           merge-multiple: true
-      - run: python3 -Bu internal_build.py 1-${{ matrix.id }} build
+      - run: python3 ../scripts/monitor.py run python3 -Bu internal_build.py 1-${{ matrix.id }} build
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: wave-1-${{ matrix.id }}
@@ -737,16 +739,16 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
       - id: deps
-        run: python3 -Bu internal_build.py 2-${{ matrix.id }} plan
+        run: python3 ../scripts/monitor.py run python3 -Bu internal_build.py 2-${{ matrix.id }} plan
       - if: steps.deps.outputs.deps != ''
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           pattern: ${{ contains(steps.deps.outputs.deps, ',') && format('{{{0}}}', steps.deps.outputs.deps) || steps.deps.outputs.deps }}
           path: formal
           merge-multiple: true
-      - run: python3 -Bu internal_build.py 2-${{ matrix.id }} build
+      - run: python3 ../scripts/monitor.py run python3 -Bu internal_build.py 2-${{ matrix.id }} build
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: wave-2-${{ matrix.id }}
@@ -785,16 +787,16 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
       - id: deps
-        run: python3 -Bu internal_build.py 3-${{ matrix.id }} plan
+        run: python3 ../scripts/monitor.py run python3 -Bu internal_build.py 3-${{ matrix.id }} plan
       - if: steps.deps.outputs.deps != ''
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           pattern: ${{ contains(steps.deps.outputs.deps, ',') && format('{{{0}}}', steps.deps.outputs.deps) || steps.deps.outputs.deps }}
           path: formal
           merge-multiple: true
-      - run: python3 -Bu internal_build.py 3-${{ matrix.id }} build
+      - run: python3 ../scripts/monitor.py run python3 -Bu internal_build.py 3-${{ matrix.id }} build
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: wave-3-${{ matrix.id }}
@@ -833,16 +835,16 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
       - id: deps
-        run: python3 -Bu internal_build.py 4-${{ matrix.id }} plan
+        run: python3 ../scripts/monitor.py run python3 -Bu internal_build.py 4-${{ matrix.id }} plan
       - if: steps.deps.outputs.deps != ''
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           pattern: ${{ contains(steps.deps.outputs.deps, ',') && format('{{{0}}}', steps.deps.outputs.deps) || steps.deps.outputs.deps }}
           path: formal
           merge-multiple: true
-      - run: python3 -Bu internal_build.py 4-${{ matrix.id }} build
+      - run: python3 ../scripts/monitor.py run python3 -Bu internal_build.py 4-${{ matrix.id }} build
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: wave-4-${{ matrix.id }}
@@ -881,16 +883,16 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
       - id: deps
-        run: python3 -Bu internal_build.py 5-${{ matrix.id }} plan
+        run: python3 ../scripts/monitor.py run python3 -Bu internal_build.py 5-${{ matrix.id }} plan
       - if: steps.deps.outputs.deps != ''
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           pattern: ${{ contains(steps.deps.outputs.deps, ',') && format('{{{0}}}', steps.deps.outputs.deps) || steps.deps.outputs.deps }}
           path: formal
           merge-multiple: true
-      - run: python3 -Bu internal_build.py 5-${{ matrix.id }} build
+      - run: python3 ../scripts/monitor.py run python3 -Bu internal_build.py 5-${{ matrix.id }} build
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: wave-5-${{ matrix.id }}
@@ -929,16 +931,16 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
       - id: deps
-        run: python3 -Bu internal_build.py 6-${{ matrix.id }} plan
+        run: python3 ../scripts/monitor.py run python3 -Bu internal_build.py 6-${{ matrix.id }} plan
       - if: steps.deps.outputs.deps != ''
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           pattern: ${{ contains(steps.deps.outputs.deps, ',') && format('{{{0}}}', steps.deps.outputs.deps) || steps.deps.outputs.deps }}
           path: formal
           merge-multiple: true
-      - run: python3 -Bu internal_build.py 6-${{ matrix.id }} build
+      - run: python3 ../scripts/monitor.py run python3 -Bu internal_build.py 6-${{ matrix.id }} build
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: wave-6-${{ matrix.id }}
@@ -973,13 +975,13 @@ jobs:
           export PATH="$RUNNER_TEMP/lean/bin:$PATH"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
-          python3 -B bootstrap.py
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           pattern: 'wave-*'
           path: formal
           merge-multiple: true
-      - run: python3 -Bu replay_internal.py eight
+      - run: python3 ../scripts/monitor.py run python3 -Bu replay_internal.py eight
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: checked-eight
