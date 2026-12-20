@@ -21,6 +21,7 @@ def link(src, build):
         if not re.match(r'Sphere(?:Work|Proofs)\.M52[34679]\b',m):return m
         k = int(m.split('.')[1][1:])
         target = m.replace('SphereWork.M529','SphereWork.M528.M529reuse') if k==529 else m.replace('SphereWork.', 'SphereWork.M528.M529reuse.Numeric.' if k<526 else 'SphereWork.M528.')
+        if m=='SphereWork.M529.Contact.VertexFinal':target='SphereWork.M528.M529reuse.ContactV.Final'
         if target in shared:return target
         s=read(m)
         if m in ('SphereProofs.M523','SphereProofs.M524'):
