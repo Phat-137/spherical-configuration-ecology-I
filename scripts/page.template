@@ -70,7 +70,7 @@ nav .cta{background:transparent;border:1px solid #bbb9df;color:#fff;padding:6px 
 <select id="part" aria-label="部分"><option>全部分组</option></select>
 <select id="state" aria-label="状态"><option>全部状态</option><option>可认领</option><option>待开放</option><option>已认领</option><option>已提交，等待上游验收</option><option>已验收</option></select>
 <select id="category" aria-label="类型"><option>全部类型</option><option>大数值证书</option><option>外部文献</option><option>无直接输入</option><option>球面编码</option></select><button id="reset">重置</button></div>
-<p>点击编号阅读任务卡，点击「可认领」进入对应 Issue。请先核对最新留言及未合并 PR，再登记认领范围、模型精确版本和思考强度。</p>
+<p>全部 470 项已验收。点击编号查看任务卡，点击「证明」查看 Lean 源码。</p>
 <p id="counter" aria-live="polite"></p><div class="list"><table><thead><tr><th>编号</th><th>数学目标与依赖</th><th>范围</th><th>类别</th><th>认领与核验</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <section id="people"><div class="head"><h2>贡献人员</h2><a href="#road">返回路线图 ↑</a></div>
 <div class="list"><table><thead><tr><th>贡献者</th><th>已验收任务</th><th>Lean 行数</th></tr></thead><tbody id="authors"></tbody></table></div>
@@ -82,7 +82,7 @@ const make=(tag,text,parent)=>{let n=document.createElement(tag);n.textContent=t
 const link=(label,url,parent)=>{let a=make('a',label,parent);a.href=url;return a};
 const repo='https://github.com/Phat-137/spherical-configuration-ecology-I',root=repo+'/blob/main/';
 const nav=$('links');
-link('参与证明',root+'CONTRIBUTING.md',nav).className='cta';
+link('最终验收','https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/'+sys.argv[2],nav).className='cta';
 link('论文全文',root+'论文全文/七点与八点球面完全单调能量的全局实现与几何分类.md',nav);
 link('GitHub 仓库',repo,nav);
 link('超理论坛','https://chaoli.club/',nav);

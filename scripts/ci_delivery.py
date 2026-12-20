@@ -88,6 +88,13 @@ def push_plan(before):
                   'Baseline proof changed without review: '+k)
             continue
         report = load(BASE/row['evidence'])
+        if report.get('certificateSources'):
+            check(report['head']=='2b6be28406e671e850812b19850184d9926f2e80'
+                  and k in {'M712','M714','M715','M733'}, 'Unexpected certificate source declaration')
+        for source, expected in report.get('certificateSources', {}).items():
+            check(re.fullmatch(r'formal/SphereWork/(?:M(?:712|714|715|733)/)?[a-zA-Z0-9_]+[.](?:lean|py|inc)',source)
+                  and digest(BASE/source)==expected, 'Changed certificate source '+source)
+            seen.add(source)
         verify_record(k, row, report, paths)
         if k not in old or old[k].get('commit') != row['commit']:
             check(report['interface'] == load(F/'tasks.json')['version'] and report['toolchain'] == read(F/'lean-toolchain').strip(),
