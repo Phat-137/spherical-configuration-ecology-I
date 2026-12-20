@@ -18,7 +18,8 @@ def link(src, build):
     def route(m):
         if m in memo:return memo[m]
         if m in copies:return 'SphereProofs.M528'
-        if not re.match(r'Sphere(?:Work|Proofs)\.M52[34679]\b',m):return m
+        if m=='SphereWork.M452.SmoothSeries':return 'Mathlib.Analysis.Calculus.SmoothSeries'
+        if m not in ('SphereProofs.M452','SphereWork.M452.Positivity','SphereWork.M452.Curvature') and not re.match(r'Sphere(?:Work|Proofs)\.M52[34679]\b',m):return m
         k = int(m.split('.')[1][1:])
         target = m.replace('SphereWork.M529','SphereWork.M528.M529reuse') if k==529 else m.replace('SphereWork.', 'SphereWork.M528.M529reuse.Numeric.' if k<526 else 'SphereWork.M528.')
         if m=='SphereWork.M529.Contact.VertexFinal':target='SphereWork.M528.M529reuse.ContactV.Final'
