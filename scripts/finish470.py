@@ -17,7 +17,7 @@ def restore(k,which):
                input=('Authorization: Bearer '+os.environ['GH_TOKEN']+'\n').encode(),check=True)
         with z.open('rb') as f:assert 'sha256:'+hashlib.file_digest(f,'sha256').hexdigest()==digest
         with zipfile.ZipFile(z) as arc,arc.open(which+'.tar.zst') as stream:
-            with sp.Popen(['tar','--zstd','-xf','-','-C',str(cache),'--strip-components=1','--wildcards','*.olean*'],stdin=sp.PIPE) as proc:
+            with sp.Popen(['tar','--zstd','-xf','-','-C',str(cache),'--transform=s@^generated/@@;s@^[.]crowd-cache/@@;s@^out/@@;s@^core/@@','--wildcards','*.olean*'],stdin=sp.PIPE) as proc:
                 shutil.copyfileobj(stream,proc.stdin,1024*1024)
                 proc.stdin.close()
                 assert proc.wait()==0
@@ -34,12 +34,22 @@ def regular():
     for f in required & idx.keys():
         name,entry=idx[f]
         groups.setdefault(name,{})[f]=entry
+    def page(i):
+        return json.loads(sp.check_output(['gh','api','repos/{owner}/{repo}/actions/artifacts?per_page=100&page='+str(i)]))
+    first=page(1)
+    with ThreadPoolExecutor(3) as p:
+        pages=[first,*p.map(page,range(2,(first['total_count']+99)//100+1))]
+    ids={art['name']:art['id'] for data in pages for art in data['artifacts'] if not art['expired']}
     def group(pair):
         name,entries=pair
         with tempfile.TemporaryDirectory() as tmp:
             for attempt in range(4):
                 try:
-                    p=ci.artifact(name,P(tmp))
+                    if name in ids:
+                        p=P(tmp)/'bundle.zip'
+                        with p.open('wb') as out:
+                            sp.run(['gh','api','repos/{owner}/{repo}/actions/artifacts/'+str(ids[name])+'/zip'],stdout=out,check=True)
+                    else:p=ci.artifact(name,P(tmp))
                     if not p:raise RuntimeError(name)
                     with zipfile.ZipFile(p) as z:
                         for f,hashes in entries.items():
