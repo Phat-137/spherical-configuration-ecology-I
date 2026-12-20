@@ -5,7 +5,7 @@ base=P(os.environ['RUNNER_TEMP'])
 file=base/'metrics.json'
 pid=base/'monitor.pid'
 def nums(path):
-    try:return {a:int(b) for a,b in (l.split()[:2] for l in path.read_text().splitlines())}
+    try:return {a.rstrip(':'):int(b) for a,b in (l.split()[:2] for l in path.read_text().splitlines() if len(l.split())>=2 and l.split()[1].isdigit())}
     except (OSError,ValueError):return {}
 def sample():
     cg=P('/sys/fs/cgroup')/P('/proc/self/cgroup').read_text().split('::')[-1].strip().lstrip('/')
@@ -34,7 +34,13 @@ def monitor():
         tmp.replace(file)
         time.sleep(2)
 if sys.argv[1]=='start':
-    subprocess.Popen([sys.executable,__file__,'sample'],start_new_session=True,stdout=subprocess.DEVNULL,stderr=open(base/'monitor-error.txt','w'),stdin=subprocess.DEVNULL)
+    print(sample())
+    proc=subprocess.Popen([sys.executable,__file__,'sample'],start_new_session=True,stdout=subprocess.DEVNULL,stderr=open(base/'monitor-error.txt','w'),stdin=subprocess.DEVNULL)
+    for _ in range(50):
+        if file.exists():break
+        if proc.poll() is not None:break
+        time.sleep(.1)
+    if not file.exists():raise SystemExit((base/'monitor-error.txt').read_text())
 elif sys.argv[1]=='sample':monitor()
 elif sys.argv[1]=='stop':
     time.sleep(2)

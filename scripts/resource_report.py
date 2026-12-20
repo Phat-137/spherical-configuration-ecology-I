@@ -25,4 +25,4 @@ with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
     print('\n|Job|Host MiB|Cgroup MiB|Disk growth MiB|OOM|OOM kills|\n|---|---:|---:|---:|---:|---:|',file=f)
     def mib(n):return round(n/1048576) if n is not None else 'NA'
     for name,r in sorted(rows.items()):
-        print('|',name,mib(r['peak']['host_used']),mib(r['peak'].get('cgroup_current')),mib(r['peak_disk_growth']),r['delta'].get('oom','NA'),r['delta'].get('oom_kill','NA'),'|',sep='|',file=f)
+        print('',name,mib(r['peak']['host_used']),mib(r['peak'].get('cgroup_current')),mib(r['peak_disk_growth']),r['delta'].get('oom','NA'),r['delta'].get('oom_kill','NA') ,'' ,sep='|',file=f)
