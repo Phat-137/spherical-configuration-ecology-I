@@ -1,8 +1,8 @@
+import Mathlib.Data.List.Sort
 import SphereTasks.Part8AB
 import SphereTasks.Common
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import Mathlib.Tactic
 
 namespace Sphere.Work.M813
 
@@ -500,50 +500,29 @@ def refMxZ : ℤ := refHiList.foldl (fun acc p => max acc p.1) cutExact
 lemma ref_args_ok : let a := shellsArgsIV (ivC 0); 0 ≤ a.1.l ∧ 0 ≤ a.2.1.l ∧ 0 ≤ a.2.2.l := by
   decide +kernel
 
-private def insertSorted (x : ℤ) : List ℤ → List ℤ
-  | [] => [x]
-  | y :: ys => if x < y then x :: y :: ys else if x = y then y :: ys else y :: insertSorted x ys
-
-private def buildPts (low high : List (ℤ × ℤ)) (cut mx : ℤ) : List ℤ :=
-  let raw := cut :: mx :: ((low ++ high).map Prod.fst |>.filter (fun v => decide (cut < v ∧ v < mx)))
-  raw.foldr insertSorted []
-
-def qCoeffA (r : ℤ) : List (ℤ × ℤ) → ℤ
-  | [] => 0
-  | (v, w) :: xs => (if r ≤ v then w else 0) + qCoeffA r xs
-
-def qCoeffB (r : ℤ) : List (ℤ × ℤ) → ℤ
-  | [] => 0
-  | (v, w) :: xs => (if r ≤ v then -2 * w * v else 0) + qCoeffB r xs
-
-def qCoeffC (r : ℤ) : List (ℤ × ℤ) → ℤ
-  | [] => 0
-  | (v, w) :: xs => (if r ≤ v then w * (v * v) else 0) + qCoeffC r xs
-
-def segQuadOk (low high : List (ℤ × ℤ)) (l r : ℤ) : Bool :=
-  let A := qCoeffA r low - qCoeffA r high
-  let B := qCoeffB r low - qCoeffB r high
-  let C := qCoeffC r low - qCoeffC r high
+-- Sweep the merged distance breakpoints from right to left. Only the
+-- coefficient triple of the already active terms is carried forward.
+private def quadOK (A B C l r : ℤ) : Bool :=
   decide (0 ≤ A * l * l + B * l + C) &&
   decide (0 ≤ A * r * r + B * r + C) &&
   (if decide (0 < A ∧ 2 * A * l < -B ∧ -B < 2 * A * r) then decide (0 ≤ 4 * A * C - B * B) else true)
 
-def noInterior (allPts : List (ℤ × ℤ)) (l r : ℤ) : Bool :=
-  allPts.all (fun p => decide (p.1 ≤ l ∨ r ≤ p.1))
+private def sweep (cut : ℤ) : List (ℤ × ℤ) → ℤ → ℤ → ℤ → ℤ → Bool
+  | [], r, A, B, C => decide (r < cut) || quadOK A B C cut r
+  | (x,w)::xs, r, A, B, C =>
+    (decide (r ≤ x ∨ r < cut) || quadOK A B C (max cut x) r) &&
+    sweep cut xs (min x r) (A+w) (B-2*w*x) (C+w*x*x)
 
-def checkSegs (low high : List (ℤ × ℤ)) : List ℤ → Bool
-  | [] => false
-  | [x] => decide (x = refMxZ)
-  | l :: r :: rest =>
-    decide (l ≤ r) &&
-    noInterior (low ++ high) l r &&
-    segQuadOk low high l r &&
-    checkSegs low high (r :: rest)
+private abbrev desc (x y : ℤ × ℤ) := y.1 ≤ x.1
 
-def checkCover (low high : List (ℤ × ℤ)) (pts : List ℤ) : Bool :=
-  match pts with
-  | [] => false
-  | h :: _ => decide (h = cutExact) && checkSegs low high pts
+local instance : Std.Total desc := ⟨fun a b => le_total b.1 a.1⟩
+local instance : IsTrans (ℤ × ℤ) desc := ⟨fun _ _ _ h k => le_trans k h⟩
+
+private def events (low high : List (ℤ × ℤ)) :=
+  low ++ high.map (fun p => (p.1, -p.2))
+
+private def checkSweep (low high : List (ℤ × ℤ)) :=
+  sweep cutExact ((events low high).insertionSort desc) refMxZ 0 0 0
 
 def checkTailIV : List (IV × ℤ) → Bool
   | [a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11] =>
@@ -558,20 +537,18 @@ def checkLeaf (t : IV) : Bool :=
   if decide (0 ≤ args.1.l ∧ 0 ≤ args.2.1.l ∧ 0 ≤ args.2.2.l) then
     let ds := shellsIV t
     let low := ds.map (fun p => (p.1.l, p.2))
-    let pts := buildPts low refHiList cutExact refMxZ
-    checkTailIV ds && checkCover low refHiList pts
+    checkTailIV ds && checkSweep low refHiList
   else false
 
 inductive MTree where
   | leaf : MTree
-  | split : MTree → MTree → MTree
+  | split : ℤ → MTree → MTree → MTree
   deriving Repr
 
 def checkMTree (t : MTree) (lo hi : ℤ) : Bool :=
   match t with
   | .leaf => checkLeaf ⟨lo, hi⟩
-  | .split l r =>
-    let mid := (lo + hi) / 2
+  | .split mid l r =>
     checkMTree l lo mid && checkMTree r mid hi
 
 def truncSumZ : List (ℤ × ℤ) → ℝ → ℝ
@@ -581,32 +558,6 @@ def truncSumZ : List (ℤ × ℤ) → ℝ → ℝ
 def truncSumR : List (ℝ × ℤ) → ℝ → ℝ
   | [], _ => 0
   | (v, w) :: xs, U => (w : ℝ) * (max 0 (v - U)) ^ 2 + truncSumR xs U
-
-private lemma qCoeff_sum {l r : ℤ} {U : ℝ} (xs : List (ℤ × ℤ))
-    (hz : ∀ p ∈ xs, p.1 ≤ l ∨ r ≤ p.1) (hlU : (l : ℝ) ≤ U) (hUr : U ≤ (r : ℝ)) :
-    (qCoeffA r xs : ℝ) * U * U + (qCoeffB r xs : ℝ) * U + (qCoeffC r xs : ℝ) = truncSumZ xs U := by
-  induction xs with
-  | nil => simp [qCoeffA, qCoeffB, qCoeffC, truncSumZ]
-  | cons p xs ih =>
-    rcases p with ⟨v, w⟩
-    have hxs := ih (fun q hq => hz q (List.mem_cons_of_mem _ hq))
-    have hp := hz (v, w) List.mem_cons_self
-    simp only [qCoeffA, qCoeffB, qCoeffC, truncSumZ, Int.cast_add]
-    rcases le_or_gt r v with hrv | hvr
-    · have hUv : 0 ≤ (v : ℝ) - U := by
-        have : (r : ℝ) ≤ (v : ℝ) := by exact_mod_cast hrv
-        linarith
-      simp only [hrv, ↓reduceIte, max_eq_right hUv]
-      push_cast; linear_combination hxs
-    · have hvl : v ≤ l := by
-        rcases hp with h | h
-        · exact h
-        · omega
-      have hvU : (v : ℝ) - U ≤ 0 := by
-        have : (v : ℝ) ≤ (l : ℝ) := by exact_mod_cast hvl
-        linarith
-      simp only [hvr.not_ge, ↓reduceIte, max_eq_left hvU, Int.cast_zero, zero_add]
-      nlinarith [hxs]
 
 private lemma quad_seg_nonneg {A B C l r u : ℝ} (hle : l ≤ u) (hru : u ≤ r)
     (hl : 0 ≤ A * l * l + B * l + C) (hr : 0 ≤ A * r * r + B * r + C)
@@ -666,60 +617,77 @@ private lemma truncSumZ_zero_of_le (xs : List (ℤ × ℤ)) (U : ℝ) (hx : ∀ 
     simp only [truncSumZ, max_eq_left hp, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero, zero_add]
     exact ih (fun q hq => hx q (List.mem_cons_of_mem _ hq))
 
-private lemma checkSegs_sound {low high : List (ℤ × ℤ)} {pts : List ℤ}
-    (hhi0 : ∀ p ∈ high, p.1 ≤ refMxZ) (hlw : ∀ p ∈ low, 0 ≤ p.2)
-    (hok : checkSegs low high pts = true) {U : ℝ}
-    (hhead : match pts.head? with | none => False | some h => (h : ℝ) ≤ U) (hmx : U ≤ (refMxZ : ℝ)) :
+private lemma quadOK_sound {A B C l r : ℤ} {U : ℝ} (hl : (l : ℝ) ≤ U) (hr : U ≤ (r : ℝ))
+    (h : quadOK A B C l r = true) :
+    0 ≤ (A : ℝ) * U * U + (B : ℝ) * U + (C : ℝ) := by
+  simp only [quadOK, Bool.and_eq_true, decide_eq_true_eq] at h
+  rcases h with ⟨⟨ha,hb⟩,hc⟩
+  refine quad_seg_nonneg hl hr (by exact_mod_cast ha) (by exact_mod_cast hb) ?_
+  intro h1 h2 h3
+  have ht : 0 < A ∧ 2 * A * l < -B ∧ -B < 2 * A * r :=
+    ⟨by exact_mod_cast h1, by exact_mod_cast h2, by exact_mod_cast h3⟩
+  simp only [ht, and_self, ↓reduceIte, decide_eq_true_eq] at hc
+  exact_mod_cast hc
+
+private lemma sweep_sound {cut : ℤ} {U : ℝ} (hu : (cut : ℝ) ≤ U)
+    (xs : List (ℤ × ℤ)) (hs : xs.Pairwise (fun p q => q.1 ≤ p.1))
+    (r A B C : ℤ) (hr : U ≤ (r : ℝ)) (ok : sweep cut xs r A B C = true) :
+    0 ≤ (A : ℝ) * U * U + (B : ℝ) * U + (C : ℝ) + truncSumZ xs U := by
+  induction xs generalizing r A B C with
+  | nil =>
+    simp only [sweep, Bool.or_eq_true, decide_eq_true_eq] at ok
+    have hcr : cut ≤ r := by exact_mod_cast hu.trans hr
+    simpa only [truncSumZ, add_zero] using quadOK_sound hu hr (ok.resolve_left (not_lt.mpr hcr))
+  | cons p xs ih =>
+    obtain ⟨x,w⟩ := p
+    rw [List.pairwise_cons] at hs
+    simp only [sweep, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at ok
+    rcases le_or_gt U (x : ℝ) with hx | hx
+    · have hm : U ≤ ((min x r : ℤ) : ℝ) := by
+        rw [Int.cast_min]; exact le_min hx hr
+      have h := ih hs.2 _ _ _ _ hm ok.2
+      rw [truncSumZ, max_eq_right (sub_nonneg.mpr hx)]
+      push_cast at h
+      convert h using 1
+      ring
+    · have hxr : x < r := by exact_mod_cast hx.trans_le hr
+      have hcr : cut ≤ r := by exact_mod_cast hu.trans hr
+      have hmax : ((max cut x : ℤ) : ℝ) ≤ U := by
+        rw [Int.cast_max]; exact max_le hu hx.le
+      have h := quadOK_sound hmax hr (ok.1.resolve_left (by omega))
+      have hz : truncSumZ xs U = 0 := truncSumZ_zero_of_le xs U (by
+        intro p hp
+        have hl : (p.1 : ℝ) ≤ (x : ℝ) := by exact_mod_cast (show p.1 ≤ x from hs.1 p hp)
+        exact hl.trans hx.le)
+      simpa only [truncSumZ, max_eq_left (sub_nonpos.mpr hx.le), zero_pow (by decide : 2 ≠ 0),
+        mul_zero, hz, add_zero] using h
+
+private lemma trunc_perm {xs ys : List (ℤ × ℤ)} (h : xs.Perm ys) (U : ℝ) :
+    truncSumZ xs U = truncSumZ ys U := by
+  induction h with
+  | nil => rfl
+  | cons p _ ih => cases p; simp only [truncSumZ, ih]
+  | swap p q _ => cases p; cases q; simp only [truncSumZ]; ring
+  | trans _ _ h₁ h₂ => exact h₁.trans h₂
+
+private lemma events_sum (low high : List (ℤ × ℤ)) (U : ℝ) :
+    truncSumZ (events low high) U = truncSumZ low U - truncSumZ high U := by
+  unfold events
+  induction low with
+  | nil =>
+    induction high with
+    | nil => simp [truncSumZ]
+    | cons p _ ih => cases p; simp only [List.nil_append, List.map_cons, truncSumZ, Int.cast_neg] at *; linarith
+  | cons p _ ih => cases p; simp only [List.cons_append, truncSumZ, ih]; ring
+
+private lemma checkSweep_sound {low high : List (ℤ × ℤ)} {U : ℝ}
+    (hu : (cutExact : ℝ) ≤ U) (hr : U ≤ (refMxZ : ℝ)) (ok : checkSweep low high = true) :
     truncSumZ high U ≤ truncSumZ low U := by
-  induction pts with
-  | nil => simp [checkSegs] at hok
-  | cons a rest ih =>
-    cases rest with
-    | nil =>
-      simp only [checkSegs, decide_eq_true_eq] at hok
-      have ha : (a : ℝ) = (refMxZ : ℝ) := by exact_mod_cast hok
-      have hhead' : (a : ℝ) ≤ U := hhead
-      have hU : U = (refMxZ : ℝ) := le_antisymm hmx (ha ▸ hhead')
-      have hzH : truncSumZ high U = 0 :=
-        truncSumZ_zero_of_le high U (fun p hp => by
-          have hp1 : (p.1 : ℝ) ≤ (refMxZ : ℝ) := by exact_mod_cast hhi0 p hp
-          linarith)
-      rw [hzH]
-      exact truncSumZ_nonneg hlw U
-    | cons b bs =>
-      simp only [checkSegs, Bool.and_eq_true, decide_eq_true_eq] at hok
-      rcases hok with ⟨⟨⟨hle, hno⟩, hquad⟩, hrest⟩
-      rcases le_or_gt U (b : ℝ) with hUb | hbU
-      · have hz : ∀ p ∈ low ++ high, p.1 ≤ a ∨ b ≤ p.1 := by
-          intro p hp
-          have ha := List.all_eq_true.mp hno p hp
-          exact of_decide_eq_true ha
-        have hsumL := qCoeff_sum low (fun p hp => hz p (List.mem_append_left _ hp)) hhead hUb
-        have hsumH := qCoeff_sum high (fun p hp => hz p (List.mem_append_right _ hp)) hhead hUb
-        simp only [segQuadOk, Bool.and_eq_true, decide_eq_true_eq] at hquad
-        rcases hquad with ⟨⟨hql, hqr⟩, hqmin⟩
-        have hqlR : 0 ≤ ((qCoeffA b low - qCoeffA b high : ℤ) : ℝ) * (a : ℝ) * (a : ℝ) +
-            ((qCoeffB b low - qCoeffB b high : ℤ) : ℝ) * (a : ℝ) +
-            ((qCoeffC b low - qCoeffC b high : ℤ) : ℝ) := by exact_mod_cast hql
-        have hqrR : 0 ≤ ((qCoeffA b low - qCoeffA b high : ℤ) : ℝ) * (b : ℝ) * (b : ℝ) +
-            ((qCoeffB b low - qCoeffB b high : ℤ) : ℝ) * (b : ℝ) +
-            ((qCoeffC b low - qCoeffC b high : ℤ) : ℝ) := by exact_mod_cast hqr
-        have hqminR : 0 < ((qCoeffA b low - qCoeffA b high : ℤ) : ℝ) →
-            2 * ((qCoeffA b low - qCoeffA b high : ℤ) : ℝ) * (a : ℝ) < -((qCoeffB b low - qCoeffB b high : ℤ) : ℝ) →
-            -((qCoeffB b low - qCoeffB b high : ℤ) : ℝ) < 2 * ((qCoeffA b low - qCoeffA b high : ℤ) : ℝ) * (b : ℝ) →
-            0 ≤ 4 * ((qCoeffA b low - qCoeffA b high : ℤ) : ℝ) * ((qCoeffC b low - qCoeffC b high : ℤ) : ℝ) -
-                ((qCoeffB b low - qCoeffB b high : ℤ) : ℝ) * ((qCoeffB b low - qCoeffB b high : ℤ) : ℝ) := by
-          intro h1 h2 h3
-          have hbZ : 0 < qCoeffA b low - qCoeffA b high ∧
-              2 * (qCoeffA b low - qCoeffA b high) * a < -(qCoeffB b low - qCoeffB b high) ∧
-              -(qCoeffB b low - qCoeffB b high) < 2 * (qCoeffA b low - qCoeffA b high) * b :=
-            ⟨by exact_mod_cast h1, by exact_mod_cast h2, by exact_mod_cast h3⟩
-          simp only [hbZ, and_self, ↓reduceIte, decide_eq_true_eq] at hqmin
-          exact_mod_cast hqmin
-        have hnn := quad_seg_nonneg hhead hUb hqlR hqrR hqminR
-        push_cast at hnn
-        linarith
-      · exact ih hrest hbU.le
+  have hs : ((events low high).insertionSort desc).Pairwise (fun p q => q.1 ≤ p.1) := by
+    exact List.pairwise_insertionSort desc _
+  have h := sweep_sound hu _ hs _ 0 0 0 hr ok
+  rw [trunc_perm (List.perm_insertionSort desc _), events_sum] at h
+  simpa using h
 
 lemma truncSumR_le_of_Forall₂ {ds : List (IV × ℤ)} {rs : List (ℝ × ℤ)} (h : List.Forall₂ (fun p q => InIV p.1 q.1 ∧ p.2 = q.2) ds rs)
     (hw : ∀ p ∈ ds, 0 ≤ p.2) (u : ℝ) :
@@ -854,7 +822,7 @@ private lemma checkTail_idx {ds : List (IV × ℤ)} {rs : List (ℝ × ℤ)}
 
 lemma refHiList_eq_shells : refHiList = (shellsIV (ivC 0)).map (fun p => (p.1.h, p.2)) := rfl
 
-attribute [local irreducible] buildPts shellsIV shellsArgsIV refIV refHiList refMinZ cutExact refMxZ
+attribute [local irreducible] shellsIV shellsArgsIV refIV refHiList refMinZ cutExact refMxZ
 
 private lemma checkLeaf_sound {t : IV} (hok : checkLeaf t = true)
     {v : ℝ} (hv : InIV t v) :
@@ -872,18 +840,7 @@ private lemma checkLeaf_sound {t : IV} (hok : checkLeaf t = true)
   have hlow_tail := checkTail_idx hs htail
   refine ⟨hlow_tail.1, hlow_tail.2, fun u hu => ?_⟩
   rcases le_or_gt ((S_val : ℝ) * u) (refMxZ : ℝ) with humx | humx
-  · set pts := buildPts ((shellsIV t).map (fun p => (p.1.l, p.2))) refHiList cutExact refMxZ
-    have hne : pts ≠ [] := by intro he; rw [he] at hcov; simp [checkCover] at hcov
-    obtain ⟨ph, pt, hpts⟩ := List.exists_cons_of_ne_nil hne
-    change checkCover ((shellsIV t).map (fun p => (p.1.l, p.2))) refHiList pts = true at hcov
-    rw [hpts] at hcov
-    simp only [checkCover, Bool.and_eq_true, decide_eq_true_eq] at hcov
-    rcases hcov with ⟨rfl, hsegs⟩
-    have hhead : match (cutExact :: pt).head? with | none => False | some h => (h : ℝ) ≤ (S_val : ℝ) * u := hu
-    have hlw : ∀ q ∈ ((shellsIV t).map (fun p => (p.1.l, p.2))), 0 ≤ q.2 := fun q hq => by
-      rcases List.mem_map.mp hq with ⟨p, hp, rfl⟩
-      exact shellsIV_weights t p hp
-    have hsz := checkSegs_sound refHiList_le_refMxZ hlw hsegs hhead humx
+  · have hsz := checkSweep_sound hu humx hcov
     rw [refHiList_eq_shells] at hsz
     have href := inIV_shells inIV_zero ref_args_ok
     have h1 := truncSumR_ref_le_hi href (shellsIV_weights (ivC 0)) u
@@ -901,11 +858,9 @@ lemma checkMTree_sound {T : MTree} {lo hi : ℤ} (hok : checkMTree T lo hi = tru
     (∀ u : ℝ, (cutExact : ℝ) ≤ (S_val : ℝ) * u → truncSumR (shellsR 0) u ≤ truncSumR (shellsR v) u) := by
   induction T generalizing lo hi with
   | leaf => exact checkLeaf_sound hok hv
-  | split l r ihl ihr =>
+  | split mid l r ihl ihr =>
     unfold checkMTree at hok
-    dsimp only at hok
     simp only [Bool.and_eq_true] at hok
-    set mid := (lo + hi) / 2
     rcases le_or_gt ((S_val : ℝ) * v) (mid : ℝ) with hvm | hvm
     · exact ihl hok.1 ⟨hv.1, hvm⟩
     · exact ihr hok.2 ⟨hvm.le, hv.2⟩
