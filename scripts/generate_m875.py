@@ -24,7 +24,8 @@ for d in [5,6]:
   write('D5Accs',['D5Data'],'\n'.join('def d5a%d : List KValF := '%i+row(l) for i,l in enumerate([acc[0],acc[-1],lines[70],lines[71]],1)))
   for name in ['D6S0','D6S2','D6S3','D6S4','D6W','D6']:
    s=(p/(name+'.lean')).read_text(encoding='utf8')
-   for x,y in [('D6','D5'),('cert6','cert5'),('d6','d5'),(' 6 ',' 5 ')]:s=s.replace(x,y)
+   for x,y in [('D6','D5'),('cert6','cert5'),('d6','d5'),('evalRowZeroF 6','evalRowZeroF cert5.d'),('wDataCheckF 6 ','wDataCheckF 5 '),('constRowKF 6 ','constRowKF 5 '),('cCertificate 6 ','cCertificate 5 ')]:s=s.replace(x,y)
+   assert not re.search(r'\b6\b|cert6|D6|d6',s),name
    (p/(name.replace('D6','D5')+'.lean')).write_bytes(s.encode())
  else:
   for i in [0,23]:

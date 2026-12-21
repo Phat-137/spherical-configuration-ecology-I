@@ -1,0 +1,142 @@
+name: M875 retry group 14 and verify theorem
+on:
+  push:
+    branches: [verify/m875-retry14]
+permissions:
+  actions: read
+  contents: read
+defaults:
+  run:
+    working-directory: formal
+env:
+  SPHERE_JOBS: "1"
+  COLD_REPLAY: "1"
+  SPHERE_TIMEOUT: "19000"
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  group:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        id: [14]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 ../scripts/monitor.py start
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Install pinned Lean
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 8 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          python3 -m pip install zstandard
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          run-id: 50768922568
+          github-token: ${{ github.token }}
+          name: common
+          path: formal
+          merge-multiple: true
+      - run: python3 ../scripts/monitor.py run python3 -Bu ../scripts/m875.py M875 ${{ matrix.id }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: group-${{ matrix.id }}
+          path: formal/group-${{ matrix.id }}.tar.zst
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+      - if: always()
+        run: python3 ../scripts/monitor.py stop
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: metrics-${{ github.job }}-${{ strategy.job-index || 0 }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/metrics.json
+          retention-days: 14
+  join:
+    needs: group
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 ../scripts/monitor.py start
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Install pinned Lean
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 8 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          python3 -m pip install zstandard
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: group-14
+          path: formal
+          merge-multiple: true
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          run-id: 50768922568
+          github-token: ${{ github.token }}
+          pattern: "group-*"
+          path: formal
+          merge-multiple: true
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          run-id: 50768922568
+          github-token: ${{ github.token }}
+          name: common
+          path: formal
+          merge-multiple: true
+      - run: python3 ../scripts/monitor.py run python3 -Bu ../scripts/m875.py M875 join
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: proof-M875-0
+          path: formal/M875.tar.zst
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+      - if: always()
+        run: python3 ../scripts/monitor.py stop
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: metrics-${{ github.job }}-${{ strategy.job-index || 0 }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/metrics.json
+          retention-days: 14
+  summary:
+    if: always()
+    needs: [group, join]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: metrics-*
+          path: measure
+      - run: python3 scripts/resource_report.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: performance-${{ github.run_attempt }}
+          path: performance.json
+          retention-days: 90
