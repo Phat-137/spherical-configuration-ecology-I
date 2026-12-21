@@ -1,11 +1,6 @@
 name: Cold numerical replay
 on:
   workflow_dispatch:
-    inputs:
-      resume:
-        description: Restore the 19 cold source jobs from 50624676233 after the path fix
-        type: boolean
-        default: false
 permissions:
   actions: read
   contents: read
@@ -345,8 +340,51 @@ jobs:
           name: metrics-${{ github.job }}-${{ strategy.job-index || 0 }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/metrics.json
           retention-days: 14
+  shared:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        task: [M412, M636, M813, M875]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 ../scripts/monitor.py start
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Install pinned Lean
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 8 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          python3 -m pip install zstandard
+          python3 ../scripts/monitor.py run python3 -B bootstrap.py
+      - run: |
+          python3 ../scripts/monitor.py run python3 -Bu witnesses/replay/cold.py shared ${{ matrix.task }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: shared-${{ matrix.task }}
+          path: formal/shared.tar.zst
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+      - if: always()
+        run: python3 ../scripts/monitor.py stop
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: metrics-${{ github.job }}-${{ strategy.job-index || 0 }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/metrics.json
+          retention-days: 14
   ordinary:
-    needs: [plan, export]
+    needs: [plan, export, shared]
     runs-on: ubuntu-latest
     timeout-minutes: 355
     strategy:
@@ -370,8 +408,12 @@ jobs:
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
           python3 ../scripts/monitor.py run python3 -B bootstrap.py
+      - if: contains(fromJSON('["M412","M636","M813","M875"]'), matrix.task)
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: shared-${{ matrix.task }}
+          path: formal
       - run: |
-          if [[ "${{ matrix.task }}" == M412 ]]; then export SPHERE_JOBS=1; fi
           python3 ../scripts/monitor.py run python3 -Bu witnesses/replay/cold.py regular ${{ matrix.task }} ${{ matrix.i }} ${{ matrix.n }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -419,8 +461,12 @@ jobs:
           pattern: 'proof-${{ matrix.task }}-*'
           path: formal
           merge-multiple: true
+      - if: contains(fromJSON('["M412","M636","M813","M875"]'), matrix.task)
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: shared-${{ matrix.task }}
+          path: formal
       - run: |
-          if [[ "${{ matrix.task }}" == M412 ]]; then export SPHERE_JOBS=1; fi
           python3 ../scripts/monitor.py run python3 -Bu witnesses/replay/cold.py regular ${{ matrix.task }} join ${{ matrix.n }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -446,16 +492,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 ../scripts/monitor.py start
-      - if: inputs.resume
-        run: |
-          git fetch --no-tags --depth=1 https://github.com/Phat-137/spherical-configuration-ecology-I.git f0f6f892a58959d8dc50749b0b6927a08aef6da6
-          git diff --exit-code FETCH_HEAD HEAD -- .
-          gh run download 50624676233 -n 'roots' -D .
-          test -s 'roots.tar'
-      - if: ${{ !inputs.resume }}
-        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
-      - if: ${{ !inputs.resume }}
-        name: Install pinned Lean
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Install pinned Lean
         run: |
           mkdir -p "$RUNNER_TEMP/lean"
           curl -fsSL --retry 8 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
@@ -465,8 +503,7 @@ jobs:
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
           python3 ../scripts/monitor.py run python3 -B bootstrap.py
-      - if: ${{ !inputs.resume }}
-        run: python3 ../scripts/monitor.py run python3 -Bu internal_build.py roots
+      - run: python3 ../scripts/monitor.py run python3 -Bu internal_build.py roots
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: roots
@@ -494,16 +531,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 ../scripts/monitor.py start
-      - if: inputs.resume
-        run: |
-          git fetch --no-tags --depth=1 https://github.com/Phat-137/spherical-configuration-ecology-I.git f0f6f892a58959d8dc50749b0b6927a08aef6da6
-          git diff --exit-code FETCH_HEAD HEAD -- .
-          gh run download 50624676233 -n 'part-${{ matrix.id }}' -D .
-          test -s 'part-${{ matrix.id }}.tar.gz'
-      - if: ${{ !inputs.resume }}
-        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
-      - if: ${{ !inputs.resume }}
-        name: Install pinned Lean
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Install pinned Lean
         run: |
           mkdir -p "$RUNNER_TEMP/lean"
           curl -fsSL --retry 8 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
@@ -513,8 +542,7 @@ jobs:
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
           python3 -m pip install zstandard
           python3 ../scripts/monitor.py run python3 -B bootstrap.py
-      - if: ${{ !inputs.resume }}
-        run: python3 ../scripts/monitor.py run python3 -Bu replay_internal.py part ${{ matrix.id }}
+      - run: python3 ../scripts/monitor.py run python3 -Bu replay_internal.py part ${{ matrix.id }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: part-${{ matrix.id }}
@@ -999,7 +1027,7 @@ jobs:
           retention-days: 14
   summary:
     if: always()
-    needs: [plan, export, prerequisite, fresh, prepare, replay, join, ordinary, merge, roots, analytic_part, analysis, seven, wave0, wave1, wave2, wave3, wave4, wave5, wave6, eight]
+    needs: [shared, plan, export, prerequisite, fresh, prepare, replay, join, ordinary, merge, roots, analytic_part, analysis, seven, wave0, wave1, wave2, wave3, wave4, wave5, wave6, eight]
     runs-on: ubuntu-latest
     defaults:
       run:

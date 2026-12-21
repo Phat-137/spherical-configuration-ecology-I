@@ -41,7 +41,43 @@ def gate(k):
     run(P('SphereChecks',k+'.lean').read_text(),b.environment(),['Sphere.Proofs.verified'+k])
     print('Passed',k)
 
+SHARED = {'M412':['Reduction','Mono2'], 'M636':['ReplaySeed','Complete'],
+          'M813':['Core'], 'M875':['D5Chain','D6Chain']}
+
+def groups(k):
+    if k=='M412':
+        return [[f'Bridge{i}'] for i in range(4,17)]
+    if k in ('M636','M813'):
+        stem='ReplayGroup' if k=='M636' else 'S'
+        return [[f'{stem}{j:03}' for j in range(i,144,18)] for i in range(18)]
+    assert k=='M875'
+    return ([[f'D{d}Eq{i}'] for d in (5,6) for i in (0,5,9,13,17,20)]
+            + [['D5W'],['D6W'],['D5S0'],['D6S0']]
+            + [[f'D{d}S{i}' for i in (2,3,4)] for d in (5,6)])
+
+def shared(k):
+    os.environ['SPHERE_JOBS']='1'
+    b.compile_modules(['SphereWork.'+k+'.'+m for m in SHARED[k]])
+    call('tar','--zstd','-cf','shared.tar.zst','.crowd-cache/SphereWork/'+k)
+
 def regular(k,idx,total):
+    if k in SHARED:
+        os.environ['SPHERE_JOBS']='1'
+        assert len(groups(k))==total
+        call('tar','--zstd','-xf','shared.tar.zst')
+        P('shared.tar.zst').unlink()
+        folder=P('.crowd-cache/SphereWork')/k
+        before=set(folder.iterdir())
+        prefix='SphereWork.'+k+'.'
+        b.REQUIRED.update(prefix+p.stem for p in before if p.suffix=='.olean')
+        if idx!='join':
+            names=groups(k)[int(idx)]
+            b.compile_modules([prefix+m for m in names])
+            added=sorted(set(folder.iterdir())-before)
+            assert all(folder/(m+'.olean') in added for m in names)
+            call('tar','--zstd','-cf',f'sub-{idx}.tar.zst',*map(str,added))
+            return
+        b.REQUIRED.update(prefix+m for batch in groups(k) for m in batch)
     if idx=='join':
         for i in range(total):call('tar','--zstd','-xf',f'sub-{i}.tar.zst')
     elif total>1:
@@ -71,7 +107,8 @@ def regular(k,idx,total):
 
 if __name__=='__main__':
     mode,k,*args=sys.argv[1:]
-    if mode=='export':export(k)
+    if mode=='shared':shared(k)
+    elif mode=='export':export(k)
     elif mode=='shard':shard(k,*args)
     elif mode=='regular':regular(k,args[0],int(args[1]))
     elif mode=='gate':
