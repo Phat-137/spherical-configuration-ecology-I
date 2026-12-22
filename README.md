@@ -10,11 +10,11 @@
 
 ## 验收结果
 
-本轮众包已结束。主线 320 项、全文 470 项均已验收。[进度和贡献人员](https://phat-137.github.io/spherical-configuration-ecology-I/) · [任务登记](registry/accepted.json) · [最终验收日志](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50613080224)
+本轮众包已结束。主线 320 项、全文 470 项均已验收。[进度和贡献人员](https://phat-137.github.io/spherical-configuration-ecology-I/) · [任务登记](registry/accepted.json) · [最终验收日志](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50942451928)
 
 [最终组装源码](formal/SphereChecks/FinishFull.lean.in) 中的 `Sphere.Delivered.finalMain` 给出定理 1.1、1.2、1.3 和非平凡对称八点实现集的维数。`Sphere.Delivered.finalFull` 给出全文的 `Results`。两条声明均检查了传递公理，仅使用 `propext`、`Classical.choice` 和 `Quot.sound`。[导入处理](scripts/link470.py) 让第 5 章共用 M528 已验收的辅助引理，保留模板中的组合项和目标类型。
 
-四项大型数值证明按分组独立验证。[M712](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50549673878) · [M714](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50549673857) · [M715](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50549826824) · [M733](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50549826837)。[组装脚本](scripts/finish470.py) 读取[归档编号及摘要](formal/four-lock.json)，只编译连接证明和缺少产物的小型解析模块。GitHub Actions 归档有保留期限。
+早期四项大型数值证明的单项验收记录如下。[M712](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50549673878) · [M714](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50549673857) · [M715](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50549826824) · [M733](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50549826837)。[组装脚本](scripts/finish470.py) 读取[归档编号及摘要](formal/four-lock.json)，只编译连接证明和缺少产物的小型解析模块。GitHub Actions 归档有保留期限。
 
 ## 七点、八点最优球面编码
 
@@ -24,9 +24,13 @@
 
 本项目有权授权的原创部分采用 [CC BY-NC 4.0](LICENSE)。第三方材料的来源和许可见 [NOTICE](NOTICE.md)。
 
-## 构建与验收
+## 独立验证全文
 
-[从源码重放全部项目证明](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/workflows/cold.yml) 先验解析推导，再自动启动数值证书。七点与八点证明的[原始仓库和兼容性说明](formal/internal/README.md)随源码收录。此流程耗时较长，资源报告见运行摘要。
+在自己的 GitHub fork 启用 Actions，选择 **Cold numerical replay → Run workflow → main**。解析推导通过后自动重放数值证书，随后由 **Link fresh proofs** 核对两条无条件定理及传递公理。全程使用仓库收录的证明源码和本轮编译产物。[逐步操作、资源配置与日志核对](VERIFICATION.md)
+
+2026 年 12 月 21–22 日，提交 `9a4d63d` 在最多 20 台 Ubuntu Runner 上完成[全量重放](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50791054149)（451/451 通过，13 小时 41 分 54 秒）和[最终组装](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50942451928)（36 分 52 秒）。**端到端共 14 小时 18 分 49 秒**。单机主机已用内存峰值 15.36 GiB，工作盘已用峰值 105.66 GiB（含系统），检出后最大增量 46.57 GiB。未记录 OOM。
+
+## 构建与验收
 
 需要 Git、Python 3.10 以上和可使用 `lean`、`lake` 的 [Lean 安装环境](https://lean-lang.org/install/)。本地与 GitHub Actions 统一使用 **Lean 4.36.0**，版本由 [lean-toolchain](formal/lean-toolchain) 固定。Mathlib 依赖由 [lake-manifest.json](formal/lake-manifest.json) 锁定。首次准备需要联网，正常使用不要求特定盘符、不更新锁文件。
 
@@ -63,7 +67,7 @@ Linux 下可用 `python3`。M885 是已有的独立验收示例。日常开发�
 | 更新说明、认领登记或进度页 | 检查题面、任务卡、登记与页面数据的一致性，跳过 Lean。 |
 | 修改公共 Lean 接口 | 按实际导入关系复核受影响的证明。工具链或依赖锁变更可能影响全部任务。 |
 
-打开 [独立验证工作流](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/workflows/finish470.yml)，选择 **Run workflow → main**。三个入口共用已验收的编译归档，均只手动触发。
+打开原仓库的 [归档复核工作流](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/workflows/finish470.yml)，选择 **Run workflow → main**。三个入口共用已验收的编译归档，均只手动触发。
 
 | 模式 | 核验内容 |
 |---|---|

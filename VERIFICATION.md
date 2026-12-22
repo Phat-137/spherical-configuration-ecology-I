@@ -1,5 +1,49 @@
 # 独立验证七点与八点分类
 
+## 在自己的 GitHub fork 中从零验证
+
+本流程重编仓库中的项目证明，包括七点和八点的上游源码。Lean 4.36.0、锁定的 Mathlib 和工具依赖由工作流安装。数值部分从固定见证生成 Lean 证明，复核证书，无需重新搜索见证。重放与最终组装之间只传递本轮生成的项目产物。
+
+### 启动
+
+1. 在 GitHub 上 Fork 本仓库，保留默认分支名 `main`。只复制默认分支即可。进入自己的 fork，在 **Actions** 中启用工作流。下文的操作都在自己的仓库进行。
+2. 核对 `main` 上的提交并记下 SHA。要严格复现下表的版本，可将原仓库完整克隆后，在克隆目录执行 `git push https://github.com/YOUR_LOGIN/EMPTY_REPO.git 9a4d63dc655134799872dd3e50ac94d10e86fcd1:refs/heads/main`，推送到自己新建的空仓库（替换用户名和仓库名），再在该仓库启用 Actions。直接验证最新版本时可跳过这一步。
+3. 检查 **Settings → Actions → General**。仓库须能运行 GitHub 托管的 Linux Runner 和工作流引用的官方 Actions。工作流使用内置 `GITHUB_TOKEN` 读取本轮产物，汇总作业还要能写入 `benchmarks/*` 分支。无需填写原作者的令牌。若组织限制并发或存储，请先核对可用额度。
+4. 在 **Actions → Cold numerical replay → Run workflow** 选择 **main**，提交一次。记下运行页面地址末尾的数字。无需手动启动各组，也不用在本地安装 Lean。
+
+也可以用已登录的 GitHub CLI 操作。将第一行换成自己的仓库名。
+
+```sh
+repo=YOUR_LOGIN/spherical-configuration-ecology-I
+gh workflow run cold.yml -R "$repo" --ref main
+gh run list -R "$repo" --workflow cold.yml --limit 3
+```
+
+### 逐阶段检查
+
+- **解析**。先看 `roots`、18 个 `analytic_part` 和 `analysis`。这里检查的是以证书结论为前提的推理。只审查解析部分可使用后文的归档复核入口。
+- **七点、八点和数值证书**。解析通过后，各分支自动排队。八点按依赖分 7 轮，共 79 组。常规证书有 211 个作业和 21 个汇总作业。M412 分 13 组，M636、M813、M875 各 18 组，公共模块在本轮生成，每台同时编译一个证明模块。M712、M714、M715、M733 的 227 批按预计用时分配到 [40 路](formal/witnesses/replay/lanes.json)，每路逐批运行，最后分别汇总。矩阵并发上限为 20 的阶段共享账户可用的 Runner，40 路可以交错启动。大型重放每路限时 355 分钟。
+- **无条件组装**。第一条工作流成功后，打开 **Actions → Link fresh proofs**。检查自动启动的作业日志末尾是否有 `Verified finalMain and finalFull from run <本轮运行号>`。核对 `Sphere.Delivered.finalMain` 和 `Sphere.Delivered.finalFull` 两条声明的公理列表均为 `[propext, Classical.choice, Quot.sound]`。前者对应主定理，后者对应全文。两条工作流都通过才完成全量验证。
+
+若只有组装未启动或下载中断，可在 **Link fresh proofs → Run workflow** 中选择 `main`，在 `run` 填入成功的重放运行号。组装会检查重放来源及 `formal/` 是否一致。请在产物有效期内操作，部分分片只保留 7 天。若重放本身遇到临时故障，先查看失败作业，再用 **Re-run failed jobs** 补跑失败及受阻作业。
+
+### 2026 年 12 月 21–22 日实测
+
+[测试提交](https://github.com/Phat-137/spherical-configuration-ecology-I/commit/9a4d63dc655134799872dd3e50ac94d10e86fcd1) 使用 GitHub 托管的 Ubuntu Runner，实测最多 20 台并行。耗时按工作流创建至结束计算，包括排队、环境准备和产物传输。
+
+| 阶段 | 耗时 | 主机已用内存峰值 | cgroup 峰值 | 工作盘已用峰值 | 工作盘最大增量 |
+|---|---:|---:|---:|---:|---:|
+| [重放，451/451 通过](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50791054149) | 13:41:54 | 15.36 GiB | 15.01 GiB | 85.60 GiB | 26.51 GiB |
+| [组装，两条定理通过](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/runs/50942451928/job/157261662630) | 00:36:52 | 3.10 GiB | 15.06 GiB | 105.66 GiB | 46.57 GiB |
+
+从首次启动到组装结束共 **14 小时 18 分 49 秒**，含两次运行之间的 3 秒。两阶段均未记录 OOM 或 OOM kill。重放的 450 份报告覆盖汇总作业以外的全部作业。表中各列独立取单机最大采样值。主机内存包括系统进程，cgroup 统计包含文件缓存。工作盘已用量包含系统镜像，增量从检出代码后的首次采样算起。为自备机器规划空间时，组装阶段应在检出后留出超过 46.57 GiB 的空闲空间。
+
+在重放的 **Summary** 查看各作业峰值，下载 `performance-1` 附件，或查看 `benchmarks/<运行号>-<尝试号>` 分支的 [performance.json 示例](https://github.com/Phat-137/spherical-configuration-ecology-I/blob/benchmarks/50791054149-1/performance.json)。组装数据在第二条工作流的 `metrics-*` 附件中。比较两次验证时请同时记录提交 SHA、两个运行号和实际并发数。
+
+七点证明取自 [huwngtran/thomson-n7-lean](https://github.com/huwngtran/thomson-n7-lean)，八点证明取自 [lukasliehr/Energy-Minimization-8-Points](https://github.com/lukasliehr/Energy-Minimization-8-Points)。两项工作均为学术研究收录，以便本项目独立验证时无需外部证明。针对 Lean 4.36 做了兼容性修改，并对部分证明进行了优化。[原始提交、作者归属、源码包与适配说明](formal/internal/README.md)。
+
+## 复用原仓库归档的快速检查
+
 在 [Independent Lean verification](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/workflows/finish470.yml) 点击 **Run workflow**，选择 main 和下表中的一个模式。工作流只接受手动触发。使用 Lean 4.36.0 和仓库锁定的 Mathlib。
 
 | 目的 | mode | 查看日志 |
@@ -43,7 +87,7 @@ Sphere.Delivered.finalFull : Results
 
 在原仓库运行需要 Actions 读取权限。fork 不继承原仓库的 Actions 归档。第三方可直接查看公开运行记录，或在取得对应归档后复核。归档过期或无权访问时需要另行取得可信副本。即使 `full` 成功，也不代表从源码重新执行了每一批算术。简单抽查可先打开接口表中的程序，核对参数域、端点和目标不等式，再对照逐题 Lean 验收文件。
 
-## 从头复算时怎样排队
+## 历史单项测试与排程依据
 
 以下数据来自四次成功运行。计时从每个 batch 作业启动到完成，包含环境准备和产物上传。最后一列包含 prepare、排队和 join，四项同时运行，不能相加。
 
@@ -61,16 +105,3 @@ python scripts/plan_batches.py --runners 20 --minutes 300 > lanes.json
 ```
 
 [排程脚本](scripts/plan_batches.py) 读取[各批秒数](scripts/batch_seconds.json)，数组下标就是原批号。输出中的 `batches` 列出任务号和批号。命令只生成计划，不触发计算。按原耗时，20 台可分 40 组，最重一组约 265 分钟。两轮按每轮最慢一组估算约 8 小时 40 分，实测原批次窗口为 9 小时 41 分。18 台约 9 小时 39 分，16 台约 10 小时 54 分。估计不含公共输入、汇总及其他项目占用的队列时间。上述方案供重新生成证书时使用，日常归档复核无须安排这 227 批。
-
-
-## 全部项目证明从源码重放
-
-在 [Cold numerical replay](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/workflows/cold.yml) 选择 main，点击 **Run workflow**。此流程只手动启动，和复用旧归档的三种模式分开。它仍会安装锁定的 Lean 4.36、Mathlib 及构建工具，不需要从其他证明仓库取得代码或已编译定理。
-
-七点证明取自 [huwngtran/thomson-n7-lean](https://github.com/huwngtran/thomson-n7-lean)，八点证明取自 [lukasliehr/Energy-Minimization-8-Points](https://github.com/lukasliehr/Energy-Minimization-8-Points)。两项工作均为学术研究收录，以便本项目独立验证时无需外部证明。针对 Lean 4.36 做了兼容性修改，并对部分证明进行了优化。[原始提交、作者归属、源码包与适配说明](formal/internal/README.md)。
-
-1. 解析证明分 18 组从源码编译。八点的根和区间覆盖同时编译，原有 M593–M595 三个前提换成 30 个有限区间的共同命题和指数不小于 97 的尾区间命题。检查条件主定理、全文定理和传递公理。
-2. 解析通过后，七点库仑势从单文件重建。八点全指数证明按导入关系经过 7 轮、79 组，重新核验全局最优性及接入定理。数值任务先验证各自的独立分支，再汇总。M712、M714 另有 54 片算术和 8 片几何前置证明。M715、M733 从固定见证生成。四项 227 批的估时只覆盖上述任务中的一个阶段。
-3. 运行结束后看 Summary 和 performance 附件。每个作业在检出代码后约每两秒记录主机使用内存、当前 cgroup 内存、工作盘用量和可用空间，并比较 OOM 与 OOM kill 计数。主机数值含系统进程，磁盘增量以检出后的第一次采样为起点。异常关机可能没有报告。汇总保留作业起止时间、结论和原始计数，并写入独立的 `benchmarks/运行号-尝试号` 分支。不要将各机峰值求和作为单机内存需求。
-
-4. 全部成功后由 [Link fresh proofs](https://github.com/Phat-137/spherical-configuration-ecology-I/actions/workflows/cold-finish.yml) 读取该次重放的产物，核对无条件主定理、全文类型及传递公理。连接阶段的资源记录保存在该次连接作业的附件中。
